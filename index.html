@@ -139,8 +139,9 @@
   .dropzone{
     background:linear-gradient(180deg,#101211,#060707);border-radius:24px;color:var(--ink);
     box-shadow:var(--shadow),var(--ring);
-    width:100%;max-width:720px;margin:0 auto;
-    min-height:min(54dvh,540px);display:flex;flex-direction:column;align-items:center;justify-content:center;
+    /* 박스 폭은 그리드(.app 안쪽) 폭과 정확히 같게 — 헤더·카피라이트와 좌우 정렬선 공유 */
+    width:100%;margin:0;
+    min-height:min(58dvh,600px);display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:14px;text-align:center;padding:48px 28px;cursor:pointer;
     border:1px solid var(--line);transition:border-color .15s;
   }
@@ -163,17 +164,18 @@
   #pickBtn:hover{filter:brightness(1.04);}
   /* 사진이 들어오기 전에는 스타일 메뉴 전체를 숨긴다(단계형 흐름) */
   body:not(.has-media) .control-panel{display:none!important;}
-  body:not(.has-media) .app{justify-content:flex-start;}
+  /* 첫 화면도 전체 UI(헤더+박스+카피라이트)를 화면 정중앙에 둔다 — .app의 justify-content:center 유지 */
   @media (min-width:1024px){
     body:not(.has-media) main{grid-template-columns:minmax(0,1fr);}
-    body:not(.has-media) .app{max-width:880px;}
+    /* 박스 720px + 좌우 패딩 36px×2 — 헤더·박스·카피라이트 정렬선이 정확히 일치한다 */
+    body:not(.has-media) .app{max-width:792px;}
   }
   .btn-text:hover{color:var(--ink);}
   .btn-outline-light{background:rgba(255,255,255,.09);color:#ececea;border:1.5px solid rgba(255,255,255,.55);}
   .btn-outline-light:hover{border-color:rgba(255,255,255,.85);background:rgba(255,255,255,.14);}
 
   #stage{
-    position:relative;margin:0 auto;border-radius:20px;overflow:hidden;
+    position:relative;margin:0;border-radius:20px;overflow:hidden;
     box-shadow:var(--shadow),var(--ring);
     background:var(--stage);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;
   }
@@ -199,7 +201,7 @@
 
   /* ---------- 카메라 촬영 ---------- */
   .camera-stage{
-    position:relative;margin:0 auto;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;
+    position:relative;margin:0;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;
     background:var(--stage);box-shadow:var(--shadow),var(--ring);
   }
   #camCanvas{display:block;width:100%;height:100%;}
@@ -534,9 +536,11 @@
     /* 모바일은 전체 그리드 사용 — 좌우 여백을 최소 거터(12px)만 남기고
        헤더·사진 박스·토글 바·필터 그리드가 모두 같은 정렬선으로 화면 폭을 꽉 채운다.
        하단 패딩은 흐름 안에 들어온 저작권 표기 아래 여백 + 안전 영역 */
-    .app{padding:16px max(12px,env(safe-area-inset-right,0px)) calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) max(12px,env(safe-area-inset-left,0px));}
+    /* 상하 패딩을 같게 둬야 justify-content:center가 실제 화면 중앙과 일치한다
+       (안전 영역은 body 하단 패딩 + .app min-height 차감이 담당) */
+    .app{padding:16px max(12px,env(safe-area-inset-right,0px)) 16px max(12px,env(safe-area-inset-left,0px));}
     header{padding-bottom:16px;}
-    .dropzone{min-height:52dvh;border-radius:20px;padding:36px 18px;}
+    .dropzone{min-height:58dvh;border-radius:20px;padding:36px 18px;}
     .choice-btn{min-height:124px;font-size:16px;border-radius:18px;padding:20px 10px;}
     .choice-btn svg{width:34px;height:34px;}
     .drop-actions{gap:10px;}
@@ -604,6 +608,27 @@
     .rec-chip{padding:8px 6px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   }
 
+  /* 모바일 첫 화면: 선택 박스가 화면 전체 그리드를 채운다.
+     .app가 실제 뷰포트 높이(100dvh)를 그대로 차지한다 — 탭바 영역을 따로
+     비워두지 않으므로 하단 패딩 차감·body 하단 패딩을 이 화면에서는 적용하지 않는다.
+     헤더(위)·카피라이트(아래) 사이 남은 높이를 박스가 전부 차지해 빈 공간이 없고,
+     박스 안 내용은 세로 중앙에 앉는다. 내용이 화면보다 길면(가로 폰 등) 늘어나 스크롤된다. */
+  @media (max-width:640px){
+    body:not(.has-media){padding-bottom:0;}
+    body:not(.has-media) .app{
+      min-height:100dvh;justify-content:flex-start;
+    }
+    body:not(.has-media) header,
+    body:not(.has-media) .site-credit{flex:none;}
+    body:not(.has-media) main{
+      flex:1 1 auto;display:flex;flex-direction:column;min-height:0;width:100%;
+    }
+    body:not(.has-media) #photoSection{
+      flex:1 1 auto;display:flex;flex-direction:column;min-height:0;width:100%;
+    }
+    body:not(.has-media) .dropzone{flex:1 1 auto;min-height:0;width:100%;}
+  }
+
   /* 큰 폰·작은 태블릿 폭에서는 5열 — 위 max-width:640px 규칙보다 뒤에 있어야 덮어쓴다 */
   @media (min-width:481px) and (max-width:640px){
     .preset-row{grid-template-columns:repeat(5,minmax(0,1fr));}
@@ -614,18 +639,18 @@
      세로 사진이라 사진 박스가 좁아져도 필터 그리드·토글 바는 전체 폭을 유지한다
      (폭 동기화는 syncFilterBox·layoutStage가 담당). */
   @media (min-width:641px) and (max-width:1023px){
-    .app{padding:24px 20px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+    .app{padding:24px 20px;}
     .preset .nm{height:1.25em;}
   }
   @media (min-width:768px) and (max-width:1023px){
     :root{--more-pad:20px;}
-    .app{padding:28px 24px calc(32px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+    .app{padding:28px 24px;}
     header{padding-bottom:22px;}
     header h1.logo{font-size:29px;}
     header h1.logo.latin{font-size:25px;}
     .lang-seg button{padding:9px 14px;font-size:13.5px;}
     .btn-help{width:40px;height:40px;font-size:16px;}
-    .dropzone{min-height:52dvh;padding:52px 32px;}
+    .dropzone{min-height:60dvh;padding:52px 32px;}
     .btn{padding:12px 24px;font-size:15px;}
     .btn-toggle{padding:10px 14px 10px 17px;font-size:14px;}
     .btn-input{padding:10px 18px;font-size:14px;}
@@ -648,7 +673,7 @@
   }
   /* 가로 태블릿(높이가 짧음)은 사진 박스를 낮춰 컨트롤이 더 보이게 한다 */
   @media (min-width:768px) and (max-width:1023px) and (orientation:landscape){
-    .dropzone{min-height:48dvh;}
+    .dropzone{min-height:54dvh;}
   }
 
   /* ---------- 넓은 화면: 필터를 오른쪽 패널로 ----------
@@ -665,7 +690,7 @@
        패널 윗변은 사진 박스 윗변과, 아랫변은 사진 박스 아랫변과 맞춘다(start 정렬 + 높이 동기화). */
     main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:start;}
     #photoSection{min-width:0;}
-    .dropzone{min-height:min(58dvh,580px);}
+    .dropzone{min-height:min(64dvh,680px);}
     .control-panel{
       /* 높이는 syncFilterBox()가 메인 박스와 같게 설정한다.
          내용이 넘치면 패널 내부 스크롤, 남는 공간은 '더 조절'을 아래에 붙여 채운다. */
@@ -701,32 +726,33 @@
   }
   .preset-row.country .preset .nm{height:1.25em;}
 
-  /* ---------- 필터 오버레이 스트립 (모바일 · 짧은 가로 태블릿) ----------
-     판단: 태블릿 세로(641–1023px)는 7열 그리드 썸네일이 터치에 충분하고 사진과
-     동시에 보이므로 아래 그리드를 유지한다. 모바일과 높이가 짧은 가로 태블릿은
-     그리드가 사진을 화면 밖으로 밀어내므로, 탭+썸네일을 사진 위 하단 레이어로
-     띄워 좌우로 슬라이드하며 고르게 한다(placeFilterDock이 DOM을 옮긴다).
+  /* ---------- 스타일 스트립 (결과 화면 하단 · 카메라 오버레이) ----------
+     아이폰 카메라처럼 탭+썸네일을 한 줄 스트립으로 좌우 슬라이드하며 고른다.
+     결과 화면(1024px 미만)에서는 사진 아래 하단 바(#dockBar)에, 카메라 화면에서는
+     프리뷰 위 하단 레이어에 얹힌다(placeFilterDock이 DOM을 옮기고 .dock-strip을 붙인다).
      선택하면 즉시 사진에 적용되므로 보면서 고를 수 있다. */
   .filter-dock{min-width:0;}
-  #stage>.filter-dock,#cameraStage>.filter-dock{
-    position:absolute;left:10px;right:10px;bottom:10px;z-index:5;cursor:default;
-    padding:8px 10px 6px;border-radius:18px;
+  .filter-dock.dock-strip{
+    cursor:default;padding:8px 10px 6px;border-radius:18px;
     background:rgba(10,11,10,.84);
     -webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);
     border:1px solid rgba(255,255,255,.14);
     box-shadow:0 16px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
   }
-  #stage>.filter-dock .filter-tabs,#cameraStage>.filter-dock .filter-tabs{
+  #cameraStage>.filter-dock{
+    position:absolute;left:10px;right:10px;bottom:10px;z-index:5;
+  }
+  .filter-dock.dock-strip .filter-tabs{
     margin:0;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);
   }
-  #stage>.filter-dock .filter-tabs button,#cameraStage>.filter-dock .filter-tabs button{
+  .filter-dock.dock-strip .filter-tabs button{
     color:#c9cbc6;font-size:14px;padding:6px;min-height:38px;
   }
-  #stage>.filter-dock .filter-tabs button.on,#cameraStage>.filter-dock .filter-tabs button.on{
+  .filter-dock.dock-strip .filter-tabs button.on{
     background:var(--ink);color:var(--bg);
   }
   /* 썸네일은 한 줄 가로 스크롤 — 양끝 페이드로 더 있음을 알린다 */
-  #stage>.filter-dock .preset-row,#cameraStage>.filter-dock .preset-row{
+  .filter-dock.dock-strip .preset-row{
     display:flex;overflow-x:auto;overflow-y:hidden;
     gap:10px;margin:8px 0 0;padding:2px 2px 4px;
     scroll-snap-type:x proximity;overscroll-behavior-x:contain;
@@ -735,28 +761,122 @@
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);
     mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);
   }
-  #stage>.filter-dock .preset-row::-webkit-scrollbar,
-  #cameraStage>.filter-dock .preset-row::-webkit-scrollbar{display:none;}
-  #stage>.filter-dock .preset,#cameraStage>.filter-dock .preset{
+  .filter-dock.dock-strip .preset-row::-webkit-scrollbar{display:none;}
+  .filter-dock.dock-strip .preset{
     flex:0 0 80px;width:80px;scroll-snap-align:center;color:#c9cbc6;
   }
-  #stage>.filter-dock .preset.active,#cameraStage>.filter-dock .preset.active{color:#fff;}
-  #stage>.filter-dock .preset .nm,#cameraStage>.filter-dock .preset .nm{
+  .filter-dock.dock-strip .preset.active{color:#fff;}
+  .filter-dock.dock-strip .preset .nm{
     font-size:14px;height:1.3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;
   }
   /* 카메라 안내(권한 거부 등)는 필터 레이어보다 위에 */
   .cam-msg{z-index:6;}
-  /* 오버레이가 사진 하단을 덮으므로 비교 핸들 그립은 위쪽으로 */
-  @media (max-width:640px),
-         (min-width:641px) and (max-width:1023px) and (orientation:landscape) and (max-height:760px){
-    #handle .grip{top:34%;}
-  }
-  /* 높이가 짧으면(가로 폰·가로 태블릿) 스트립을 더 얇게 — 사진이 가려지는 면적을 줄인다 */
+  /* 높이가 짧으면(가로 폰·가로 태블릿) 스트립을 더 얇게 */
   @media (max-height:560px){
-    #stage>.filter-dock,#cameraStage>.filter-dock{left:8px;right:8px;bottom:8px;padding:8px 8px 6px;border-radius:16px;}
-    #stage>.filter-dock .filter-tabs button,#cameraStage>.filter-dock .filter-tabs button{padding:6px;}
-    #stage>.filter-dock .preset-row,#cameraStage>.filter-dock .preset-row{margin-top:8px;gap:8px;}
-    #stage>.filter-dock .preset,#cameraStage>.filter-dock .preset{flex-basis:68px;width:68px;}
+    .filter-dock.dock-strip{padding:8px 8px 6px;border-radius:16px;}
+    #cameraStage>.filter-dock{left:8px;right:8px;bottom:8px;}
+    .filter-dock.dock-strip .filter-tabs button{padding:6px;}
+    .filter-dock.dock-strip .preset-row{margin-top:8px;gap:8px;}
+    .filter-dock.dock-strip .preset{flex-basis:68px;width:68px;}
+  }
+
+  /* ---------- 결과 화면: 아이폰 카메라식 (1024px 미만) ----------
+     사진이 화면을 채우고, 하단 스타일 스트립과 사진 위 최소 컨트롤만 남긴다.
+     헤더·카피라이트·보기 토글 바·입력 버튼·추천 바는 숨기고(상단 바가 대신한다),
+     강도·더 조절은 '조절' 버튼으로 여는 하단 시트에 모은다.
+     저장 버튼은 스타일을 고른 뒤에야 나타난다(body.style-chosen). */
+  #resultTopBar,#saveFloat,#dockBar{display:none;}
+  #adjustClose{display:none;}
+  /* 저장 버튼·힌트 교대 — 고르기 전에는 힌트만, 고른 뒤에는 저장 버튼만 */
+  #downloadBtn{transition:opacity .25s ease,transform .25s ease,visibility .25s,filter .15s;}
+  body:not(.style-chosen) #downloadBtn,
+  body:not(.style-chosen) #downloadAllBtn{
+    opacity:0;visibility:hidden;transform:translateY(10px);pointer-events:none;
+  }
+  .view-bar{position:relative;}
+  #saveHint{
+    position:absolute;right:0;top:50%;transform:translateY(-50%);
+    color:var(--sub);font-size:13.5px;font-weight:600;white-space:nowrap;
+    transition:opacity .2s;
+  }
+  body.style-chosen #saveHint{opacity:0;visibility:hidden;}
+  @media (max-width:1023px){
+    body.result-mode .app{padding:0;justify-content:flex-start;}
+    body.result-mode header,body.result-mode .site-credit,
+    body.result-mode .view-bar,body.result-mode .stage-bar,
+    body.result-mode .rec-bar{display:none!important;}
+    body.result-mode main,body.result-mode #photoSection{width:100%;}
+    body.result-mode #stage{border-radius:0;box-shadow:none;}
+    body.result-mode .tag{top:62px;}
+    /* 여러 장 썸네일은 사진 위 왼쪽 아래에 작게 */
+    body.result-mode #thumbs{
+      position:absolute;left:10px;bottom:10px;z-index:6;margin:0;cursor:default;
+    }
+    body.result-mode #dockBar{
+      display:block;background:var(--bg);padding:8px 10px 10px;
+    }
+    body.result-mode #resultTopBar{
+      display:flex;position:absolute;z-index:6;cursor:default;
+      top:calc(10px + env(safe-area-inset-top,0px));left:10px;right:10px;
+      justify-content:space-between;gap:8px;
+    }
+    .rtb-group{display:flex;gap:6px;min-width:0;}
+    .rtb-btn{
+      display:inline-flex;align-items:center;gap:6px;flex:none;
+      min-height:42px;padding:8px 13px;border-radius:999px;cursor:pointer;
+      border:1px solid rgba(255,255,255,.20);color:#f2f2ee;
+      background:rgba(10,11,10,.62);
+      -webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);
+      font-size:14px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
+      transition:background .15s,color .15s,transform .08s;
+    }
+    .rtb-btn:active{transform:scale(.96);}
+    .rtb-btn svg{width:17px;height:17px;flex:none;}
+    .rtb-btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink);}
+    /* 저장 버튼은 사진 위 오른쪽 아래에 떠서 나타난다 — 사진 크기는 변하지 않는다 */
+    body.result-mode #saveFloat{
+      display:flex;align-items:center;justify-content:flex-end;
+      position:absolute;right:12px;bottom:12px;z-index:6;cursor:default;
+    }
+    #saveFloatHint{
+      padding:10px 14px;border-radius:999px;white-space:nowrap;
+      background:rgba(10,11,10,.62);color:#e8e8e2;
+      border:1px solid rgba(255,255,255,.16);
+      -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+      font-size:14px;font-weight:600;transition:opacity .2s;
+    }
+    body.style-chosen #saveFloatHint{display:none;}
+    #saveFloat #downloadBtn{
+      min-width:136px;min-height:56px;padding:14px 30px;
+      font-size:16px;border-radius:999px;
+    }
+    /* 강도·더 조절 시트 — 평소엔 숨어 있고 '조절'로만 열린다 */
+    body.result-mode .control-panel{
+      position:fixed;z-index:55;left:12px;right:12px;
+      bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      width:auto!important;max-width:560px;margin:0 auto!important;
+      max-height:72dvh;overflow-y:auto;overscroll-behavior:contain;
+      background:#171918;border:1px solid var(--chip-line);border-radius:20px;
+      padding:18px 16px 16px;box-shadow:0 28px 64px rgba(0,0,0,.68);
+      opacity:0;transform:translateY(18px);pointer-events:none;
+      transition:opacity .22s ease,transform .26s cubic-bezier(.2,.9,.25,1);
+    }
+    body.result-mode .control-panel.adjust-open{
+      opacity:1;transform:none;pointer-events:auto;
+    }
+    body.result-mode .control-panel .intensity-row{margin-top:0;padding-right:36px;}
+    body.result-mode .more-sheet{z-index:56;}
+    body.result-mode #adjustClose{
+      display:flex;position:absolute;top:10px;right:10px;z-index:1;
+      width:34px;height:34px;border-radius:50%;appearance:none;cursor:pointer;
+      border:1px solid var(--line);background:var(--chip);color:var(--sub);
+      font-size:15px;line-height:1;align-items:center;justify-content:center;padding:0;
+    }
+  }
+  @media (max-width:640px){
+    /* 좁은 화면에서는 추가·카메라·조절을 아이콘만으로 — 전후·원본 라벨은 남긴다 */
+    .rtb-btn{padding:8px 11px;}
+    #rtbAdd .rtb-lab,#rtbCam .rtb-lab,#rtbAdjust .rtb-lab{display:none;}
   }
 
   /* ---------- 하단 저작권 표기 ----------
@@ -857,8 +977,33 @@
             <span class="tag tag-l" id="tagL">원본</span>
             <span class="tag tag-r" id="tagR">클래식 크롬</span>
           </div>
+          <!-- 결과 화면(모바일·태블릿) 최소 컨트롤 — 아이폰 카메라처럼 사진 위에 얹는다 -->
+          <div id="resultTopBar">
+            <div class="rtb-group">
+              <button class="rtb-btn" id="rtbAdd" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <span class="rtb-lab" id="rtbAddLab">추가</span>
+              </button>
+              <button class="rtb-btn" id="rtbCam" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="14" r="3.5"/></svg>
+                <span class="rtb-lab" id="rtbCamLab">카메라</span>
+              </button>
+            </div>
+            <div class="rtb-group">
+              <button class="rtb-btn" id="rtbCompare" type="button" aria-pressed="true"><span id="rtbCompareLab">전후</span></button>
+              <button class="rtb-btn" id="rtbHold" type="button" aria-pressed="false"><span id="rtbHoldLab">원본</span></button>
+              <button class="rtb-btn" id="rtbAdjust" type="button" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>
+                <span class="rtb-lab" id="rtbAdjustLab">조절</span>
+              </button>
+            </div>
+          </div>
+          <!-- 스타일을 고른 뒤에야 저장 버튼이 이 자리에 나타난다(placeFilterDock이 버튼을 옮긴다) -->
+          <div id="saveFloat"><span id="saveFloatHint">스타일을 고르면 저장할 수 있어요</span></div>
         </div>
       </div>
+      <!-- 결과 화면 하단 스타일 스트립 자리 (모바일·태블릿) -->
+      <div id="dockBar"></div>
 
       <!-- 보기 토글·저장은 사진 결과 바로 아래 — 모바일·데스크톱 모두 사진 쪽에 둔다 -->
       <div class="view-bar" id="viewBar" hidden>
@@ -874,6 +1019,7 @@
             <span class="toggle-state" aria-hidden="true">OFF</span>
           </button>
         </div>
+        <span id="saveHint">스타일을 고르면 저장할 수 있어요</span>
         <button class="btn btn-primary" id="downloadBtn" type="button" disabled>저장</button>
       </div>
 
@@ -918,6 +1064,7 @@
     </section>
 
     <aside class="control-panel" id="controlPanel">
+    <button id="adjustClose" type="button" aria-label="닫기">✕</button>
     <!-- 탭+프리셋은 한 덩어리(filter-dock)로 묶어, 모바일·짧은 가로 태블릿에서는
          사진/카메라 화면 위 하단 오버레이 스트립으로 옮겨 슬라이드하며 고르게 한다 -->
     <div class="filter-dock" id="filterDock">
@@ -1192,7 +1339,7 @@ var STRINGS = {
     dropBig:"사진을 찍을까요, 고를까요?",
     dropSmall:"찍거나 고르면 바로 필름 스타일을 입힐 수 있어요.<br/>끌어다 놓거나 붙여넣어도 돼요.",
     pick:"사진 선택", sampleTry:"사진 없이 샘플로 체험하기", origAlt:"원본 사진", original:"원본",
-    compare:"전후 비교", hold:"원본 보기", addPhoto:"사진 추가", presetRowLabel:"필름 프리셋", tabCamera:"카메라 스타일", tabCountry:"국가별", filterTabsLabel:"필터 그룹",
+    compare:"전후 비교", hold:"원본 보기", addPhoto:"사진 추가", addShort:"추가", camShort:"카메라", compareShort:"전후", holdShort:"원본", adjust:"조절", pickStyleHint:"스타일을 고르면 저장할 수 있어요", presetRowLabel:"필름 프리셋", tabCamera:"카메라 스타일", tabCountry:"국가별", filterTabsLabel:"필터 그룹",
     viewGroup:"보기", inputGroup:"사진 가져오기",
     intensity:"강도", reset:"초기화", resetLabel:"설정 초기화",
     resetTitle:"프리셋과 조절값을 기본값으로 되돌리기", more:"더 조절",
@@ -1248,7 +1395,7 @@ var STRINGS = {
     dropBig:"Take a photo, or choose one?",
     dropSmall:"Take or choose a photo and give it a film look right away.<br/>You can also drop or paste one.",
     pick:"Choose photo", sampleTry:"Try the sample without a photo", origAlt:"Original photo", original:"Original",
-    compare:"Before / after", hold:"Original", addPhoto:"Add photo", presetRowLabel:"Film presets", tabCamera:"Camera styles", tabCountry:"Countries", filterTabsLabel:"Filter group",
+    compare:"Before / after", hold:"Original", addPhoto:"Add photo", addShort:"Add", camShort:"Camera", compareShort:"Compare", holdShort:"Original", adjust:"Adjust", pickStyleHint:"Pick a style to save", presetRowLabel:"Film presets", tabCamera:"Camera styles", tabCountry:"Countries", filterTabsLabel:"Filter group",
     viewGroup:"View", inputGroup:"Add photos",
     intensity:"Intensity", reset:"Reset", resetLabel:"Reset settings",
     resetTitle:"Restore preset and adjustments to defaults", more:"More adjustments",
@@ -1304,7 +1451,7 @@ var STRINGS = {
     dropBig:"写真を撮りますか、選びますか？",
     dropSmall:"撮るか選ぶだけで、すぐにフィルム調にできます。<br/>ドラッグ＆ドロップや貼り付けもOKです。",
     pick:"写真を選ぶ", sampleTry:"写真なしでサンプルを試す", origAlt:"元の写真", original:"元画像",
-    compare:"前後比較", hold:"元画像を見る", addPhoto:"写真を追加", presetRowLabel:"フィルムプリセット", tabCamera:"カメラスタイル", tabCountry:"国別", filterTabsLabel:"フィルターグループ",
+    compare:"前後比較", hold:"元画像を見る", addPhoto:"写真を追加", addShort:"追加", camShort:"カメラ", compareShort:"前後", holdShort:"元画像", adjust:"調整", pickStyleHint:"スタイルを選ぶと保存できます", presetRowLabel:"フィルムプリセット", tabCamera:"カメラスタイル", tabCountry:"国別", filterTabsLabel:"フィルターグループ",
     viewGroup:"表示", inputGroup:"写真を追加",
     intensity:"強さ", reset:"リセット", resetLabel:"設定をリセット",
     resetTitle:"プリセットと調整値を初期値に戻す", more:"詳細調整",
@@ -1470,6 +1617,19 @@ function applyLanguage(next, save){
   $("tagL").textContent = t("original");
   $("compareLab").textContent = t("compare");
   $("holdLab").textContent = t("hold");
+  $("rtbAddLab").textContent = t("addShort");
+  $("rtbAdd").setAttribute("aria-label", t("addPhoto"));
+  $("rtbCamLab").textContent = t("camShort");
+  $("rtbCam").setAttribute("aria-label", t("camera"));
+  $("rtbCompareLab").textContent = t("compareShort");
+  $("rtbCompare").setAttribute("aria-label", t("compare"));
+  $("rtbHoldLab").textContent = t("holdShort");
+  $("rtbHold").setAttribute("aria-label", t("hold"));
+  $("rtbAdjustLab").textContent = t("adjust");
+  $("rtbAdjust").setAttribute("aria-label", t("more"));
+  $("adjustClose").setAttribute("aria-label", t("camClose"));
+  $("saveHint").textContent = t("pickStyleHint");
+  $("saveFloatHint").textContent = t("pickStyleHint");
   $("viewGroup").setAttribute("aria-label", t("viewGroup"));
   $("inputGroup").setAttribute("aria-label", t("inputGroup"));
   $("addBtnLab").textContent = t("addPhoto");
@@ -1822,17 +1982,17 @@ var moreOpen = false, moreBelow = false, moreCloseTimer = null;
 
 /* 필터 박스 크기를 메인 박스(사진)와 맞춘다.
    넓은 화면(오른쪽 패널): 패널 높이를 메인 박스 높이와 같게 — 위·아래 정렬선 일치.
-   모바일·태블릿(1024px 미만, 사진 아래): 전체 그리드라 패널이 화면 폭을 꽉 채운다.
+   모바일·태블릿 결과 화면: 사진 풀스크린 + 하단 스타일 스트립(아이폰 카메라식).
    메인 박스는 상태에 따라 드롭존 / 사진 / 카메라 화면 중 보이는 것이다. */
-/* 필터 오버레이 전환 기준: 모바일(640px 이하)과 높이가 짧은 가로 태블릿.
-   태블릿 세로는 그리드가 사진과 동시에 보여 더 나으므로 아래 그리드를 유지한다. */
+/* 카메라 화면 오버레이 전환 기준: 모바일(640px 이하)과 높이가 짧은 가로 태블릿.
+   결과 화면은 1024px 미만 전체가 풀스크린 + 하단 스트립이다. */
 var filterOverlayMq = window.matchMedia(
   "(max-width:640px), (min-width:641px) and (max-width:1023px) and (orientation:landscape) and (max-height:760px)");
 function filterDockInOverlay(){
   var dock = $("filterDock");
-  return dock && (dock.parentElement === $("stage") || dock.parentElement === $("cameraStage"));
+  return dock && dock.classList.contains("dock-strip");
 }
-/* 오버레이 스트립에서 선택된 프리셋이 가운데 보이게 스크롤한다.
+/* 스트립에서 선택된 프리셋이 가운데 보이게 스크롤한다.
    선택이 현재 탭에 없으면(탭만 바꾼 경우) 처음부터 보여준다. */
 function scrollActivePreset(){
   if (!filterDockInOverlay()) return;
@@ -1843,28 +2003,48 @@ function scrollActivePreset(){
     row.scrollLeft += (ar.left - rr.left) - (row.clientWidth - ar.width) / 2;
   });
 }
-/* 탭+프리셋 덩어리를 결과/카메라 화면 위 오버레이로 옮기거나 패널로 되돌린다.
-   상태 전환(사진 로드·카메라 열기/닫기·삭제)과 화면 크기 변경 모두
-   syncFilterBox를 거치므로 여기서 한 번만 처리한다. */
+/* 결과 화면(1024px 미만)에서는 스타일 스트립을 사진 아래 하단 바에, 저장 버튼을
+   사진 위 오른쪽 아래에, 썸네일을 사진 위 왼쪽 아래에 둔다. 카메라 화면에서는
+   스트립을 프리뷰 위 레이어로, 그 외(넓은 화면·첫 화면)에서는 패널로 되돌린다.
+   상태 전환과 화면 크기 변경 모두 여기를 거치므로 한 번만 처리한다.
+   박스 폭·높이를 재기 전에 호출해야 한다(layoutStage·layoutCamera 첫머리). */
 function placeFilterDock(){
   var dock = $("filterDock");
   if (!dock) return;
+  var result = !$("stageWrap").hidden;
+  var full = result && window.innerWidth < 1024;
+  document.body.classList.toggle("result-mode", full);
+  if (!full) $("controlPanel").classList.remove("adjust-open");
   var target = null;
-  if (filterOverlayMq.matches){
-    if (!$("cameraWrap").hidden) target = $("cameraStage");
-    else if (!$("stageWrap").hidden) target = $("stage");
-  }
+  if (full) target = $("dockBar");
+  else if (filterOverlayMq.matches && !$("cameraWrap").hidden) target = $("cameraStage");
   if (target){
     if (dock.parentElement !== target){ target.appendChild(dock); scrollActivePreset(); }
   } else if (dock.parentElement !== $("controlPanel")){
     $("controlPanel").insertBefore(dock, $("intensityRow"));
   }
+  dock.classList.toggle("dock-strip", !!target);
+  var save = $("downloadBtn");
+  if (full){
+    if (save.parentElement !== $("saveFloat")) $("saveFloat").appendChild(save);
+  } else if (save.parentElement !== $("viewBar")){
+    $("viewBar").appendChild(save);
+  }
+  var thumbs = $("thumbs");
+  if (full){
+    if (thumbs.parentElement !== $("stage")) $("stage").appendChild(thumbs);
+  } else if (thumbs.parentElement !== $("photoSection")){
+    $("photoSection").insertBefore(thumbs, $("recBar"));
+  }
 }
 if (filterOverlayMq.addEventListener) filterOverlayMq.addEventListener("change", function(){
-  placeFilterDock(); layoutStage(); layoutCamera();
+  layoutStage(); layoutCamera();
 });
 /* 오버레이 위 조작(슬라이드·탭·선택)이 사진 전후 비교 드래그로 번지지 않게 막는다 */
 $("filterDock").addEventListener("pointerdown", function(e){ e.stopPropagation(); });
+$("resultTopBar").addEventListener("pointerdown", function(e){ e.stopPropagation(); });
+$("saveFloat").addEventListener("pointerdown", function(e){ e.stopPropagation(); });
+$("thumbs").addEventListener("pointerdown", function(e){ e.stopPropagation(); });
 
 function syncFilterBox(){
   /* 단계형 흐름: 사진이 있거나 카메라가 열려 있을 때만 스타일 메뉴를 보인다 */
@@ -1964,51 +2144,65 @@ function syncIntensityRow(){
 function layoutStage(){
   var item = state.items[state.current];
   if (!item){ syncFilterBox(); return; }
+  /* 폭을 재기 전에 has-media·결과 모드를 먼저 반영한다 — 안 그러면 첫 화면 폭(792px)으로
+     재서 패널이 나타난 뒤에도 박스가 좁게 남고, 스트립 높이도 잴 수 없다 */
+  document.body.classList.add("has-media");
+  placeFilterDock();
   var stage = $("stage");
   var wrapW = stage.parentElement.clientWidth;
-  var maxH = Math.min(window.innerHeight * .68, 820);
-  /* 넓은 화면: 헤더·보기 토글·여백까지 뷰포트 안에 들어와 전체가 중앙에 앉도록 사진 높이를 제한 */
-  if (window.innerWidth >= 1024) maxH = Math.max(320, Math.min(window.innerHeight * .76, 900, window.innerHeight - 196));
-  /* 태블릿은 사진 아래 컨트롤이 보이도록 높이를 조금 더 제한한다(가로 태블릿은 더 낮게) */
-  if (window.innerWidth >= 641 && window.innerWidth < 1024)
-    maxH = Math.min(window.innerHeight * (window.innerHeight < 700 ? .56 : .62), 860);
-  var ar = item.w / item.h;
-  /* 모바일·태블릿은 전체 그리드 — 사진 비율과 무관하게 박스 폭은 그리드 폭으로 고정하고,
-     높이에만 상한을 둔다. 세로 사진은 박스 안에서 프레임이 가운데 정렬(contain)되어
-     토글·저장·필터 그리드와 좌우 정렬선이 항상 일치하고, 컨트롤이 화면 밖으로 밀리지 않는다. */
-  var frame = $("stageFrame"), w, boxH;
-  if (window.innerWidth < 1024){
-    var capH = window.innerHeight * .60; /* 모바일은 필터가 사진 위 레이어라 사진을 더 크게 잡는다 */
-    w = wrapW;
-    boxH = Math.min(w / ar, capH);
-    var fw = Math.min(w, boxH * ar), fh = fw / ar;
-    frame.style.width = fw + "px"; frame.style.height = fh + "px";
-    frame.style.left = ((w - fw) / 2) + "px"; frame.style.top = ((boxH - fh) / 2) + "px";
-    frame.style.right = "auto"; frame.style.bottom = "auto";
-  } else {
-    w = Math.min(wrapW, maxH * ar);
-    boxH = w / ar;
-    frame.style.width = ""; frame.style.height = "";
-    frame.style.left = ""; frame.style.top = "";
-    frame.style.right = ""; frame.style.bottom = "";
+  /* 박스 높이 상한 — 헤더·보기 토글·카피라이트·여백까지 뷰포트 안에 들어와
+     전체 UI가 화면 정중앙에 앉도록 제한한다(넓은 화면 기준 여백 합 ≈ 232px) */
+  var extra = 0;
+  if (window.innerWidth >= 1024){
+    /* 추천 바·썸네일이 사진 아래에 붙으면 그만큼 박스를 낮춰 전체가 중앙에 앉게 한다 */
+    if (!$("recBar").hidden) extra += $("recBar").offsetHeight + 18;
+    if ($("thumbs").children.length) extra += $("thumbs").offsetHeight + 14;
   }
+  var ar = item.w / item.h;
+  var frame = $("stageFrame");
+  var w = wrapW;
+  var boxH;
+  if (window.innerWidth < 1024){
+    /* 결과 화면 풀스크린 — 하단 스타일 스트립을 뺀 화면 전체 높이를 사진 박스가 채우고,
+       프레임은 그 안에서 가운데 정렬(contain)된다. 저장 버튼이 나타나도 크기는 변하지 않는다. */
+    var bottomPad = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
+    boxH = Math.max(240, window.innerHeight - bottomPad - $("dockBar").offsetHeight);
+  } else {
+    /* 넓은 화면은 전체 그리드 — 박스 폭은 열 폭으로 고정하고 높이에만 상한을 둔다.
+       세로 사진은 프레임이 가운데 정렬되어 헤더·토글·패널과 정렬선이 일치한다. */
+    var capH = Math.max(320, Math.min(window.innerHeight * .76, 900, window.innerHeight - 232 - extra));
+    boxH = Math.min(w / ar, capH);
+  }
+  var fw = Math.min(w, boxH * ar), fh = fw / ar;
+  frame.style.width = fw + "px"; frame.style.height = fh + "px";
+  frame.style.left = ((w - fw) / 2) + "px"; frame.style.top = ((boxH - fh) / 2) + "px";
+  frame.style.right = "auto"; frame.style.bottom = "auto";
   stage.style.width = w + "px";
   stage.style.height = boxH + "px";
-  /* 사진 아래 요소(보기 토글·썸네일·추천)의 폭 — 넓은 화면은 사진과 같은 폭으로 좌우 라인을 맞추고,
-     모바일·태블릿은 전체 그리드 폭을 쓴다.
+  /* 사진 아래 요소(보기 토글·썸네일·추천)도 박스와 같은 그리드 폭으로 좌우 라인을 맞춘다.
      stage-bar(입력 그룹)가 오른쪽 패널로 옮겨진 넓은 화면에서는 패널 폭을 그대로 쓴다. */
-  var barW = window.innerWidth < 1024 ? wrapW : w;
-  ["viewBar", "thumbs", "recBar"].forEach(function(id){
+  ["viewBar", "recBar"].forEach(function(id){
     var el = $(id);
-    el.style.width = barW + "px";
-    el.style.marginLeft = "auto";
-    el.style.marginRight = "auto";
+    el.style.width = w + "px";
+    el.style.marginLeft = "0";
+    el.style.marginRight = "0";
   });
+  /* 썸네일은 넓은 화면에서만 박스 폭, 결과 화면에서는 사진 위 왼쪽 아래 오버레이라 자동 폭 */
+  var thumbsEl = $("thumbs");
+  if (window.innerWidth >= 1024){
+    thumbsEl.style.width = w + "px";
+    thumbsEl.style.marginLeft = "0";
+    thumbsEl.style.marginRight = "0";
+  } else {
+    thumbsEl.style.width = "";
+    thumbsEl.style.marginLeft = "";
+    thumbsEl.style.marginRight = "";
+  }
   var bar = $("stageBar");
   if (bar.parentElement === $("photoSection")){
-    bar.style.width = barW + "px";
-    bar.style.marginLeft = "auto";
-    bar.style.marginRight = "auto";
+    bar.style.width = w + "px";
+    bar.style.marginLeft = "0";
+    bar.style.marginRight = "0";
   } else {
     bar.style.width = "";
     bar.style.marginLeft = "";
@@ -2033,6 +2227,10 @@ function updateCompare(){
   $("stage").style.cursor = state.compare ? "ew-resize" : "default";
   syncViewToggle($("compareBtn"), state.compare);
   syncViewToggle($("holdBtn"), state.original);
+  $("rtbCompare").classList.toggle("on", state.compare);
+  $("rtbCompare").setAttribute("aria-pressed", state.compare ? "true" : "false");
+  $("rtbHold").classList.toggle("on", state.original);
+  $("rtbHold").setAttribute("aria-pressed", state.original ? "true" : "false");
   $("tagL").style.display = pos > 4 ? "block" : "none";
   $("tagR").style.display = pos < 96 ? "block" : "none";
   $("tagR").textContent = pName(state.preset);
@@ -2084,6 +2282,9 @@ function selectItem(idx){
   syncIntensityRow();
   $("origImg").src = item.url;
   $("downloadBtn").disabled = false;
+  /* 저장 버튼은 이 사진에서 스타일을 고른 뒤에야 나타난다 */
+  document.body.classList.toggle("style-chosen", !!item.styleChosen);
+  $("controlPanel").classList.remove("adjust-open");
   renderThumbs();
   layoutStage();
   renderPreview();
@@ -2108,6 +2309,7 @@ function renderThumbs(){
       if (!state.items.length){
         state.current = -1;
         $("dropzone").hidden = false; $("stageWrap").hidden = true; $("viewBar").hidden = true; $("stageBar").hidden = true;
+        document.body.classList.remove("style-chosen");
         syncIntensityRow();
         syncFilterBox();
         $("downloadBtn").disabled = true; renderThumbs();
@@ -2399,6 +2601,10 @@ function buildPresetThumbs(){
 }
 function selectPreset(p){
   state.preset = p;
+  if (!$("stageWrap").hidden && state.items[state.current]){
+    state.items[state.current].styleChosen = true;
+    document.body.classList.add("style-chosen");
+  }
   state.filterTab = isCountry(p) ? "country" : "camera";
   state.grain = p.grain; state.vignette = p.vignette;
   $("grain").value = p.grain; $("grainVal").textContent = p.grain;
@@ -2460,45 +2666,37 @@ function hideCamMsg(){
 }
 function layoutCamera(){
   if ($("cameraWrap").hidden) return;
+  /* 폭을 재기 전에 has-media·스트립 위치를 먼저 반영한다 — 카메라가 없을 때처럼
+     이후 재측정이 없는 경우에도 박스가 그리드 폭으로 잡히게 */
+  document.body.classList.add("has-media");
+  placeFilterDock();
   var vw = camVideo.videoWidth || 16, vh = camVideo.videoHeight || 9;
   var ar = vw / vh;
   var wrapW = $("cameraWrap").clientWidth;
-  var maxH = Math.min(window.innerHeight * .68, 820);
-  /* 촬영 컨트롤까지 뷰포트 안에 들어와 전체가 중앙에 앉도록 제한 */
-  if (window.innerWidth >= 1024) maxH = Math.max(320, Math.min(window.innerHeight * .76, 900, window.innerHeight - 252));
-  if (window.innerWidth >= 641 && window.innerWidth < 1024)
-    maxH = Math.min(window.innerHeight * (window.innerHeight < 700 ? .56 : .62), 860);
-  /* 모바일·태블릿은 전체 그리드 — 프리뷰 비율과 무관하게 박스 폭은 그리드 폭으로 고정,
+  /* 박스 높이 상한 — 헤더·촬영 컨트롤·안내·카피라이트까지 뷰포트 안에 들어와
+     전체 UI가 화면 정중앙에 앉도록 제한한다(넓은 화면 기준 여백 합 ≈ 276px) */
+  var capH = window.innerWidth >= 1024
+    ? Math.max(320, Math.min(window.innerHeight * .76, 900, window.innerHeight - 276))
+    : window.innerHeight * .60;
+  /* 모든 화면에서 전체 그리드 — 프리뷰 비율과 무관하게 박스 폭은 그리드(열) 폭으로 고정,
      높이에만 상한을 두고 영상 프레임은 박스 안에서 가운데 정렬(contain)한다.
      세로 프리뷰여도 촬영 컨트롤이 화면 밖으로 밀리지 않고 정렬선이 유지된다. */
-  var stageEl = $("cameraStage"), frame = $("camFrame"), w;
-  if (window.innerWidth < 1024){
-    var capH = window.innerHeight * .60; /* 모바일은 필터가 사진 위 레이어라 사진을 더 크게 잡는다 */
-    w = wrapW;
-    var boxH = Math.min(w / ar, capH);
-    var fw = Math.min(w, boxH * ar), fh = fw / ar;
-    stageEl.style.width = w + "px";
-    stageEl.style.height = boxH + "px";
-    stageEl.style.aspectRatio = "auto";
-    frame.style.width = fw + "px"; frame.style.height = fh + "px";
-    frame.style.left = ((w - fw) / 2) + "px"; frame.style.top = ((boxH - fh) / 2) + "px";
-    frame.style.right = "auto"; frame.style.bottom = "auto";
-  } else {
-    w = Math.min(wrapW, maxH * ar);
-    stageEl.style.width = w + "px";
-    stageEl.style.height = "";
-    stageEl.style.aspectRatio = vw + " / " + vh;
-    frame.style.width = ""; frame.style.height = "";
-    frame.style.left = ""; frame.style.top = "";
-    frame.style.right = ""; frame.style.bottom = "";
-  }
-  /* 촬영 컨트롤·안내 문구 폭 — 넓은 화면은 카메라 화면과 같게, 모바일·태블릿은 전체 그리드 폭으로 */
-  var barW = window.innerWidth < 1024 ? wrapW : w;
+  var stageEl = $("cameraStage"), frame = $("camFrame");
+  var w = wrapW;
+  var boxH = Math.min(w / ar, capH);
+  var fw = Math.min(w, boxH * ar), fh = fw / ar;
+  stageEl.style.width = w + "px";
+  stageEl.style.height = boxH + "px";
+  stageEl.style.aspectRatio = "auto";
+  frame.style.width = fw + "px"; frame.style.height = fh + "px";
+  frame.style.left = ((w - fw) / 2) + "px"; frame.style.top = ((boxH - fh) / 2) + "px";
+  frame.style.right = "auto"; frame.style.bottom = "auto";
+  /* 촬영 컨트롤·안내 문구도 박스와 같은 그리드 폭으로 좌우 라인을 맞춘다 */
   [document.querySelector(".cam-controls"), document.querySelector(".cam-hint")].forEach(function(el){
     if (!el) return;
-    el.style.width = barW + "px";
-    el.style.marginLeft = "auto";
-    el.style.marginRight = "auto";
+    el.style.width = w + "px";
+    el.style.marginLeft = "0";
+    el.style.marginRight = "0";
   });
   syncFilterBox();
 }
@@ -2721,6 +2919,27 @@ $("holdBtn").addEventListener("click", function(){
   updateCompare();
 });
 
+/* 결과 화면 상단 최소 컨트롤 — 기존 버튼 동작을 그대로 쓴다 */
+$("rtbAdd").addEventListener("click", function(){ $("addBtn").click(); });
+$("rtbCam").addEventListener("click", function(){ $("cameraBtn2").click(); });
+$("rtbCompare").addEventListener("click", function(){ $("compareBtn").click(); });
+$("rtbHold").addEventListener("click", function(){ $("holdBtn").click(); });
+function setAdjustOpen(open){
+  $("controlPanel").classList.toggle("adjust-open", open);
+  $("rtbAdjust").setAttribute("aria-expanded", open ? "true" : "false");
+  if (!open && moreOpen) closeMore();
+}
+$("rtbAdjust").addEventListener("click", function(){
+  setAdjustOpen(!$("controlPanel").classList.contains("adjust-open"));
+});
+$("adjustClose").addEventListener("click", function(){ setAdjustOpen(false); });
+document.addEventListener("pointerdown", function(e){
+  var panel = $("controlPanel");
+  if (panel.classList.contains("adjust-open") &&
+      !panel.contains(e.target) && !$("rtbAdjust").contains(e.target))
+    setAdjustOpen(false);
+});
+
 /* 슬라이더 */
 function bindSlider(id, valId, key){
   $(id).addEventListener("input", function(){
@@ -2840,13 +3059,14 @@ document.addEventListener("keydown", function(e){
 (function(){
   var mq = window.matchMedia("(min-width:1024px)");
   var bar = $("stageBar"), section = $("photoSection"),
-      panel = document.querySelector(".control-panel"), thumbs = $("thumbs");
+      panel = document.querySelector(".control-panel");
   function place(){
     if (mq.matches){
       panel.insertBefore(bar, panel.firstChild);
       bar.style.width = ""; bar.style.marginLeft = ""; bar.style.marginRight = "";
     } else {
-      section.insertBefore(bar, thumbs);
+      /* 썸네일은 결과 화면에서 사진 위로 옮겨져 있을 수 있어 기준점으로 쓰지 않는다 */
+      section.insertBefore(bar, $("recBar"));
     }
     layoutStage();   /* 옮긴 자리에 맞춰 사진·아래 요소 폭을 다시 맞춘다 */
   }
