@@ -149,6 +149,10 @@
     box-shadow:var(--shadow),var(--ring);
     background:var(--stage);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;
   }
+  /* 내부 프레임: 박스(그리드 폭 고정) 안에서 실제 사진 비율만큼만 차지한다.
+     세로 사진이라 박스 높이가 상한에 걸리면 프레임이 가운데 정렬되고 양옆은 스테이지 배경이 된다.
+     비교 핸들·태그·원본 클립은 박스가 아니라 이 프레임 기준으로 움직인다. */
+  #stageFrame,#camFrame{position:absolute;inset:0;}
   #stage canvas{display:block;width:100%;height:100%;}
   #origClip{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
   #origClip img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;}
@@ -534,6 +538,39 @@
     .btn-primary{min-width:0;padding:9px 14px;}
   }
 
+  /* ---------- 모바일·태블릿 공통 그리드 (1024px 미만) ----------
+     헤더부터 카피라이트까지 모든 블록이 .app 거터 안쪽 전체 폭을 쓰고
+     좌우 정렬선을 공유한다. 사진·카메라 박스도 비율과 무관하게 이 폭으로 고정되고
+     (layoutStage·layoutCamera), 내부 프레임만 contain으로 가운데 앉는다.
+     JS 인라인 폭에 기대지 않도록 CSS에서도 폭을 못 박는다. */
+  @media (max-width:1023px){
+    main,#photoSection,.control-panel{width:100%;min-width:0;}
+    header,.dropzone,#stageWrap,#stage,#cameraWrap,.camera-stage,
+    .view-bar,.stage-bar,#thumbs,.rec-bar,.filter-tabs,.preset-row,
+    .intensity-row,.more,.more-toggle,.site-credit,
+    .cam-controls,.cam-hint{
+      width:100%;margin-left:0;margin-right:0;
+    }
+    .view-bar{min-width:0;}
+    /* 입력 그룹은 모바일·태블릿 모두 전체 폭, 버튼 둘이 반씩 */
+    .stage-bar #inputGroup{flex:1 1 100%;}
+    .stage-bar .btn-input{flex:1;justify-content:center;}
+  }
+  @media (max-width:640px){
+    /* 토글 둘은 반씩, 저장은 다음 줄 전체 폭 — 빈 공간 없이 양쪽 정렬선이 모두 맞는다 */
+    .view-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+    #viewGroup{grid-column:1/-1;}
+    .view-bar #downloadBtn{
+      grid-column:1/-1;width:100%;margin:0;padding:13px 20px;font-size:15px;
+    }
+    /* 카메라 컨트롤: 닫기 왼쪽 끝, 전환 오른쪽 끝, 셔터 정중앙 */
+    .cam-controls{margin-top:14px;}
+    .cam-side .btn-ghost{min-width:76px;padding:10px 14px;text-align:center;}
+    /* 추천 칩 셋이 전체 폭을 균등하게 나눠 오른쪽 정렬선까지 맞춘다 */
+    .rec-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;}
+    .rec-chip{padding:8px 6px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  }
+
   /* 큰 폰·작은 태블릿 폭에서는 5열 — 위 max-width:640px 규칙보다 뒤에 있어야 덮어쓴다 */
   @media (min-width:481px) and (max-width:640px){
     .preset-row{grid-template-columns:repeat(5,minmax(0,1fr));}
@@ -676,11 +713,13 @@
 
       <div id="stageWrap" hidden>
         <div id="stage">
-          <canvas id="view"></canvas>
-          <div id="origClip"><img id="origImg" alt="원본 사진" /></div>
-          <div id="handle"><div class="grip">‹›</div></div>
-          <span class="tag tag-l" id="tagL">원본</span>
-          <span class="tag tag-r" id="tagR">클래식 크롬</span>
+          <div id="stageFrame">
+            <canvas id="view"></canvas>
+            <div id="origClip"><img id="origImg" alt="원본 사진" /></div>
+            <div id="handle"><div class="grip">‹›</div></div>
+            <span class="tag tag-l" id="tagL">원본</span>
+            <span class="tag tag-r" id="tagR">클래식 크롬</span>
+          </div>
         </div>
       </div>
 
@@ -703,9 +742,11 @@
 
       <div id="cameraWrap" hidden>
         <div class="camera-stage" id="cameraStage">
-          <canvas id="camCanvas"></canvas>
-          <video id="camVideo" playsinline muted></video>
-          <span class="tag tag-r" id="camTag"></span>
+          <div id="camFrame">
+            <canvas id="camCanvas"></canvas>
+            <video id="camVideo" playsinline muted></video>
+            <span class="tag tag-r" id="camTag"></span>
+          </div>
           <div class="cam-msg" id="camMsg" hidden>
             <p id="camMsgText"></p>
             <button class="btn btn-light" id="camRetryBtn" type="button" hidden>다시 시도</button>
@@ -1747,11 +1788,27 @@ function layoutStage(){
   if (window.innerWidth >= 641 && window.innerWidth < 1024)
     maxH = Math.min(window.innerHeight * (window.innerHeight < 700 ? .56 : .62), 860);
   var ar = item.w / item.h;
-  /* 모바일은 전체 그리드 — 세로 사진이어도 폭을 줄이지 않고 화면 폭을 꽉 채운다(높이는 비율대로).
-     태블릿은 높이 제한 안에서 가운데 정렬하되, 아래 바들은 전체 폭을 쓴다. */
-  var w = window.innerWidth <= 640 ? wrapW : Math.min(wrapW, maxH * ar);
+  /* 모바일·태블릿은 전체 그리드 — 사진 비율과 무관하게 박스 폭은 그리드 폭으로 고정하고,
+     높이에만 상한을 둔다. 세로 사진은 박스 안에서 프레임이 가운데 정렬(contain)되어
+     토글·저장·필터 그리드와 좌우 정렬선이 항상 일치하고, 컨트롤이 화면 밖으로 밀리지 않는다. */
+  var frame = $("stageFrame"), w, boxH;
+  if (window.innerWidth < 1024){
+    var capH = window.innerHeight * (window.innerWidth <= 640 ? .54 : .60);
+    w = wrapW;
+    boxH = Math.min(w / ar, capH);
+    var fw = Math.min(w, boxH * ar), fh = fw / ar;
+    frame.style.width = fw + "px"; frame.style.height = fh + "px";
+    frame.style.left = ((w - fw) / 2) + "px"; frame.style.top = ((boxH - fh) / 2) + "px";
+    frame.style.right = "auto"; frame.style.bottom = "auto";
+  } else {
+    w = Math.min(wrapW, maxH * ar);
+    boxH = w / ar;
+    frame.style.width = ""; frame.style.height = "";
+    frame.style.left = ""; frame.style.top = "";
+    frame.style.right = ""; frame.style.bottom = "";
+  }
   stage.style.width = w + "px";
-  stage.style.height = (w / ar) + "px";
+  stage.style.height = boxH + "px";
   /* 사진 아래 요소(보기 토글·썸네일·추천)의 폭 — 넓은 화면은 사진과 같은 폭으로 좌우 라인을 맞추고,
      모바일·태블릿은 전체 그리드 폭을 쓴다.
      stage-bar(입력 그룹)가 오른쪽 패널로 옮겨진 넓은 화면에서는 패널 폭을 그대로 쓴다. */
@@ -2224,11 +2281,30 @@ function layoutCamera(){
   if (window.innerWidth >= 1024) maxH = Math.max(320, Math.min(window.innerHeight * .76, 900, window.innerHeight - 252));
   if (window.innerWidth >= 641 && window.innerWidth < 1024)
     maxH = Math.min(window.innerHeight * (window.innerHeight < 700 ? .56 : .62), 860);
-  /* 모바일은 전체 그리드 — 카메라 화면도 화면 폭을 꽉 채운다 */
-  var w = window.innerWidth <= 640 ? wrapW : Math.min(wrapW, maxH * ar);
-  var stageEl = $("cameraStage");
-  stageEl.style.width = w + "px";
-  stageEl.style.aspectRatio = vw + " / " + vh;
+  /* 모바일·태블릿은 전체 그리드 — 프리뷰 비율과 무관하게 박스 폭은 그리드 폭으로 고정,
+     높이에만 상한을 두고 영상 프레임은 박스 안에서 가운데 정렬(contain)한다.
+     세로 프리뷰여도 촬영 컨트롤이 화면 밖으로 밀리지 않고 정렬선이 유지된다. */
+  var stageEl = $("cameraStage"), frame = $("camFrame"), w;
+  if (window.innerWidth < 1024){
+    var capH = window.innerHeight * (window.innerWidth <= 640 ? .54 : .60);
+    w = wrapW;
+    var boxH = Math.min(w / ar, capH);
+    var fw = Math.min(w, boxH * ar), fh = fw / ar;
+    stageEl.style.width = w + "px";
+    stageEl.style.height = boxH + "px";
+    stageEl.style.aspectRatio = "auto";
+    frame.style.width = fw + "px"; frame.style.height = fh + "px";
+    frame.style.left = ((w - fw) / 2) + "px"; frame.style.top = ((boxH - fh) / 2) + "px";
+    frame.style.right = "auto"; frame.style.bottom = "auto";
+  } else {
+    w = Math.min(wrapW, maxH * ar);
+    stageEl.style.width = w + "px";
+    stageEl.style.height = "";
+    stageEl.style.aspectRatio = vw + " / " + vh;
+    frame.style.width = ""; frame.style.height = "";
+    frame.style.left = ""; frame.style.top = "";
+    frame.style.right = ""; frame.style.bottom = "";
+  }
   /* 촬영 컨트롤·안내 문구 폭 — 넓은 화면은 카메라 화면과 같게, 모바일·태블릿은 전체 그리드 폭으로 */
   var barW = window.innerWidth < 1024 ? wrapW : w;
   [document.querySelector(".cam-controls"), document.querySelector(".cam-hint")].forEach(function(el){
@@ -2431,7 +2507,8 @@ document.addEventListener("paste", function(e){
 /* 전후 비교 드래그 */
 var stage = $("stage"), dragging = false;
 function stagePos(e){
-  var r = stage.getBoundingClientRect();
+  /* 비교 위치는 박스가 아니라 실제 사진 프레임 기준 — 세로 사진의 양옆 여백에서 끌어도 어긋나지 않게 */
+  var r = $("stageFrame").getBoundingClientRect();
   return Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100));
 }
 stage.addEventListener("pointerdown", function(e){
