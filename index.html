@@ -6,18 +6,18 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c0b'/%3E%3Cg fill='%23f7f1e3'%3E%3Crect x='12' y='16' width='30' height='7'/%3E%3Crect x='14' y='16' width='7' height='33'/%3E%3Crect x='33' y='16' width='7' height='33'/%3E%3Crect x='14' y='31' width='26' height='6'/%3E%3C/g%3E%3Ccircle cx='51' cy='15' r='7' fill='%23e60023'/%3E%3C/svg%3E" />
 <title>필갬 Pilgam — 사진 한 장, 필름 감성으로</title>
-<meta name="description" content="사진을 올리면 필름 카메라·국가별 빛 감성으로 자동 변환. 카메라 스타일 14종, 국가별 필터 11종, 무드 추천. 모든 처리는 기기 안에서만.">
+<meta name="description" content="사진을 올리면 필름 카메라·국가별 빛·음식 감성으로 자동 변환. 모든 처리는 기기 안에서만.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="필갬 Pilgam">
 <meta property="og:title" content="필갬 Pilgam — 사진 한 장, 필름 감성으로">
-<meta property="og:description" content="필름 카메라 14종 + 국가별 필터 11종. 사진 올리면 자동 변환, 기기 안에서만 처리.">
+<meta property="og:description" content="카메라 14종 + 국가별 11종 + 음식 6종. 사진 올리면 자동 변환, 기기 안에서만 처리.">
 <meta property="og:url" content="https://75jeong.github.io/pilgam/">
 <meta property="og:image" content="https://75jeong.github.io/pilgam/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="필갬 Pilgam — 사진 한 장, 필름 감성으로">
-<meta name="twitter:description" content="필름 카메라 14종 + 국가별 필터 11종. 사진 올리면 자동 변환, 기기 안에서만 처리.">
+<meta name="twitter:description" content="카메라 14종 + 국가별 11종 + 음식 6종. 사진 올리면 자동 변환, 기기 안에서만 처리.">
 <meta name="twitter:image" content="https://75jeong.github.io/pilgam/og.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -294,9 +294,9 @@
     background:rgba(10,10,10,.65);color:#fff;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;min-height:0;
   }
 
-  /* ---------- 필터 그룹 탭 (카메라 스타일 / 국가별) ---------- */
+  /* ---------- 필터 그룹 탭 (카메라 / 국가별 / 음식) ---------- */
   .filter-tabs{
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:26px 0 0;padding:4px;
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:26px 0 0;padding:4px;
     background:var(--chip);border:1px solid var(--line);border-radius:999px;
   }
   .filter-tabs button{
@@ -740,6 +740,8 @@
     .control-panel>*{flex:none;}
     /* 패널 폭에 맞춘 3열 그리드 — 셀은 균일하게, 이름은 두 줄 높이로 고정해 행이 어긋나지 않게 */
     .control-panel .filter-tabs{margin-top:0;}
+    .control-panel .filter-tabs button{font-size:12.5px;padding:9px 2px;}
+    .control-panel .filter-tabs .tab-count{margin-left:4px;}
     .control-panel .preset-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 10px;margin-top:12px;}
     .control-panel .preset .nm{font-size:11.5px;height:2.5em;}
     .control-panel .intensity-row{gap:10px;margin-top:14px;margin-bottom:12px;padding-top:14px;border-top:1px solid var(--line);}
@@ -758,6 +760,7 @@
     .control-panel{padding:20px;}
     .control-panel .preset-row{grid-template-columns:repeat(4,minmax(0,1fr));}
   }
+  /* 국가별만 이름이 짧아 한 줄 높이 — 음식은 영·일 이름이 길어 카메라와 같은 두 줄 높이를 쓴다 */
   .preset-row.country .preset .nm{height:1.25em;}
 
   /* ---------- 스타일 스트립 (결과·카메라 화면 하단) ----------
@@ -802,7 +805,7 @@
   .filter-dock.dock-strip .preset .nm{
     font-size:14px;height:1.3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;
   }
-  /* 모바일(640px 이하) 스트립은 탭 없이 두 그룹을 한 줄로 잇는다.
+  /* 모바일(640px 이하) 스트립은 탭 없이 세 그룹을 한 줄로 잇는다.
      지금 보고 있는 그룹은 스트립 위 표시줄(이름·개수·점)이 슬라이드에 맞춰 바뀌고,
      그룹이 바뀌는 자리에는 이름이 적힌 구분 카드가 끼어 있어 경계가 눈에 보인다. */
   .strip-group{display:none;}
@@ -810,8 +813,9 @@
     flex:0 0 76px;width:76px;scroll-snap-align:center;
     display:flex;flex-direction:column;gap:7px;
   }
-  /* 국가별 구분 카드는 앞 그룹과 간격을 더 벌려 경계를 분명히 한다 */
-  .filter-dock.dock-strip .preset-group-mark.country{margin-left:16px;}
+  /* 두 번째 그룹부터는 앞 그룹과 간격을 더 벌려 경계를 분명히 한다 */
+  .filter-dock.dock-strip .preset-group-mark.country,
+  .filter-dock.dock-strip .preset-group-mark.food{margin-left:16px;}
   .filter-dock.dock-strip .preset-group-mark .mark-box{
     height:60px;border-radius:12px;padding:4px;
     display:flex;align-items:center;justify-content:center;text-align:center;
@@ -1215,16 +1219,17 @@
     <button id="adjustClose" type="button" aria-label="닫기">✕</button>
     <!-- 탭+프리셋은 한 덩어리(filter-dock)로 묶어, 모바일·태블릿에서는
          사진/카메라 화면 하단 스트립으로 옮겨 슬라이드하며 고르게 한다.
-         모바일은 탭을 숨기고 두 그룹을 한 줄로 이어, 아래 표시줄이
+         모바일은 탭을 숨기고 세 그룹을 한 줄로 이어, 아래 표시줄이
          슬라이드 위치에 맞춰 지금 그룹을 알려준다(태블릿·데스크톱은 탭 유지). -->
     <div class="filter-dock" id="filterDock">
     <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="필터 그룹">
       <button type="button" role="tab" id="tabCamera" aria-selected="true"><span id="tabCameraLab">카메라 스타일</span><span class="tab-count" id="tabCameraCount"></span></button>
       <button type="button" role="tab" id="tabCountry" aria-selected="false"><span id="tabCountryLab">국가별</span><span class="tab-count" id="tabCountryCount"></span></button>
+      <button type="button" role="tab" id="tabFood" aria-selected="false"><span id="tabFoodLab">음식</span><span class="tab-count" id="tabFoodCount"></span></button>
     </div>
     <div class="strip-group" id="stripGroup" aria-hidden="true">
       <span><span class="strip-group-name" id="stripGroupName"></span><span class="strip-group-count" id="stripGroupCount"></span></span>
-      <span class="strip-group-dots"><i data-group="camera"></i><i data-group="country"></i></span>
+      <span class="strip-group-dots"><i data-group="camera"></i><i data-group="country"></i><i data-group="food"></i></span>
     </div>
     <nav class="preset-row" id="presetRow" aria-label="필름 프리셋"></nav>
     </div>
@@ -1303,7 +1308,7 @@
         <span class="no" aria-hidden="true">2</span>
         <div>
           <b id="ob2t">프리셋 고르기</b>
-          <p id="ob2p">샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. <span class="presets">후지 크롬·네거티브·코지, 니콘, 올림푸스, 라이카, 모노크롬, 시네마틱에 Y2K 폰카·2014 디카·인스턴트·일회용·VHS·글로우 디카까지</span> 14종이 있어요.</p>
+          <p id="ob2p">샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지·니콘·라이카 같은 <span class="presets">카메라 스타일 14종</span>과, 관광 랭킹 탑10에 한국을 더한 <span class="presets">국가별 11종</span>, 음식 사진에 맞춘 <span class="presets">음식 6종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.</p>
         </div>
       </li>
       <li>
@@ -1469,7 +1474,39 @@ var PRESETS = [
     sw:"linear-gradient(135deg,#1e5aa8,#4a9ad8 42%,#f0c86a 74%,#c85a36)",
     sat:1.08, vib:.20, contrast:.30, fade:.025, whiteDrop:.025, roll:.6, crush:.08, exposure:1.03,
     temp:.07, tint:.01, shadowTint:[-.14,.04,.22], shadowAmt:.06, highTint:[.34,.14,-.26], highAmt:.08,
-    redBoost:.12, greenBoost:.06, blueBoost:.18, glow:.10, sharpen:.35, grain:10, vignette:16 }
+    redBoost:.12, greenBoost:.06, blueBoost:.18, glow:.10, sharpen:.35, grain:10, vignette:16 },
+  /* ---- 음식: 먹음직스러운 색을 살리되, 중간톤(음식의 질감·계조)은
+     코어의 중간톤 보호를 그대로 받아 뭉개지지 않게 대비·크러시를 절제한다 ---- */
+  { id:"table", cat:"food", group:"음식", name:"따뜻한 식탁", desc:"먹음직스러운 따뜻한 색감",
+    sw:"linear-gradient(135deg,#5a2e16,#b85c26 42%,#e8a04a 74%,#f7dcb0)",
+    sat:1.12, vib:.22, contrast:.22, fade:.025, whiteDrop:.020, roll:.7, crush:.04, exposure:1.03,
+    temp:.12, tint:.02, shadowTint:[.20,.04,-.16], shadowAmt:.05, highTint:[.40,.16,-.32], highAmt:.10,
+    redBoost:.18, greenBoost:.04, blueBoost:-.08, glow:.18, sharpen:.35, grain:6, vignette:14 },
+  { id:"cafe", cat:"food", group:"음식", name:"카페 디저트", desc:"밝고 부드러운 파스텔 톤",
+    sw:"linear-gradient(135deg,#c8a8b8,#f0d4dc 42%,#f7e8d8 74%,#fff6ec)",
+    sat:1.02, vib:.18, contrast:.10, fade:.050, whiteDrop:.030, roll:.95, crush:0, exposure:1.06,
+    temp:.06, tint:.025, shadowTint:[.16,.02,-.06], shadowAmt:.04, highTint:[.30,.12,-.20], highAmt:.07,
+    redBoost:.08, greenBoost:-.02, blueBoost:.02, glow:.35, sharpen:.15, grain:8, vignette:8 },
+  { id:"grill", cat:"food", group:"음식", name:"고기·그릴", desc:"깊은 갈색과 숯불의 명암",
+    sw:"linear-gradient(135deg,#1e0f08,#5a2410 42%,#a84a1e 74%,#e08a3a)",
+    sat:1.14, vib:.20, contrast:.38, fade:.015, whiteDrop:.015, roll:.45, crush:.18, exposure:1.0,
+    temp:.10, tint:.015, shadowTint:[.14,.02,-.10], shadowAmt:.06, highTint:[.38,.14,-.30], highAmt:.09,
+    redBoost:.22, greenBoost:.02, blueBoost:-.08, glow:.06, sharpen:.5, grain:10, vignette:24 },
+  { id:"salad", cat:"food", group:"음식", name:"신선 샐러드", desc:"싱싱한 그린, 깨끗한 화이트",
+    sw:"linear-gradient(135deg,#1e5a2e,#4aa84a 42%,#a8dc7a 74%,#f0f7d8)",
+    sat:1.14, vib:.24, contrast:.24, fade:.015, whiteDrop:.010, roll:.6, crush:.04, exposure:1.05,
+    temp:-.02, tint:-.01, shadowTint:[-.10,.10,.08], shadowAmt:.05, highTint:[.08,.10,-.04], highAmt:.04,
+    redBoost:.04, greenBoost:.22, blueBoost:.04, glow:.08, sharpen:.45, grain:4, vignette:8 },
+  { id:"ramen", cat:"food", group:"음식", name:"라멘·국물", desc:"진한 국물빛과 김의 글로우",
+    sw:"linear-gradient(135deg,#6b1e0e,#c84a1e 42%,#f0a83a 74%,#f7e0b0)",
+    sat:1.10, vib:.20, contrast:.34, fade:.025, whiteDrop:.025, roll:.70, crush:.14, exposure:1.02,
+    temp:.14, tint:.02, shadowTint:[.18,.04,-.14], shadowAmt:.07, highTint:[.44,.18,-.36], highAmt:.11,
+    redBoost:.20, greenBoost:.06, blueBoost:-.10, glow:.30, sharpen:.3, grain:12, vignette:26 },
+  { id:"bakery", cat:"food", group:"음식", name:"베이커리", desc:"노릇한 황금빛 크러스트",
+    sw:"linear-gradient(135deg,#7a4a1e,#c88a3a 42%,#ecca8a 74%,#f7ecd0)",
+    sat:1.03, vib:.14, contrast:.14, fade:.055, whiteDrop:.040, roll:.90, crush:.01, exposure:1.05,
+    temp:.13, tint:.02, shadowTint:[.20,.06,-.16], shadowAmt:.05, highTint:[.42,.18,-.34], highAmt:.10,
+    redBoost:.14, greenBoost:.02, blueBoost:-.10, glow:.22, sharpen:.25, grain:10, vignette:18 }
 ];
 
 /* ================= 상태 ================= */
@@ -1495,7 +1532,7 @@ var STRINGS = {
     dropSmall:"바로 필름 톤으로 바꿔드려요. 클릭해서 고르거나 복사한 이미지를 붙여넣어도 돼요. 여러 장도 한 번에 돼요.",
     dropPrivacy:"안심하세요. 모든 처리는 이 기기 안에서만 이뤄지고, 사진은 서버로 전송되지 않아요.",
     pick:"사진 선택", sampleTry:"사진 없이 샘플로 체험하기", origAlt:"원본 사진", original:"원본",
-    compare:"전후 비교", hold:"원본 보기", addPhoto:"사진 추가", addShort:"추가", camShort:"카메라", back:"뒤로가기", compareShort:"전후", holdShort:"원본", adjust:"조절", pickStyleHint:"스타일을 고르면 저장할 수 있어요", presetRowLabel:"필름 프리셋", tabCamera:"카메라 스타일", tabCountry:"국가별", filterTabsLabel:"필터 그룹",
+    compare:"전후 비교", hold:"원본 보기", addPhoto:"사진 추가", addShort:"추가", camShort:"카메라", back:"뒤로가기", compareShort:"전후", holdShort:"원본", adjust:"조절", pickStyleHint:"스타일을 고르면 저장할 수 있어요", presetRowLabel:"필름 프리셋", tabCamera:"카메라", tabCountry:"국가별", tabFood:"음식", filterTabsLabel:"필터 그룹",
     viewGroup:"보기", inputGroup:"사진 가져오기",
     intensity:"강도", reset:"초기화", resetLabel:"설정 초기화",
     resetTitle:"프리셋과 조절값을 기본값으로 되돌리기", more:"더 조절",
@@ -1507,7 +1544,7 @@ var STRINGS = {
     ob1t:"사진 올리기",
     ob1p:"사진을 끌어다 놓거나 클릭해서 고르면 바로 변환돼요. 복사한 이미지 붙여넣기, 여러 장 한꺼번에, '카메라로 찍기'로 웹캠·내장 카메라 촬영도 됩니다.",
     ob2t:"프리셋 고르기",
-    ob2p:"샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지·니콘·라이카 같은 <span class=\"presets\">카메라 스타일 14종</span>과, 관광 랭킹 탑10에 한국을 더한 <span class=\"presets\">국가별 11종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.",
+    ob2p:"샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지·니콘·라이카 같은 <span class=\"presets\">카메라 스타일 14종</span>과, 관광 랭킹 탑10에 한국을 더한 <span class=\"presets\">국가별 11종</span>, 음식 사진에 맞춘 <span class=\"presets\">음식 6종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.",
     ob3t:"다듬고 비교하기",
     ob3p:"강도 슬라이더로 세기를 조절하고, ‘더 조절’에서 그레인·밝기·비네트를 만질 수 있어요. ‘전후 비교’ 토글을 켜고 사진을 좌우로 끌면 원본과 비교할 수 있고, ‘원본 보기’ 토글로 원본만 볼 수도 있어요. 초기화 버튼으로 기본값으로 되돌립니다.",
     ob4t:"저장하기",
@@ -1535,6 +1572,7 @@ var STRINGS = {
     recSunset:function(n){ return "노을빛이 도는 따뜻한 사진이라 " + n + " 쪽이 잘 어울려요"; },
     recCool:function(n){ return "차갑고 푸른 기운이 도는 사진이라 " + n + " 쪽이 잘 어울려요"; },
     recGeneral:function(n){ return "이 사진의 무드에는 " + n + " 쪽이 잘 어울려요"; },
+    recFood:function(n){ return "먹음직스러운 색감이 도는 사진이라 " + n + " 쪽이 잘 어울려요"; },
     camera:"사진 찍기", camClose:"닫기", camSwitch:"카메라 전환", camShoot:"촬영",
     camRetry:"다시 시도", camStarting:"카메라 켜는 중…",
     camHint:"프리셋을 눌러 실시간으로 색감을 바꿔보세요",
@@ -1552,7 +1590,7 @@ var STRINGS = {
     dropSmall:"We will give it a film look right away. Click to choose, or paste a copied image. Multiple photos work too.",
     dropPrivacy:"Rest easy — everything happens right on this device, and your photos are never sent to a server.",
     pick:"Choose photo", sampleTry:"Try the sample without a photo", origAlt:"Original photo", original:"Original",
-    compare:"Before / after", hold:"Original", addPhoto:"Add photo", addShort:"Add", camShort:"Camera", back:"Back", compareShort:"Compare", holdShort:"Original", adjust:"Adjust", pickStyleHint:"Pick a style to save", presetRowLabel:"Film presets", tabCamera:"Camera styles", tabCountry:"Countries", filterTabsLabel:"Filter group",
+    compare:"Before / after", hold:"Original", addPhoto:"Add photo", addShort:"Add", camShort:"Camera", back:"Back", compareShort:"Compare", holdShort:"Original", adjust:"Adjust", pickStyleHint:"Pick a style to save", presetRowLabel:"Film presets", tabCamera:"Camera", tabCountry:"Countries", tabFood:"Food", filterTabsLabel:"Filter group",
     viewGroup:"View", inputGroup:"Add photos",
     intensity:"Intensity", reset:"Reset", resetLabel:"Reset settings",
     resetTitle:"Restore preset and adjustments to defaults", more:"More adjustments",
@@ -1564,7 +1602,7 @@ var STRINGS = {
     ob1t:"Add a photo",
     ob1p:"Drop a photo or click to choose and it is converted right away. Pasting copied images, adding several at once, and shooting with your webcam or built-in camera via 'Take a photo' also work.",
     ob2t:"Pick a preset",
-    ob2p:"Compare colors on thumbnails of a sample photo with each filter applied. There are <span class=\"presets\">14 camera styles</span> like Fuji, Nikon, and Leica, plus <span class=\"presets\">11 country filters</span> — the top 10 most-visited countries and Korea — each translating that country's climate and light into color. When you add a photo, three presets that fit its mood are marked as recommendations.",
+    ob2p:"Compare colors on thumbnails of a sample photo with each filter applied. There are <span class=\"presets\">14 camera styles</span> like Fuji, Nikon, and Leica, plus <span class=\"presets\">11 country filters</span> — the top 10 most-visited countries and Korea — and <span class=\"presets\">6 food filters</span> tuned for dishes. The country filters each translate that country's climate and light into color. When you add a photo, three presets that fit its mood are marked as recommendations.",
     ob3t:"Fine-tune and compare",
     ob3p:"Use the intensity slider for strength, and ‘More adjustments’ for grain, brightness, and vignette. Turn on the ‘Before / after’ toggle and drag across the photo to compare with the original, or use the ‘Show original’ toggle to see only the original. Reset to defaults anytime.",
     ob4t:"Save",
@@ -1592,6 +1630,7 @@ var STRINGS = {
     recSunset:function(n){ return "Warm sunset light in this one — " + n + " suits it well"; },
     recCool:function(n){ return "A cool, bluish cast here — " + n + " suits it well"; },
     recGeneral:function(n){ return n + " suits the mood of this photo"; },
+    recFood:function(n){ return "Appetizing tones in this shot — " + n + " suits it well"; },
     camera:"Take a photo", camClose:"Close", camSwitch:"Switch camera", camShoot:"Take photo",
     camRetry:"Try again", camStarting:"Starting camera…",
     camHint:"Tap a preset to change the look in real time",
@@ -1609,7 +1648,7 @@ var STRINGS = {
     dropSmall:"すぐにフィルム調に変換します。クリックして選んだり、コピーした画像を貼り付けたりもできます。複数枚まとめてもOKです。",
     dropPrivacy:"ご安心ください。すべての処理はこの端末の中で行われ、写真がサーバーに送信されることはありません。",
     pick:"写真を選ぶ", sampleTry:"写真なしでサンプルを試す", origAlt:"元の写真", original:"元画像",
-    compare:"前後比較", hold:"元画像を見る", addPhoto:"写真を追加", addShort:"追加", camShort:"カメラ", back:"戻る", compareShort:"前後", holdShort:"元画像", adjust:"調整", pickStyleHint:"スタイルを選ぶと保存できます", presetRowLabel:"フィルムプリセット", tabCamera:"カメラスタイル", tabCountry:"国別", filterTabsLabel:"フィルターグループ",
+    compare:"前後比較", hold:"元画像を見る", addPhoto:"写真を追加", addShort:"追加", camShort:"カメラ", back:"戻る", compareShort:"前後", holdShort:"元画像", adjust:"調整", pickStyleHint:"スタイルを選ぶと保存できます", presetRowLabel:"フィルムプリセット", tabCamera:"カメラ", tabCountry:"国別", tabFood:"フード", filterTabsLabel:"フィルターグループ",
     viewGroup:"表示", inputGroup:"写真を追加",
     intensity:"強さ", reset:"リセット", resetLabel:"設定をリセット",
     resetTitle:"プリセットと調整値を初期値に戻す", more:"詳細調整",
@@ -1621,7 +1660,7 @@ var STRINGS = {
     ob1t:"写真をアップ",
     ob1p:"写真をドラッグ＆ドロップするかクリックして選ぶと、すぐに変換されます。コピーした画像の貼り付け、複数枚まとめて、「カメラで撮る」でのウェブカメラ・内蔵カメラ撮影もOKです。",
     ob2t:"プリセットを選ぶ",
-    ob2p:"サンプル写真にフィルターを適用したサムネイルで色味を比べて選べます。富士・ニコン・ライカなどの<span class=\"presets\">カメラスタイル14種類</span>と、観光ランキング上位10か国に韓国を加えた<span class=\"presets\">国別11種類</span>があります。国別は各国の気温・天気・光を色味に移したものです。写真をアップすると、ムードに合う3種類をおすすめとして表示します。",
+    ob2p:"サンプル写真にフィルターを適用したサムネイルで色味を比べて選べます。富士・ニコン・ライカなどの<span class=\"presets\">カメラスタイル14種類</span>と、観光ランキング上位10か国に韓国を加えた<span class=\"presets\">国別11種類</span>、料理写真に合わせた<span class=\"presets\">フード6種類</span>があります。国別は各国の気温・天気・光を色味に移したものです。写真をアップすると、ムードに合う3種類をおすすめとして表示します。",
     ob3t:"調整と比較",
     ob3p:"強さスライダーで効き具合を、「詳細調整」でグレイン・明るさ・ビネットを調整できます。「前後比較」トグルをオンにして写真を左右にドラッグすると元画像と比較でき、「元画像を見る」トグルで元画像だけも表示できます。リセットで初期値に戻ります。",
     ob4t:"保存する",
@@ -1649,6 +1688,7 @@ var STRINGS = {
     recSunset:function(n){ return "夕日の温かさがある写真なので、" + n + "がよく合います"; },
     recCool:function(n){ return "冷たく青い空気感の写真なので、" + n + "がよく合います"; },
     recGeneral:function(n){ return "この写真のムードには" + n + "がよく合います"; },
+    recFood:function(n){ return "食欲をそそる色味の写真なので、" + n + "がよく合います"; },
     camera:"写真を撮る", camClose:"閉じる", camSwitch:"カメラ切替", camShoot:"撮影",
     camRetry:"再試行", camStarting:"カメラを起動中…",
     camHint:"プリセットを押すとリアルタイムで色味が変わります",
@@ -1710,7 +1750,19 @@ var PRESET_I18N = {
   japan:   { en:{name:"Japan", group:"Countries", desc:"Soft humid light, pastels"},
              ja:{name:"日本", group:"国別", desc:"柔らかい光、淡いパステル"} },
   korea:   { en:{name:"Korea", group:"Countries", desc:"Clear autumn light, vivid sky"},
-             ja:{name:"韓国", group:"国別", desc:"澄んだ秋の光、鮮やかな空"} }
+             ja:{name:"韓国", group:"国別", desc:"澄んだ秋の光、鮮やかな空"} },
+  table:   { en:{name:"Warm Table", group:"Food", desc:"Appetizing warm tones"},
+             ja:{name:"温かい食卓", group:"フード", desc:"食欲をそそる温かい色味"} },
+  cafe:    { en:{name:"Café Dessert", group:"Food", desc:"Bright, soft pastel tones"},
+             ja:{name:"カフェデザート", group:"フード", desc:"明るく柔らかいパステル調"} },
+  grill:   { en:{name:"Grill", group:"Food", desc:"Deep browns, charcoal contrast"},
+             ja:{name:"グリル", group:"フード", desc:"深い茶色と炭火の明暗"} },
+  salad:   { en:{name:"Fresh Salad", group:"Food", desc:"Crisp greens, clean whites"},
+             ja:{name:"フレッシュサラダ", group:"フード", desc:"みずみずしい緑、きれいな白"} },
+  ramen:   { en:{name:"Ramen & Soup", group:"Food", desc:"Rich broth tones, steamy glow"},
+             ja:{name:"ラーメン", group:"フード", desc:"濃いスープの色と湯気のグロー"} },
+  bakery:  { en:{name:"Bakery", group:"Food", desc:"Golden-brown crust tones"},
+             ja:{name:"ベーカリー", group:"フード", desc:"こんがり黄金色のクラスト"} }
 };
 var LANG_KEY = "pilgam:lang";
 /* 헤더에서 직접 고른 언어만 저장된다. 저장값이 없으면 매 방문 브라우저 설정을 따른다. */
@@ -2697,6 +2749,27 @@ function analyzePhoto(item){
       add("germany", -temp * 10, "recCool");
       add("france", -temp * 8, "recCool");
     }
+    /* 음식: 따뜻한 색감·녹음·밝은 하이키를 음식 프리셋으로 연결.
+       음식 사진 특유의 따뜻함이 강할 때 상위에 오르되, 풍경·인물을 밀어내지 않게 절제 */
+    add("table", .25, "recGeneral"); add("cafe", .2, "recGeneral");
+    if (avgL < .62){
+      add("table", warmR * 4.2, "recFood"); add("ramen", warmR * 3, "recFood");
+      add("bakery", warmR * 2.6, "recFood"); add("grill", warmR * 2.2, "recFood");
+    } else {
+      add("table", warmR * 2.5, "recFood"); add("bakery", warmR * 2, "recFood");
+    }
+    if (avgL < .45 && warmR > .18){   // 어두운 식당·숯불 분위기
+      add("grill", warmR * 3, "recFood"); add("ramen", warmR * 2.2, "recFood");
+    }
+    add("salad", greenR * 5.5, "recGreen");
+    if (avgL > .62){
+      add("cafe", (avgL - .58) * 8, "recBright");
+      add("bakery", (avgL - .58) * 4.5, "recBright");
+    }
+    if (avgS > .34 && avgL > .35){
+      add("salad", (avgS - .3) * 6.5, "recVivid");
+      add("table", (avgS - .3) * 6, "recVivid");
+    }
     rec = Object.keys(scores)
       .sort(function(a, b){ return scores[b] - scores[a]; })
       .slice(0, 3)
@@ -2733,36 +2806,35 @@ function renderRecommendations(){
 /* ================= 프리셋 썸네일 UI =================
    샘플 사진(푸른 하늘의 관람차)에 각 프리셋 필터를 실제로 적용해 미리보기로 보여준다 */
 var presetThumbCache = {};   // preset id -> 보정 완료 캔버스
-function isCountry(p){ return p.cat === "country"; }
+function presetCat(p){ return p.cat || "camera"; }
+var TAB_LABEL = { camera:"tabCamera", country:"tabCountry", food:"tabFood" };
+function catCount(cat){
+  return PRESETS.filter(function(p){ return presetCat(p) === cat; }).length;
+}
 function renderTabs(){
-  var camCount = PRESETS.filter(function(p){ return !isCountry(p); }).length;
   $("filterTabs").setAttribute("aria-label", t("filterTabsLabel"));
-  $("tabCameraLab").textContent = t("tabCamera");
-  $("tabCountryLab").textContent = t("tabCountry");
-  $("tabCameraCount").textContent = camCount;
-  $("tabCountryCount").textContent = PRESETS.length - camCount;
-  [["tabCamera", "camera"], ["tabCountry", "country"]].forEach(function(pair){
+  [["tabCamera", "camera"], ["tabCountry", "country"], ["tabFood", "food"]].forEach(function(pair){
+    $(pair[0] + "Lab").textContent = t(TAB_LABEL[pair[1]]);
+    $(pair[0] + "Count").textContent = catCount(pair[1]);
     var on = state.filterTab === pair[1];
     $(pair[0]).classList.toggle("on", on);
     $(pair[0]).setAttribute("aria-selected", on ? "true" : "false");
   });
 }
-$("tabCamera").addEventListener("click", function(){
-  state.filterTab = "camera"; renderTabs(); renderPresets();
+[["tabCamera", "camera"], ["tabCountry", "country"], ["tabFood", "food"]].forEach(function(pair){
+  $(pair[0]).addEventListener("click", function(){
+    state.filterTab = pair[1]; renderTabs(); renderPresets();
+  });
 });
-$("tabCountry").addEventListener("click", function(){
-  state.filterTab = "country"; renderTabs(); renderPresets();
-});
-/* 모바일(640px 이하)은 탭 없이 두 그룹을 한 줄 스트립으로 잇는다.
+/* 모바일(640px 이하)은 탭 없이 세 그룹을 한 줄 스트립으로 잇는다.
    그룹이 시작되는 자리에 이름·개수가 적힌 구분 카드를 끼워 경계를 보이고,
    스트립 위 표시줄은 슬라이드 위치(가운데 프리셋의 그룹)에 맞춰 바뀐다. */
 var renderedGrouped = null, stripGroupCurrent = null;
 function groupedStrip(){ return window.innerWidth <= 640; }
 function updateStripGroup(group){
   stripGroupCurrent = group;
-  var camCount = PRESETS.filter(function(p){ return !isCountry(p); }).length;
-  $("stripGroupName").textContent = t(group === "country" ? "tabCountry" : "tabCamera");
-  $("stripGroupCount").textContent = group === "country" ? PRESETS.length - camCount : camCount;
+  $("stripGroupName").textContent = t(TAB_LABEL[group]);
+  $("stripGroupCount").textContent = catCount(group);
   Array.prototype.forEach.call($("stripGroup").querySelectorAll(".strip-group-dots i"), function(dot){
     dot.classList.toggle("on", dot.dataset.group === group);
   });
@@ -2789,25 +2861,24 @@ function renderPresets(){
   var grouped = groupedStrip();
   renderedGrouped = grouped;
   row.classList.toggle("country", !grouped && state.filterTab === "country");
+  row.classList.toggle("food", !grouped && state.filterTab === "food");
   row.classList.toggle("grouped", grouped);
   var lastGroup = null;
   PRESETS.filter(function(p){
-    return grouped || (state.filterTab === "country" ? isCountry(p) : !isCountry(p));
+    return grouped || presetCat(p) === state.filterTab;
   }).forEach(function(p){
-    var group = isCountry(p) ? "country" : "camera";
+    var group = presetCat(p);
     if (grouped && group !== lastGroup){
       lastGroup = group;
       var mark = document.createElement("div");
-      mark.className = "preset-group-mark" + (group === "country" ? " country" : "");
+      mark.className = "preset-group-mark" + (group === "camera" ? "" : " " + group);
       mark.setAttribute("aria-hidden", "true");
       var markBox = document.createElement("span");
       markBox.className = "mark-box";
-      markBox.textContent = t(group === "country" ? "tabCountry" : "tabCamera");
+      markBox.textContent = t(TAB_LABEL[group]);
       var markCount = document.createElement("span");
       markCount.className = "mark-count";
-      markCount.textContent = PRESETS.filter(function(q){
-        return (isCountry(q) ? "country" : "camera") === group;
-      }).length;
+      markCount.textContent = catCount(group);
       mark.appendChild(markBox); mark.appendChild(markCount);
       row.appendChild(mark);
     }
@@ -2816,7 +2887,7 @@ function renderPresets(){
     b.className = "preset" + (p.id === state.preset.id ? " active" : "");
     b.setAttribute("aria-pressed", p.id === state.preset.id ? "true" : "false");
     b.setAttribute("aria-label", t("presetPreview", pName(p)) +
-      (grouped ? " · " + t(group === "country" ? "tabCountry" : "tabCamera") : ""));
+      (grouped ? " · " + t(TAB_LABEL[group]) : ""));
     b.dataset.preset = p.id;
     b.dataset.group = group;
     b.title = pGroup(p) + " · " + pDesc(p);
@@ -2844,7 +2915,7 @@ function renderPresets(){
     row.appendChild(b);
   });
   /* 표시줄은 선택된 프리셋의 그룹부터 — 슬라이드하면 스크롤 핸들러가 따라 바꾼다 */
-  if (grouped) updateStripGroup(isCountry(state.preset) ? "country" : "camera");
+  if (grouped) updateStripGroup(presetCat(state.preset));
   /* 오버레이 스트립은 다시 그릴 때마다 스크롤이 초기화되므로 선택 위치로 되돌린다 */
   scrollActivePreset();
 }
@@ -2879,7 +2950,7 @@ function selectPreset(p){
     state.items[state.current].styleChosen = true;
     document.body.classList.add("style-chosen");
   }
-  state.filterTab = isCountry(p) ? "country" : "camera";
+  state.filterTab = presetCat(p);
   state.grain = p.grain; state.vignette = p.vignette;
   $("grain").value = p.grain; $("grainVal").textContent = p.grain;
   $("vignette").value = p.vignette; $("vignetteVal").textContent = p.vignette;
