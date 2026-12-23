@@ -89,9 +89,15 @@
     padding:10px 20px;font-size:14.5px;transition:transform .08s,opacity .15s,background .15s,color .15s;
   }
   .btn:active{transform:scale(.97);}
-  .btn-primary{background:var(--accent);color:var(--accent-ink);min-width:76px;}
+  /* 저장 = 화면에서 가장 강한 primary: 채운 액센트 + 큰 터치 타깃 + 그림자로 위계를 분명히 */
+  .btn-primary{
+    background:var(--accent);color:var(--accent-ink);min-width:96px;min-height:52px;
+    padding:13px 28px;font-size:15.5px;font-weight:800;letter-spacing:-.01em;
+    box-shadow:0 8px 22px rgba(52,196,126,.28),inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .btn-primary:hover:not(:disabled){filter:brightness(1.06);}
   .btn-primary:disabled{background:var(--chip);color:var(--sub);box-shadow:inset 0 0 0 1px var(--line);cursor:default;}
-  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);padding:7px 14px;font-size:13px;}
+  .btn-ghost{background:var(--chip);color:var(--ink);border:1px solid #3a3d3a;padding:9px 16px;font-size:13.5px;font-weight:700;}
   .btn-ghost.on{background:var(--ink);color:var(--bg);border-color:var(--ink);}
   /* 보기 토글: 라벨 + 스위치 + ON/OFF로 켜짐/꺼짐을 분명하게 */
   .btn-toggle{
@@ -129,20 +135,42 @@
   .btn-text{background:none;border:0;color:var(--sub);font-size:13px;cursor:pointer;padding:8px 6px;text-decoration:underline;text-underline-offset:3px;}
 
   /* ---------- photo stage ---------- */
+  /* 첫 화면 한 박스: 찍기/선택 두 선택지만 크게. 스타일 메뉴는 사진이 들어온 뒤 등장 */
   .dropzone{
-    background:linear-gradient(180deg,#101211,#060707);border-radius:20px;color:var(--ink);
+    background:linear-gradient(180deg,#101211,#060707);border-radius:24px;color:var(--ink);
     box-shadow:var(--shadow),var(--ring);
-    min-height:min(64dvh,660px);display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:14px;text-align:center;padding:48px 24px;cursor:pointer;
-    border:1.5px dashed #2e302e;transition:border-color .15s;
+    width:100%;max-width:720px;margin:0 auto;
+    min-height:min(54dvh,540px);display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:14px;text-align:center;padding:48px 28px;cursor:pointer;
+    border:1px solid var(--line);transition:border-color .15s;
   }
   .dropzone:hover,.dropzone.drag{border-color:var(--accent);}
-  .dropzone .big{font-size:clamp(22px,3.4vw,30px);font-weight:700;letter-spacing:-.025em;line-height:1.35;}
-  .dropzone .small{font-size:14px;color:var(--sub);line-height:1.6;}
-  .drop-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px;}
+  .dropzone .big{font-size:clamp(24px,3.4vw,32px);font-weight:800;letter-spacing:-.025em;line-height:1.35;}
+  .dropzone .small{font-size:14.5px;color:var(--sub);line-height:1.65;}
+  .drop-actions{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+    width:min(560px,100%);margin-top:14px;
+  }
+  .choice-btn{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    min-height:140px;border-radius:20px;padding:24px 16px;
+    font-size:17px;font-weight:800;letter-spacing:-.01em;
+  }
+  .choice-btn svg{width:38px;height:38px;flex:none;}
+  #cameraBtn{background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 26px rgba(52,196,126,.30);}
+  #cameraBtn:hover{filter:brightness(1.06);}
+  #pickBtn{background:#f2f2ee;color:#161716;box-shadow:0 10px 26px rgba(0,0,0,.35);}
+  #pickBtn:hover{filter:brightness(1.04);}
+  /* 사진이 들어오기 전에는 스타일 메뉴 전체를 숨긴다(단계형 흐름) */
+  body:not(.has-media) .control-panel{display:none!important;}
+  body:not(.has-media) .app{justify-content:flex-start;}
+  @media (min-width:1024px){
+    body:not(.has-media) main{grid-template-columns:minmax(0,1fr);}
+    body:not(.has-media) .app{max-width:880px;}
+  }
   .btn-text:hover{color:var(--ink);}
-  .btn-outline-light{background:transparent;color:#ececea;border:1px solid rgba(255,255,255,.38);}
-  .btn-outline-light:hover{border-color:rgba(255,255,255,.7);}
+  .btn-outline-light{background:rgba(255,255,255,.09);color:#ececea;border:1.5px solid rgba(255,255,255,.55);}
+  .btn-outline-light:hover{border-color:rgba(255,255,255,.85);background:rgba(255,255,255,.14);}
 
   #stage{
     position:relative;margin:0 auto;border-radius:20px;overflow:hidden;
@@ -208,19 +236,21 @@
   /* 사진 아래 작은 도구줄 — 입력(추가·촬영)은 보기 토글과 성격이 달라 따로 그룹핑 */
   .stage-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px;}
   .bar-group{display:flex;align-items:center;gap:8px;flex:none;flex-wrap:wrap;}
-  /* 입력 그룹: 새 사진을 들여오는 동작이라 점선 컨테이너로 묶어 조작 버튼과 구분 */
-  .input-group{
-    gap:2px;padding:3px;border-radius:999px;
-    border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--line));
-    background:color-mix(in srgb,var(--accent) 6%,var(--chip));
-  }
+  /* 입력 그룹: 사진 추가·카메라는 주요 액션이라 각각 채운 버튼으로 눈에 띄게.
+     저장이 가장 강한 primary(채운 액센트)이므로, 이 둘은 그 다음 위계로 둔다. */
+  .input-group{gap:8px;padding:0;border:0;background:none;}
   .btn-input{
-    display:inline-flex;align-items:center;gap:6px;
-    border:0;background:transparent;color:var(--ink);
-    padding:7px 13px;font-size:13px;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    border:1.5px solid #3a3d3a;background:#1e201e;color:var(--ink);
+    padding:12px 20px;font-size:14.5px;font-weight:700;min-height:50px;
+    box-shadow:0 4px 14px rgba(0,0,0,.35);
   }
-  .btn-input:hover{background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent);}
-  .btn-input svg{width:15px;height:15px;flex:none;}
+  #addBtn{
+    border-color:color-mix(in srgb,var(--accent) 65%,var(--line));
+    background:color-mix(in srgb,var(--accent) 17%,#151716);
+  }
+  .btn-input:hover{border-color:var(--accent);color:#fff;}
+  .btn-input svg{width:18px;height:18px;flex:none;color:var(--accent);}
   #thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
   #thumbs:empty{display:none;}
   .thumb{position:relative;width:56px;height:56px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:#222;}
@@ -352,9 +382,9 @@
     width:100%;appearance:none;cursor:pointer;text-align:left;
     display:flex;align-items:center;justify-content:space-between;gap:12px;
     /* 왼쪽 여백은 시트 내부 여백과 같게 — 라벨과 시트 슬라이더의 왼쪽 정렬선을 일치시킨다 */
-    padding:13px 14px 13px var(--more-pad);font-size:14px;font-weight:600;color:var(--sub);
-    background:color-mix(in srgb,var(--accent) 7%,#151716);
-    border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));
+    padding:14px 14px 14px var(--more-pad);font-size:15px;font-weight:700;color:var(--ink);min-height:52px;
+    background:color-mix(in srgb,var(--accent) 10%,#151716);
+    border:1.5px solid color-mix(in srgb,var(--accent) 38%,var(--line));
     border-radius:16px;
     transition:color .15s,border-color .15s,background .15s;
   }
@@ -506,7 +536,10 @@
        하단 패딩은 흐름 안에 들어온 저작권 표기 아래 여백 + 안전 영역 */
     .app{padding:16px max(12px,env(safe-area-inset-right,0px)) calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) max(12px,env(safe-area-inset-left,0px));}
     header{padding-bottom:16px;}
-    .dropzone{min-height:50dvh;border-radius:16px;padding:40px 16px;}
+    .dropzone{min-height:52dvh;border-radius:20px;padding:36px 18px;}
+    .choice-btn{min-height:124px;font-size:16px;border-radius:18px;padding:20px 10px;}
+    .choice-btn svg{width:34px;height:34px;}
+    .drop-actions{gap:10px;}
     #stage{border-radius:16px;}
     .camera-stage{border-radius:16px;}
     .filter-tabs{margin-top:20px;}
@@ -592,7 +625,7 @@
     header h1.logo.latin{font-size:25px;}
     .lang-seg button{padding:9px 14px;font-size:13.5px;}
     .btn-help{width:40px;height:40px;font-size:16px;}
-    .dropzone{min-height:56dvh;padding:56px 32px;}
+    .dropzone{min-height:52dvh;padding:52px 32px;}
     .btn{padding:12px 24px;font-size:15px;}
     .btn-toggle{padding:10px 14px 10px 17px;font-size:14px;}
     .btn-input{padding:10px 18px;font-size:14px;}
@@ -615,7 +648,7 @@
   }
   /* 가로 태블릿(높이가 짧음)은 사진 박스를 낮춰 컨트롤이 더 보이게 한다 */
   @media (min-width:768px) and (max-width:1023px) and (orientation:landscape){
-    .dropzone{min-height:52dvh;}
+    .dropzone{min-height:48dvh;}
   }
 
   /* ---------- 넓은 화면: 필터를 오른쪽 패널로 ----------
@@ -632,7 +665,7 @@
        패널 윗변은 사진 박스 윗변과, 아랫변은 사진 박스 아랫변과 맞춘다(start 정렬 + 높이 동기화). */
     main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:start;}
     #photoSection{min-width:0;}
-    .dropzone{min-height:min(72dvh,760px);}
+    .dropzone{min-height:min(58dvh,580px);}
     .control-panel{
       /* 높이는 syncFilterBox()가 메인 박스와 같게 설정한다.
          내용이 넘치면 패널 내부 스크롤, 남는 공간은 '더 조절'을 아래에 붙여 채운다. */
@@ -668,6 +701,64 @@
   }
   .preset-row.country .preset .nm{height:1.25em;}
 
+  /* ---------- 필터 오버레이 스트립 (모바일 · 짧은 가로 태블릿) ----------
+     판단: 태블릿 세로(641–1023px)는 7열 그리드 썸네일이 터치에 충분하고 사진과
+     동시에 보이므로 아래 그리드를 유지한다. 모바일과 높이가 짧은 가로 태블릿은
+     그리드가 사진을 화면 밖으로 밀어내므로, 탭+썸네일을 사진 위 하단 레이어로
+     띄워 좌우로 슬라이드하며 고르게 한다(placeFilterDock이 DOM을 옮긴다).
+     선택하면 즉시 사진에 적용되므로 보면서 고를 수 있다. */
+  .filter-dock{min-width:0;}
+  #stage>.filter-dock,#cameraStage>.filter-dock{
+    position:absolute;left:10px;right:10px;bottom:10px;z-index:5;cursor:default;
+    padding:8px 10px 6px;border-radius:18px;
+    background:rgba(10,11,10,.84);
+    -webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 16px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  #stage>.filter-dock .filter-tabs,#cameraStage>.filter-dock .filter-tabs{
+    margin:0;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);
+  }
+  #stage>.filter-dock .filter-tabs button,#cameraStage>.filter-dock .filter-tabs button{
+    color:#c9cbc6;font-size:14px;padding:6px;min-height:38px;
+  }
+  #stage>.filter-dock .filter-tabs button.on,#cameraStage>.filter-dock .filter-tabs button.on{
+    background:var(--ink);color:var(--bg);
+  }
+  /* 썸네일은 한 줄 가로 스크롤 — 양끝 페이드로 더 있음을 알린다 */
+  #stage>.filter-dock .preset-row,#cameraStage>.filter-dock .preset-row{
+    display:flex;overflow-x:auto;overflow-y:hidden;
+    gap:10px;margin:8px 0 0;padding:2px 2px 4px;
+    scroll-snap-type:x proximity;overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;
+    scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);
+  }
+  #stage>.filter-dock .preset-row::-webkit-scrollbar,
+  #cameraStage>.filter-dock .preset-row::-webkit-scrollbar{display:none;}
+  #stage>.filter-dock .preset,#cameraStage>.filter-dock .preset{
+    flex:0 0 80px;width:80px;scroll-snap-align:center;color:#c9cbc6;
+  }
+  #stage>.filter-dock .preset.active,#cameraStage>.filter-dock .preset.active{color:#fff;}
+  #stage>.filter-dock .preset .nm,#cameraStage>.filter-dock .preset .nm{
+    font-size:14px;height:1.3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;
+  }
+  /* 카메라 안내(권한 거부 등)는 필터 레이어보다 위에 */
+  .cam-msg{z-index:6;}
+  /* 오버레이가 사진 하단을 덮으므로 비교 핸들 그립은 위쪽으로 */
+  @media (max-width:640px),
+         (min-width:641px) and (max-width:1023px) and (orientation:landscape) and (max-height:760px){
+    #handle .grip{top:34%;}
+  }
+  /* 높이가 짧으면(가로 폰·가로 태블릿) 스트립을 더 얇게 — 사진이 가려지는 면적을 줄인다 */
+  @media (max-height:560px){
+    #stage>.filter-dock,#cameraStage>.filter-dock{left:8px;right:8px;bottom:8px;padding:8px 8px 6px;border-radius:16px;}
+    #stage>.filter-dock .filter-tabs button,#cameraStage>.filter-dock .filter-tabs button{padding:6px;}
+    #stage>.filter-dock .preset-row,#cameraStage>.filter-dock .preset-row{margin-top:8px;gap:8px;}
+    #stage>.filter-dock .preset,#cameraStage>.filter-dock .preset{flex-basis:68px;width:68px;}
+  }
+
   /* ---------- 하단 저작권 표기 ----------
      화면 하단에 붙이지 않고 콘텐츠 흐름 안에 둔다 — 메인 UI 바로 아래에
      자연스러운 간격을 두고 따라오며, 사진 박스의 왼쪽 정렬선에 맞춰 좌측 정렬한다. */
@@ -680,6 +771,45 @@
     text-decoration:none;transition:opacity .15s,color .15s;
   }
   .site-credit a:hover{opacity:1;color:var(--ink);}
+  /* ---------- 모바일 최소 폰트 14px + 주요 액션 위계 ----------
+     버튼·필터 이름·토글·카피라이트까지 모든 텍스트가 14px 미만이 되지 않게
+     마지막에 한 번 더 못 박는다(앞선 모바일 규칙의 작은 값을 덮어쓴다). */
+  @media (max-width:640px){
+    .btn,.btn-ghost,.btn-toggle,.btn-text,.btn-input,
+    .filter-tabs button,.filter-tabs .tab-count,
+    .preset .nm,.preset .check,.preset .rec-tag,
+    .rec-badge,.rec-text,.rec-chip,
+    .intensity-row .val,.btn-reset,
+    .slider-row .lab,.slider-row .val,.toggle-row,.toggle-row .hint,
+    .seg button,.lang-seg button,.btn-help,
+    #toast,.cam-hint,.cam-msg p,.tag,#handle .grip,.thumb .x,
+    .onboard .lead,.onboard-steps p,.onboard-steps .no,
+    .site-credit a,.dropzone .small{font-size:14px;}
+    .btn-toggle .toggle-state{font-size:14px;min-width:28px;}
+    .intensity-row .lab,.more-toggle{font-size:15px;}
+    .site-credit a{opacity:.72;padding:6px 0;}
+    .tag{padding:5px 10px;}
+    .preset .check{width:22px;height:22px;}
+    .preset .rec-tag{padding:5px 8px;}
+    .rec-badge{padding:6px 10px;}
+    .thumb .x{width:26px;height:26px;}
+    .lang-seg button{padding:8px 10px;}
+    .btn-help{width:38px;height:38px;}
+    .btn-text{padding:10px 8px;}
+    /* 보기 토글: 14px 라벨이 반 폭 안에서 잘리지 않게 트랙·여백을 조인다 */
+    .btn-toggle{padding:10px 9px 10px 12px;min-height:48px;}
+    #compareLab,#holdLab{min-width:0;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em;}
+    .btn-toggle .toggle-track{width:32px;height:20px;}
+    .btn-toggle .toggle-knob{width:14px;height:14px;}
+    .btn-toggle.on .toggle-knob{transform:translateX(12px);}
+    /* 저장: 전체 폭·가장 크게. 사진추가/카메라도 반씩 채운 버튼으로 */
+    .view-bar #downloadBtn{padding:16px 20px;font-size:16px;min-height:56px;}
+    .stage-bar .btn-input{padding:14px 10px;font-size:15px;min-height:54px;}
+    .cam-side .btn-ghost{padding:12px 16px;min-height:50px;}
+    .drop-actions .btn{padding:14px 22px;}
+    .rec-chip{padding:10px 6px;min-height:44px;}
+    .filter-tabs button{padding:10px 6px;min-height:44px;}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
 </style>
 </head>
@@ -701,14 +831,21 @@
 
   <main>
     <section id="photoSection" aria-label="사진">
+      <!-- 첫 화면은 이 한 박스만: 사진 찍기 / 사진 선택 두 선택지.
+           스타일 메뉴(필터·강도·더 조절·저장)는 사진이 들어온 뒤에야 나타난다. -->
       <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="사진 업로드">
-        <div class="big" id="dropBig">사진을 끌어다 놓으세요</div>
-        <div class="small" id="dropSmall">바로 필름 톤으로 바꿔드려요. 클릭해서 고르거나<br/>복사한 이미지를 붙여넣어도 돼요. 여러 장도 됩니다.</div>
+        <div class="big" id="dropBig">사진을 찍을까요, 고를까요?</div>
+        <div class="small" id="dropSmall">찍거나 고르면 바로 필름 스타일을 입힐 수 있어요.<br/>끌어다 놓거나 붙여넣어도 돼요.</div>
         <div class="drop-actions">
-          <button class="btn btn-light" id="pickBtn" type="button">사진 고르기</button>
-          <button class="btn btn-outline-light" id="cameraBtn" type="button">카메라로 찍기</button>
+          <button class="btn choice-btn" id="cameraBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="14" r="3.5"/></svg>
+            <span id="cameraBtnLab">사진 찍기</span>
+          </button>
+          <button class="btn choice-btn" id="pickBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 17 4.5-4.5 3 3L16 12l3 3"/></svg>
+            <span id="pickBtnLab">사진 선택</span>
+          </button>
         </div>
-        <button class="btn-text" id="sampleBtn" type="button">사진 없이 샘플로 체험하기</button>
       </div>
 
       <div id="stageWrap" hidden>
@@ -780,12 +917,16 @@
       </div>
     </section>
 
-    <aside class="control-panel">
+    <aside class="control-panel" id="controlPanel">
+    <!-- 탭+프리셋은 한 덩어리(filter-dock)로 묶어, 모바일·짧은 가로 태블릿에서는
+         사진/카메라 화면 위 하단 오버레이 스트립으로 옮겨 슬라이드하며 고르게 한다 -->
+    <div class="filter-dock" id="filterDock">
     <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="필터 그룹">
       <button type="button" role="tab" id="tabCamera" aria-selected="true"><span id="tabCameraLab">카메라 스타일</span><span class="tab-count" id="tabCameraCount"></span></button>
       <button type="button" role="tab" id="tabCountry" aria-selected="false"><span id="tabCountryLab">국가별</span><span class="tab-count" id="tabCountryCount"></span></button>
     </div>
     <nav class="preset-row" id="presetRow" aria-label="필름 프리셋"></nav>
+    </div>
 
     <!-- 강도·초기화는 사진이 있을 때만 — 초반(사진 없음)에는 보여줄 필요가 없어 숨긴다 -->
     <div class="intensity-row" id="intensityRow" hidden>
@@ -1048,9 +1189,9 @@ var STRINGS = {
   ko: {
     title:"필갬", save:"저장", helpLabel:"사용법 보기", helpTitle:"사용법", langLabel:"언어 선택",
     dropOverlay:"여기에 놓으면 바로 변환돼요", photoSection:"사진", uploadLabel:"사진 업로드",
-    dropBig:"사진을 끌어다 놓으세요",
-    dropSmall:"바로 필름 톤으로 바꿔드려요. 클릭해서 고르거나<br/>복사한 이미지를 붙여넣어도 돼요. 여러 장도 됩니다.",
-    pick:"사진 고르기", sampleTry:"사진 없이 샘플로 체험하기", origAlt:"원본 사진", original:"원본",
+    dropBig:"사진을 찍을까요, 고를까요?",
+    dropSmall:"찍거나 고르면 바로 필름 스타일을 입힐 수 있어요.<br/>끌어다 놓거나 붙여넣어도 돼요.",
+    pick:"사진 선택", sampleTry:"사진 없이 샘플로 체험하기", origAlt:"원본 사진", original:"원본",
     compare:"전후 비교", hold:"원본 보기", addPhoto:"사진 추가", presetRowLabel:"필름 프리셋", tabCamera:"카메라 스타일", tabCountry:"국가별", filterTabsLabel:"필터 그룹",
     viewGroup:"보기", inputGroup:"사진 가져오기",
     intensity:"강도", reset:"초기화", resetLabel:"설정 초기화",
@@ -1091,7 +1232,7 @@ var STRINGS = {
     recSunset:function(n){ return "노을빛이 도는 따뜻한 사진이라 " + n + " 쪽이 잘 어울려요"; },
     recCool:function(n){ return "차갑고 푸른 기운이 도는 사진이라 " + n + " 쪽이 잘 어울려요"; },
     recGeneral:function(n){ return "이 사진의 무드에는 " + n + " 쪽이 잘 어울려요"; },
-    camera:"카메라로 찍기", camClose:"닫기", camSwitch:"카메라 전환", camShoot:"촬영",
+    camera:"사진 찍기", camClose:"닫기", camSwitch:"카메라 전환", camShoot:"촬영",
     camRetry:"다시 시도", camStarting:"카메라 켜는 중…",
     camHint:"프리셋을 눌러 실시간으로 색감을 바꿔보세요",
     camDenied:"카메라 권한이 필요해요. 브라우저 주소창의 카메라 아이콘이나 사이트 설정에서 카메라를 허용한 뒤 다시 시도해주세요.",
@@ -1104,10 +1245,10 @@ var STRINGS = {
   en: {
     title:"Pilgam", save:"Save", helpLabel:"How to use", helpTitle:"How to use", langLabel:"Language",
     dropOverlay:"Drop here to convert instantly", photoSection:"Photo", uploadLabel:"Upload photo",
-    dropBig:"Drop your photo here",
-    dropSmall:"We will give it a film look right away. Click to choose, or<br/>paste a copied image. Multiple photos work too.",
+    dropBig:"Take a photo, or choose one?",
+    dropSmall:"Take or choose a photo and give it a film look right away.<br/>You can also drop or paste one.",
     pick:"Choose photo", sampleTry:"Try the sample without a photo", origAlt:"Original photo", original:"Original",
-    compare:"Before / after", hold:"Show original", addPhoto:"Add photo", presetRowLabel:"Film presets", tabCamera:"Camera styles", tabCountry:"Countries", filterTabsLabel:"Filter group",
+    compare:"Before / after", hold:"Original", addPhoto:"Add photo", presetRowLabel:"Film presets", tabCamera:"Camera styles", tabCountry:"Countries", filterTabsLabel:"Filter group",
     viewGroup:"View", inputGroup:"Add photos",
     intensity:"Intensity", reset:"Reset", resetLabel:"Reset settings",
     resetTitle:"Restore preset and adjustments to defaults", more:"More adjustments",
@@ -1160,8 +1301,8 @@ var STRINGS = {
   ja: {
     title:"Pilgam", save:"保存", helpLabel:"使い方を見る", helpTitle:"使い方", langLabel:"言語",
     dropOverlay:"ここにドロップするとすぐ変換されます", photoSection:"写真", uploadLabel:"写真をアップロード",
-    dropBig:"写真をドラッグ＆ドロップ",
-    dropSmall:"すぐにフィルム調に変換します。クリックして選ぶか、<br/>コピーした画像を貼り付けてもOK。複数枚も対応しています。",
+    dropBig:"写真を撮りますか、選びますか？",
+    dropSmall:"撮るか選ぶだけで、すぐにフィルム調にできます。<br/>ドラッグ＆ドロップや貼り付けもOKです。",
     pick:"写真を選ぶ", sampleTry:"写真なしでサンプルを試す", origAlt:"元の写真", original:"元画像",
     compare:"前後比較", hold:"元画像を見る", addPhoto:"写真を追加", presetRowLabel:"フィルムプリセット", tabCamera:"カメラスタイル", tabCountry:"国別", filterTabsLabel:"フィルターグループ",
     viewGroup:"表示", inputGroup:"写真を追加",
@@ -1203,7 +1344,7 @@ var STRINGS = {
     recSunset:function(n){ return "夕日の温かさがある写真なので、" + n + "がよく合います"; },
     recCool:function(n){ return "冷たく青い空気感の写真なので、" + n + "がよく合います"; },
     recGeneral:function(n){ return "この写真のムードには" + n + "がよく合います"; },
-    camera:"カメラで撮る", camClose:"閉じる", camSwitch:"カメラ切替", camShoot:"撮影",
+    camera:"写真を撮る", camClose:"閉じる", camSwitch:"カメラ切替", camShoot:"撮影",
     camRetry:"再試行", camStarting:"カメラを起動中…",
     camHint:"プリセットを押すとリアルタイムで色味が変わります",
     camDenied:"カメラの許可が必要です。ブラウザのアドレスバーのカメラアイコンやサイト設定で許可してから、もう一度お試しください。",
@@ -1324,8 +1465,7 @@ function applyLanguage(next, save){
   $("dropzone").setAttribute("aria-label", t("uploadLabel"));
   $("dropBig").textContent = t("dropBig");
   $("dropSmall").innerHTML = t("dropSmall");
-  $("pickBtn").textContent = t("pick");
-  $("sampleBtn").textContent = t("sampleTry");
+  $("pickBtnLab").textContent = t("pick");
   $("origImg").alt = t("origAlt");
   $("tagL").textContent = t("original");
   $("compareLab").textContent = t("compare");
@@ -1333,7 +1473,7 @@ function applyLanguage(next, save){
   $("viewGroup").setAttribute("aria-label", t("viewGroup"));
   $("inputGroup").setAttribute("aria-label", t("inputGroup"));
   $("addBtnLab").textContent = t("addPhoto");
-  $("cameraBtn").textContent = t("camera");
+  $("cameraBtnLab").textContent = t("camera");
   $("cameraBtn2Lab").textContent = t("camera");
   $("camCloseBtn").textContent = t("camClose");
   $("camSwitchBtn").textContent = t("camSwitch");
@@ -1684,7 +1824,52 @@ var moreOpen = false, moreBelow = false, moreCloseTimer = null;
    넓은 화면(오른쪽 패널): 패널 높이를 메인 박스 높이와 같게 — 위·아래 정렬선 일치.
    모바일·태블릿(1024px 미만, 사진 아래): 전체 그리드라 패널이 화면 폭을 꽉 채운다.
    메인 박스는 상태에 따라 드롭존 / 사진 / 카메라 화면 중 보이는 것이다. */
+/* 필터 오버레이 전환 기준: 모바일(640px 이하)과 높이가 짧은 가로 태블릿.
+   태블릿 세로는 그리드가 사진과 동시에 보여 더 나으므로 아래 그리드를 유지한다. */
+var filterOverlayMq = window.matchMedia(
+  "(max-width:640px), (min-width:641px) and (max-width:1023px) and (orientation:landscape) and (max-height:760px)");
+function filterDockInOverlay(){
+  var dock = $("filterDock");
+  return dock && (dock.parentElement === $("stage") || dock.parentElement === $("cameraStage"));
+}
+/* 오버레이 스트립에서 선택된 프리셋이 가운데 보이게 스크롤한다.
+   선택이 현재 탭에 없으면(탭만 바꾼 경우) 처음부터 보여준다. */
+function scrollActivePreset(){
+  if (!filterDockInOverlay()) return;
+  requestAnimationFrame(function(){
+    var row = $("presetRow"), active = row.querySelector(".preset.active");
+    if (!active){ row.scrollLeft = 0; return; }
+    var rr = row.getBoundingClientRect(), ar = active.getBoundingClientRect();
+    row.scrollLeft += (ar.left - rr.left) - (row.clientWidth - ar.width) / 2;
+  });
+}
+/* 탭+프리셋 덩어리를 결과/카메라 화면 위 오버레이로 옮기거나 패널로 되돌린다.
+   상태 전환(사진 로드·카메라 열기/닫기·삭제)과 화면 크기 변경 모두
+   syncFilterBox를 거치므로 여기서 한 번만 처리한다. */
+function placeFilterDock(){
+  var dock = $("filterDock");
+  if (!dock) return;
+  var target = null;
+  if (filterOverlayMq.matches){
+    if (!$("cameraWrap").hidden) target = $("cameraStage");
+    else if (!$("stageWrap").hidden) target = $("stage");
+  }
+  if (target){
+    if (dock.parentElement !== target){ target.appendChild(dock); scrollActivePreset(); }
+  } else if (dock.parentElement !== $("controlPanel")){
+    $("controlPanel").insertBefore(dock, $("intensityRow"));
+  }
+}
+if (filterOverlayMq.addEventListener) filterOverlayMq.addEventListener("change", function(){
+  placeFilterDock(); layoutStage(); layoutCamera();
+});
+/* 오버레이 위 조작(슬라이드·탭·선택)이 사진 전후 비교 드래그로 번지지 않게 막는다 */
+$("filterDock").addEventListener("pointerdown", function(e){ e.stopPropagation(); });
+
 function syncFilterBox(){
+  /* 단계형 흐름: 사진이 있거나 카메라가 열려 있을 때만 스타일 메뉴를 보인다 */
+  document.body.classList.toggle("has-media", !!(state.items.length || !$("cameraWrap").hidden));
+  placeFilterDock();
   var panel = document.querySelector(".control-panel");
   if (!panel) return;
   var box = !$("cameraWrap").hidden ? $("cameraStage")
@@ -1793,7 +1978,7 @@ function layoutStage(){
      토글·저장·필터 그리드와 좌우 정렬선이 항상 일치하고, 컨트롤이 화면 밖으로 밀리지 않는다. */
   var frame = $("stageFrame"), w, boxH;
   if (window.innerWidth < 1024){
-    var capH = window.innerHeight * (window.innerWidth <= 640 ? .54 : .60);
+    var capH = window.innerHeight * .60; /* 모바일은 필터가 사진 위 레이어라 사진을 더 크게 잡는다 */
     w = wrapW;
     boxH = Math.min(w / ar, capH);
     var fw = Math.min(w, boxH * ar), fh = fw / ar;
@@ -2184,6 +2369,8 @@ function renderPresets(){
     b.addEventListener("click", function(){ selectPreset(p); });
     row.appendChild(b);
   });
+  /* 오버레이 스트립은 다시 그릴 때마다 스크롤이 초기화되므로 선택 위치로 되돌린다 */
+  scrollActivePreset();
 }
 function buildPresetThumbs(){
   loadImage(SAMPLE_SRC).then(function(img){
@@ -2286,7 +2473,7 @@ function layoutCamera(){
      세로 프리뷰여도 촬영 컨트롤이 화면 밖으로 밀리지 않고 정렬선이 유지된다. */
   var stageEl = $("cameraStage"), frame = $("camFrame"), w;
   if (window.innerWidth < 1024){
-    var capH = window.innerHeight * (window.innerWidth <= 640 ? .54 : .60);
+    var capH = window.innerHeight * .60; /* 모바일은 필터가 사진 위 레이어라 사진을 더 크게 잡는다 */
     w = wrapW;
     var boxH = Math.min(w / ar, capH);
     var fw = Math.min(w, boxH * ar), fh = fw / ar;
@@ -2474,7 +2661,6 @@ $("dropzone").addEventListener("click", function(){ fileInput.click(); });
 $("dropzone").addEventListener("keydown", function(e){
   if (e.key === "Enter" || e.key === " "){ e.preventDefault(); fileInput.click(); }
 });
-$("sampleBtn").addEventListener("click", function(e){ e.stopPropagation(); makeSample(); });
 fileInput.addEventListener("change", function(){
   if (fileInput.files.length) addFiles(fileInput.files);
   fileInput.value = "";
@@ -2678,7 +2864,7 @@ if (window.ResizeObserver){
 
 applyLanguage(lang);
 buildPresetThumbs();
-if (!onboardSeen()) openOnboard();
+/* 첫 화면은 선택 박스만 — 안내는 도움말(?)에서 연다 */
 </script>
 </body>
 </html>
