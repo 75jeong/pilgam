@@ -806,7 +806,7 @@
      하단 스트립(#dockBar), 강도·더 조절은 '조절' 버튼으로 여는 하단 시트.
      헤더·카피라이트·보기 토글 바·입력 버튼·추천 바는 숨긴다.
      저장 버튼은 스타일을 고른 뒤에야 나타난다(body.style-chosen).
-     카메라는 스트립 위에 셔터 바가 하나 더 있고, 상단 바에 카메라 전환이 들어간다. */
+     카메라는 셔터도 프리뷰 위 레이어에 떠 있고, 상단 바에 카메라 전환이 들어간다. */
   #resultTopBar,#camTopBar,#saveFloat,#dockBar{display:none;}
   /* 뒤로가기는 모바일(640px 이하) 결과 화면 전용 — 태블릿·데스크톱은 추가·카메라 유지 */
   #rtbBack{display:none;}
@@ -854,13 +854,28 @@
     }
     /* 카메라 안내(권한 거부 등) 위에서도 뒤로가기·전환을 누를 수 있게 한 층 위 */
     body.camera-mode #camTopBar{z-index:7;}
-    /* 셔터 바: 프리뷰와 하단 스트립 사이, 셔터만 정중앙에 남긴다
+    /* 셔터도 프리뷰 위 레이어로 — 상단 바·필터 이름 칩과 같은 층에 떠서
+       프리뷰 높이를 따로 차지하지 않는다(프리뷰가 하단 스트립 위까지 꽉 찬다).
+       안내 문구(.cam-msg, z-index:6)보다는 아래 층이라 권한 거부 시에는
+       비활성 셔터가 안내 뒤로 물러난다.
        (닫기·전환은 상단 바의 뒤로가기·전환이 대신한다) */
+    body.camera-mode #cameraWrap{position:relative;}
     body.camera-mode .cam-controls{
+      position:absolute;left:0;right:0;bottom:16px;z-index:5;
       grid-template-columns:1fr;justify-items:center;
-      margin:0;padding:10px;background:var(--bg);
+      margin:0;padding:0;background:none;pointer-events:none;
     }
     body.camera-mode .cam-side{display:none;}
+    /* 밝은 프리뷰 위에서도 또렷하게 — 흰 링 + 반투명 어두운 바탕 + 그림자 */
+    body.camera-mode .btn-shutter{
+      pointer-events:auto;border-color:rgba(255,255,255,.95);
+      background:rgba(10,11,10,.28);
+      -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+      box-shadow:0 10px 28px rgba(0,0,0,.45);
+    }
+    body.camera-mode .btn-shutter:hover:not(:disabled){border-color:#fff;}
+    /* 필터 이름 칩이 가운데 셔터와 겹치지 않게 폭을 제한한다 */
+    body.camera-mode #camTag{max-width:min(220px,calc(50vw - 52px));}
     .rtb-group{display:flex;gap:6px;min-width:0;}
     .rtb-btn{
       display:inline-flex;align-items:center;gap:6px;flex:none;
@@ -2798,11 +2813,10 @@ function layoutCamera(){
   var boxH;
   if (window.innerWidth < 1024){
     /* 카메라 풀스크린 — 결과 화면과 같이 하단 스트립을 뺀 화면 전체를 프리뷰가
-       채우되, 스트립 위 셔터 바 높이만큼만 더 뺀다. 프레임은 그 안에서
-       가운데 정렬(contain)된다. */
+       채운다. 셔터는 프리뷰 위 레이어에 떠 있어 높이를 따로 빼지 않는다.
+       프레임은 그 안에서 가운데 정렬(contain)된다. */
     var bottomPad = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
-    var controlsH = document.querySelector(".cam-controls").offsetHeight;
-    boxH = Math.max(240, window.innerHeight - bottomPad - $("dockBar").offsetHeight - controlsH);
+    boxH = Math.max(240, window.innerHeight - bottomPad - $("dockBar").offsetHeight);
   } else {
     /* 넓은 화면은 전체 그리드 — 박스 폭은 열 폭으로 고정하고 높이에만 상한을 둬
        헤더·촬영 컨트롤·안내·카피라이트까지 뷰포트 안에 들어오게 한다(여백 합 ≈ 276px).
