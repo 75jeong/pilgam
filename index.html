@@ -750,7 +750,9 @@
   .preset-row.country .preset .nm{height:1.25em;}
 
   /* ---------- 스타일 스트립 (결과·카메라 화면 하단) ----------
-     아이폰 카메라처럼 탭+썸네일을 한 줄 스트립으로 좌우 슬라이드하며 고른다.
+     아이폰 카메라처럼 썸네일을 한 줄 스트립으로 좌우 슬라이드하며 고른다.
+     모바일은 탭 없이 카메라 스타일→국가별을 한 줄로 잇고 그룹 구분 카드와
+     현재 그룹 표시줄로 경계를 알리고, 태블릿은 그룹 탭을 유지한다.
      1024px 미만에서는 결과·카메라 화면 모두 화면 아래 하단 바(#dockBar)에 같은
      자리로 얹힌다(placeFilterDock이 DOM을 옮기고 .dock-strip을 붙인다).
      선택하면 즉시 사진/프리뷰에 적용되므로 보면서 고를 수 있다. */
@@ -789,6 +791,46 @@
   .filter-dock.dock-strip .preset .nm{
     font-size:14px;height:1.3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;
   }
+  /* 모바일(640px 이하) 스트립은 탭 없이 두 그룹을 한 줄로 잇는다.
+     지금 보고 있는 그룹은 스트립 위 표시줄(이름·개수·점)이 슬라이드에 맞춰 바뀌고,
+     그룹이 바뀌는 자리에는 이름이 적힌 구분 카드가 끼어 있어 경계가 눈에 보인다. */
+  .strip-group{display:none;}
+  .filter-dock.dock-strip .preset-group-mark{
+    flex:0 0 76px;width:76px;scroll-snap-align:center;
+    display:flex;flex-direction:column;gap:7px;
+  }
+  /* 국가별 구분 카드는 앞 그룹과 간격을 더 벌려 경계를 분명히 한다 */
+  .filter-dock.dock-strip .preset-group-mark.country{margin-left:16px;}
+  .filter-dock.dock-strip .preset-group-mark .mark-box{
+    height:60px;border-radius:12px;padding:4px;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06);
+    color:#fff;font-size:14px;font-weight:800;line-height:1.25;letter-spacing:-.01em;
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .filter-dock.dock-strip .preset-group-mark .mark-count{
+    height:1.3em;line-height:1.3;text-align:center;
+    font-size:14px;font-weight:600;color:#9a9c97;font-variant-numeric:tabular-nums;
+  }
+  @media (max-width:640px){
+    .filter-dock.dock-strip .filter-tabs{display:none;}
+    .filter-dock.dock-strip .strip-group{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      min-height:22px;padding:2px 4px 0;
+    }
+    .filter-dock.dock-strip .preset-row{margin-top:6px;}
+    .strip-group-name{font-size:14px;font-weight:800;color:#fff;letter-spacing:-.01em;white-space:nowrap;}
+    .strip-group-count{
+      margin-left:6px;font-size:14px;font-weight:600;color:#9a9c97;
+      font-variant-numeric:tabular-nums;
+    }
+    .strip-group-dots{display:flex;align-items:center;gap:5px;flex:none;}
+    .strip-group-dots i{
+      display:block;width:6px;height:6px;border-radius:999px;
+      background:rgba(255,255,255,.28);transition:width .2s,background .2s;
+    }
+    .strip-group-dots i.on{width:18px;background:var(--accent);}
+  }
   /* 카메라 안내(권한 거부 등)는 프리뷰보다 위에, 필터 이름 칩은 안내 위에서도 또렷하게 */
   .cam-msg{z-index:6;}
   #camTag{z-index:7;}
@@ -798,6 +840,8 @@
     .filter-dock.dock-strip .filter-tabs button{padding:6px;}
     .filter-dock.dock-strip .preset-row{margin-top:8px;gap:8px;}
     .filter-dock.dock-strip .preset{flex-basis:68px;width:68px;}
+    .filter-dock.dock-strip .preset-group-mark{flex-basis:68px;width:68px;}
+    .filter-dock.dock-strip .preset-group-mark .mark-box{height:51px;}
   }
 
   /* ---------- 결과·카메라 화면: 아이폰 카메라식 (1024px 미만) ----------
@@ -1154,12 +1198,18 @@
 
     <aside class="control-panel" id="controlPanel">
     <button id="adjustClose" type="button" aria-label="닫기">✕</button>
-    <!-- 탭+프리셋은 한 덩어리(filter-dock)로 묶어, 모바일·짧은 가로 태블릿에서는
-         사진/카메라 화면 위 하단 오버레이 스트립으로 옮겨 슬라이드하며 고르게 한다 -->
+    <!-- 탭+프리셋은 한 덩어리(filter-dock)로 묶어, 모바일·태블릿에서는
+         사진/카메라 화면 하단 스트립으로 옮겨 슬라이드하며 고르게 한다.
+         모바일은 탭을 숨기고 두 그룹을 한 줄로 이어, 아래 표시줄이
+         슬라이드 위치에 맞춰 지금 그룹을 알려준다(태블릿·데스크톱은 탭 유지). -->
     <div class="filter-dock" id="filterDock">
     <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="필터 그룹">
       <button type="button" role="tab" id="tabCamera" aria-selected="true"><span id="tabCameraLab">카메라 스타일</span><span class="tab-count" id="tabCameraCount"></span></button>
       <button type="button" role="tab" id="tabCountry" aria-selected="false"><span id="tabCountryLab">국가별</span><span class="tab-count" id="tabCountryCount"></span></button>
+    </div>
+    <div class="strip-group" id="stripGroup" aria-hidden="true">
+      <span><span class="strip-group-name" id="stripGroupName"></span><span class="strip-group-count" id="stripGroupCount"></span></span>
+      <span class="strip-group-dots"><i data-group="camera"></i><i data-group="country"></i></span>
     </div>
     <nav class="preset-row" id="presetRow" aria-label="필름 프리셋"></nav>
     </div>
@@ -2092,7 +2142,7 @@ function filterDockInOverlay(){
   return dock && dock.classList.contains("dock-strip");
 }
 /* 스트립에서 선택된 프리셋이 가운데 보이게 스크롤한다.
-   선택이 현재 탭에 없으면(탭만 바꾼 경우) 처음부터 보여준다. */
+   선택이 현재 탭에 없으면(태블릿에서 탭만 바꾼 경우) 처음부터 보여준다. */
 function scrollActivePreset(){
   if (!filterDockInOverlay()) return;
   requestAnimationFrame(function(){
@@ -2110,6 +2160,8 @@ function scrollActivePreset(){
 function placeFilterDock(){
   var dock = $("filterDock");
   if (!dock) return;
+  /* 모바일 경계(640px)를 넘으면 그룹 한 줄 ↔ 탭 방식으로 다시 그린다 */
+  if (renderedGrouped !== null && renderedGrouped !== groupedStrip()) renderPresets();
   var narrow = window.innerWidth < 1024;
   var full = !$("stageWrap").hidden && narrow;
   var camFull = !$("cameraWrap").hidden && narrow;
@@ -2665,18 +2717,72 @@ $("tabCamera").addEventListener("click", function(){
 $("tabCountry").addEventListener("click", function(){
   state.filterTab = "country"; renderTabs(); renderPresets();
 });
+/* 모바일(640px 이하)은 탭 없이 두 그룹을 한 줄 스트립으로 잇는다.
+   그룹이 시작되는 자리에 이름·개수가 적힌 구분 카드를 끼워 경계를 보이고,
+   스트립 위 표시줄은 슬라이드 위치(가운데 프리셋의 그룹)에 맞춰 바뀐다. */
+var renderedGrouped = null, stripGroupCurrent = null;
+function groupedStrip(){ return window.innerWidth <= 640; }
+function updateStripGroup(group){
+  stripGroupCurrent = group;
+  var camCount = PRESETS.filter(function(p){ return !isCountry(p); }).length;
+  $("stripGroupName").textContent = t(group === "country" ? "tabCountry" : "tabCamera");
+  $("stripGroupCount").textContent = group === "country" ? PRESETS.length - camCount : camCount;
+  Array.prototype.forEach.call($("stripGroup").querySelectorAll(".strip-group-dots i"), function(dot){
+    dot.classList.toggle("on", dot.dataset.group === group);
+  });
+}
+/* 슬라이드 중 가운데에 가장 가까운 프리셋의 그룹을 표시줄에 반영한다 */
+var stripScrollRaf = 0;
+$("presetRow").addEventListener("scroll", function(){
+  if (!groupedStrip() || stripScrollRaf) return;
+  stripScrollRaf = requestAnimationFrame(function(){
+    stripScrollRaf = 0;
+    var row = $("presetRow"), rr = row.getBoundingClientRect();
+    var center = rr.left + rr.width / 2, best = null, bestDist = Infinity;
+    Array.prototype.forEach.call(row.querySelectorAll(".preset"), function(el){
+      var r = el.getBoundingClientRect();
+      var dist = Math.abs(r.left + r.width / 2 - center);
+      if (dist < bestDist){ bestDist = dist; best = el; }
+    });
+    if (best && best.dataset.group !== stripGroupCurrent)
+      updateStripGroup(best.dataset.group);
+  });
+}, { passive:true });
 function renderPresets(){
   var row = $("presetRow"); row.innerHTML = "";
-  row.classList.toggle("country", state.filterTab === "country");
+  var grouped = groupedStrip();
+  renderedGrouped = grouped;
+  row.classList.toggle("country", !grouped && state.filterTab === "country");
+  row.classList.toggle("grouped", grouped);
+  var lastGroup = null;
   PRESETS.filter(function(p){
-    return state.filterTab === "country" ? isCountry(p) : !isCountry(p);
+    return grouped || (state.filterTab === "country" ? isCountry(p) : !isCountry(p));
   }).forEach(function(p){
+    var group = isCountry(p) ? "country" : "camera";
+    if (grouped && group !== lastGroup){
+      lastGroup = group;
+      var mark = document.createElement("div");
+      mark.className = "preset-group-mark" + (group === "country" ? " country" : "");
+      mark.setAttribute("aria-hidden", "true");
+      var markBox = document.createElement("span");
+      markBox.className = "mark-box";
+      markBox.textContent = t(group === "country" ? "tabCountry" : "tabCamera");
+      var markCount = document.createElement("span");
+      markCount.className = "mark-count";
+      markCount.textContent = PRESETS.filter(function(q){
+        return (isCountry(q) ? "country" : "camera") === group;
+      }).length;
+      mark.appendChild(markBox); mark.appendChild(markCount);
+      row.appendChild(mark);
+    }
     var b = document.createElement("button");
     b.type = "button";
     b.className = "preset" + (p.id === state.preset.id ? " active" : "");
     b.setAttribute("aria-pressed", p.id === state.preset.id ? "true" : "false");
-    b.setAttribute("aria-label", t("presetPreview", pName(p)));
+    b.setAttribute("aria-label", t("presetPreview", pName(p)) +
+      (grouped ? " · " + t(group === "country" ? "tabCountry" : "tabCamera") : ""));
     b.dataset.preset = p.id;
+    b.dataset.group = group;
     b.title = pGroup(p) + " · " + pDesc(p);
     var wrap = document.createElement("span");
     wrap.className = "thumb-wrap";
@@ -2701,6 +2807,8 @@ function renderPresets(){
     b.addEventListener("click", function(){ selectPreset(p); });
     row.appendChild(b);
   });
+  /* 표시줄은 선택된 프리셋의 그룹부터 — 슬라이드하면 스크롤 핸들러가 따라 바꾼다 */
+  if (grouped) updateStripGroup(isCountry(state.preset) ? "country" : "camera");
   /* 오버레이 스트립은 다시 그릴 때마다 스크롤이 초기화되므로 선택 위치로 되돌린다 */
   scrollActivePreset();
 }
