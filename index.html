@@ -1217,8 +1217,8 @@
     <!-- 강도·초기화는 사진이 있을 때만 — 초반(사진 없음)에는 보여줄 필요가 없어 숨긴다 -->
     <div class="intensity-row" id="intensityRow" hidden>
       <span class="lab" id="intensityLab">강도</span>
-      <input type="range" id="intensity" min="0" max="100" value="90" aria-label="강도" />
-      <span class="val" id="intensityVal">90</span>
+      <input type="range" id="intensity" min="0" max="100" value="85" aria-label="강도" />
+      <span class="val" id="intensityVal">85</span>
       <button class="btn-reset" id="resetBtn" type="button" aria-label="설정 초기화" title="프리셋과 조절값을 기본값으로 되돌리기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.3"/><path d="M3 4v5h5"/></svg>
         <span id="resetLab">초기화</span>
@@ -1319,7 +1319,8 @@
 <script>
 "use strict";
 /* ================= 프리셋 =================
-   sat 채도 / vib 바이브런스 / contrast S커브 / fade 블랙 리프트 / whiteDrop 화이트 눌림
+   sat 채도 / vib 바이브런스 / contrast S커브(중간톤 보호형 — 색 보정 코어 참고)
+   fade 블랙 리프트 / whiteDrop 화이트 눌림
    roll 하이라이트 롤오프 / crush 섀도우 크러시 / temp 색온도(+따뜻) / tint
    shadowTint·highTint 스플릿 토닝 [r,g,b] 오프셋과 양
    redBoost·greenBoost·blueBoost 지배색 강조(음수면 억제)
@@ -1461,7 +1462,7 @@ var state = {
   items: [],            // {name,url,img,w,h}
   current: -1,
   preset: PRESETS[0],
-  intensity: 90, grain: 22, bright: 0, vignette: 18,
+  intensity: 85, grain: 22, bright: 0, vignette: 18,
   letterbox: true, format: "jpg",
   compare: true, comparePos: 50, original: false,
   filterTab: "camera",
@@ -1844,14 +1845,24 @@ function toast(msg){
 function clamp01(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
 function smoothstep(a, b, x){ var t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); }
 
-/* ================= 색 보정 코어 ================= */
+/* ================= 색 보정 코어 =================
+   중간톤 보호: S커브 작용을 중간톤에서 빼서 섀도우·하이라이트 끝으로 밀었다.
+   중간 구간 기울기가 1에 가까워 계조 간격이 원본대로 살고, 필름감은
+   토(toe)·숄더(shoulder) 눌림과 페이드/크러시가 만든다. */
+function midtoneWeight(l){   // 중간톤(피부톤 포함)에서 1, 양 끝으로 갈수록 0
+  return smoothstep(.12, .38, l) * (1 - smoothstep(.62, .88, l));
+}
 function buildLUT(p){
   var lut = new Float32Array(1024);
   for (var i = 0; i < 1024; i++){
-    var x = i / 1023, y = x;
-    y = y + p.contrast * 2 * x * (1 - x) * (x - 0.5);              // S커브
-    y -= p.roll * 0.12 * Math.pow(smoothstep(.55, 1, x), 2);       // 하이라이트 롤오프
-    y -= p.crush * 0.25 * x * (1 - smoothstep(0, .45, x));         // 섀도우 크러시
+    var x = i / 1023, u = 2 * x - 1;
+    /* S커브: 기존 곡선(g)과 끝쪽으로 밀린 곡선(h, 중간 기울기 0)의 절반씩.
+       피크 변위는 기존보다 15% 줄여 중간 계조가 뭉개지지 않게 했다 */
+    var g = x * (1 - x) * (x - 0.5) / 0.0481125;
+    var h = u * u * u * (1 - u * u) / 0.186037;
+    var y = x + p.contrast * 0.0818 * (0.5 * g + 0.5 * h);
+    y -= p.roll * 0.11 * Math.pow(smoothstep(.60, 1, x), 2);       // 하이라이트 롤오프 (상위 중간톤은 건드리지 않음)
+    y -= p.crush * 0.20 * x * (1 - smoothstep(0, .35, x));         // 섀도우 크러시 (깊은 섀도우만)
     y = p.fade + y * (1 - p.fade - p.whiteDrop);                   // 페이드 / 화이트 눌림
     lut[i] = clamp01(y);
   }
@@ -1885,22 +1896,28 @@ function grade(imgData, p, opts, onProgress){
             r = g = b = m * exposure;
           } else {
             r = r0 * wbR; g = g0 * wbG; b = b0 * wbB;
-            /* 지배색 강조/억제 */
-            var rd = r - Math.max(g, b); if (rd > 0) r += rd * p.redBoost;
-            var gd = g - Math.max(r, b); if (gd > 0) g += gd * p.greenBoost;
-            var bd = b - Math.max(r, g); if (bd > 0) b += bd * p.blueBoost;
-            /* 채도 + 바이브런스 */
+            /* 중간톤 보호 가중치: 아래 지배색·채도 조절을 중간톤에서 약하게 건다 */
+            var mw = midtoneWeight(clamp01(.2126 * r + .7152 * g + .0722 * b));
+            /* 지배색 강조/억제 (중간톤에선 40% 덜 — 피부톤이 먼저 날아가지 않게) */
+            var bs = 1 - .4 * mw;
+            var rd = r - Math.max(g, b); if (rd > 0) r += rd * p.redBoost * bs;
+            var gd = g - Math.max(r, b); if (gd > 0) g += gd * p.greenBoost * bs;
+            var bd = b - Math.max(r, g); if (bd > 0) b += bd * p.blueBoost * bs;
+            /* 채도 + 바이브런스. 중간톤에선 채도를 덜 빼고(탈채도 프리셋) 덜 얹어
+               (비비드 프리셋) 피부톤 채도가 뭉개지거나 터지지 않게 한다 */
             var luma = .2126 * r + .7152 * g + .0722 * b;
             var mx = Math.max(r, g, b), mn = Math.min(r, g, b);
             var f = p.sat + p.vib * (1 - clamp01(mx - mn));
             if (f < 0) f = 0;
+            f = 1 + (f - 1) * (1 - (f < 1 ? .5 : .3) * mw);
             r = luma + (r - luma) * f;
             g = luma + (g - luma) * f;
             b = luma + (b - luma) * f;
-            /* 스플릿 토닝 */
+            /* 스플릿 토닝: 세제곱 가중이라 중간톤엔 거의 걸리지 않고
+               섀도우·하이라이트 끝에만 색이 얹힌다 */
             var l2 = clamp01(.2126 * r + .7152 * g + .0722 * b);
-            var sw = (1 - l2) * (1 - l2) * p.shadowAmt;
-            var hw = l2 * l2 * p.highAmt;
+            var sw = (1 - l2) * (1 - l2) * (1 - l2) * p.shadowAmt;
+            var hw = l2 * l2 * l2 * p.highAmt;
             r += p.shadowTint[0] * sw + p.highTint[0] * hw;
             g += p.shadowTint[1] * sw + p.highTint[1] * hw;
             b += p.shadowTint[2] * sw + p.highTint[2] * hw;
@@ -2823,7 +2840,7 @@ function buildPresetThumbs(){
         /* 관람차가 가운데 오도록 원본 비율(4:3) 그대로 축소 */
         ctx.drawImage(img, 0, 0, 192, 144);
         var data = ctx.getImageData(0, 0, 192, 144);
-        var opts = { intensity:90, grain:p.grain, bright:0,
+        var opts = { intensity:85, grain:p.grain, bright:0,
                      vignette:p.vignette, letterbox:p.id === "cine" };
         return grade(data, p, opts).then(function(){
           ctx.putImageData(data, 0, 0);
@@ -3216,13 +3233,13 @@ bindSlider("vignette", "vignetteVal", "vignette");
 $("resetBtn").addEventListener("click", function(){
   var p = PRESETS[0];
   state.preset = p;
-  state.intensity = 90;
+  state.intensity = 85;
   state.grain = p.grain;
   state.bright = 0;
   state.vignette = p.vignette;
   state.letterbox = true;
   state.comparePos = 50;
-  $("intensity").value = 90; $("intensityVal").textContent = "90";
+  $("intensity").value = 85; $("intensityVal").textContent = "85";
   $("grain").value = p.grain; $("grainVal").textContent = p.grain;
   $("bright").value = 0; $("brightVal").textContent = "0";
   $("vignette").value = p.vignette; $("vignetteVal").textContent = p.vignette;
