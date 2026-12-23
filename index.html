@@ -207,6 +207,15 @@
     background:rgba(15,15,16,.62);color:#f2f2ee;padding:4px 10px;border-radius:999px;pointer-events:none;
   }
   .tag-l{left:12px;} .tag-r{right:12px;}
+  /* 선택된 필터 이름은 사진 프레임 하단 왼쪽에 — 원본 태그(상단 왼쪽)와 자리를 나눈다.
+     오른쪽 아래 저장 버튼·힌트와 겹치지 않게 폭을 제한하고 넘치면 말줄임한다. */
+  .tag-filter{
+    left:12px;right:auto;top:auto;bottom:12px;z-index:2;
+    max-width:min(220px,42vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    font-size:13px;font-weight:700;letter-spacing:-.01em;padding:6px 12px;
+    background:rgba(10,11,10,.66);border:1px solid rgba(255,255,255,.16);
+    -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
+  }
 
   /* ---------- 카메라 촬영 ---------- */
   .camera-stage{
@@ -798,6 +807,8 @@
      강도·더 조절은 '조절' 버튼으로 여는 하단 시트에 모은다.
      저장 버튼은 스타일을 고른 뒤에야 나타난다(body.style-chosen). */
   #resultTopBar,#saveFloat,#dockBar{display:none;}
+  /* 뒤로가기는 모바일(640px 이하) 결과 화면 전용 — 태블릿·데스크톱은 추가·카메라 유지 */
+  #rtbBack{display:none;}
   #adjustClose{display:none;}
   /* 저장 버튼·힌트 교대 — 고르기 전에는 힌트만, 고른 뒤에는 저장 버튼만 */
   #downloadBtn{transition:opacity .25s ease,transform .25s ease,visibility .25s,filter .15s;}
@@ -820,10 +831,13 @@
     body.result-mode main,body.result-mode #photoSection{width:100%;}
     body.result-mode #stage{border-radius:0;box-shadow:none;}
     body.result-mode .tag{top:62px;}
-    /* 여러 장 썸네일은 사진 위 왼쪽 아래에 작게 */
+    /* 필터 이름만 하단 왼쪽 고정 — 위 규칙의 top이 함께 걸려 늘어나지 않게 되돌린다 */
+    body.result-mode .tag-filter{top:auto;bottom:12px;left:12px;}
+    /* 여러 장 썸네일은 사진 위 왼쪽 아래에 작게 — 필터 이름 칩 위로 올려 겹치지 않게 */
     body.result-mode #thumbs{
       position:absolute;left:10px;bottom:10px;z-index:6;margin:0;cursor:default;
     }
+    body.result-mode.has-thumbs #thumbs{bottom:56px;}
     body.result-mode #dockBar{
       display:block;background:var(--bg);padding:8px 10px 10px;
     }
@@ -886,9 +900,14 @@
     }
   }
   @media (max-width:640px){
-    /* 좁은 화면에서는 추가·카메라·조절을 아이콘만으로 — 전후·원본 라벨은 남긴다 */
+    /* 모바일 결과 화면 왼쪽은 뒤로가기 하나로 — 추가·촬영은 메인으로 돌아가 거기서 한다.
+       조절은 아이콘만으로, 전후·원본 라벨은 남긴다 */
     .rtb-btn{padding:8px 11px;}
-    #rtbAdd .rtb-lab,#rtbCam .rtb-lab,#rtbAdjust .rtb-lab{display:none;}
+    #rtbAdd,#rtbCam{display:none;}
+    #rtbBack{display:inline-flex;padding:8px 14px 8px 10px;}
+    #rtbAdjust .rtb-lab{display:none;}
+    /* 필터 이름 칩이 오른쪽 아래 저장 힌트·버튼과 겹치지 않게 더 좁게 */
+    .tag-filter{max-width:36vw;}
   }
 
   /* ---------- 하단 저작권 표기 ----------
@@ -989,11 +1008,16 @@
             <div id="origClip"><img id="origImg" alt="원본 사진" /></div>
             <div id="handle"><div class="grip">‹›</div></div>
             <span class="tag tag-l" id="tagL">원본</span>
-            <span class="tag tag-r" id="tagR">클래식 크롬</span>
+            <span class="tag tag-filter" id="tagR">클래식 크롬</span>
           </div>
           <!-- 결과 화면(모바일·태블릿) 최소 컨트롤 — 아이폰 카메라처럼 사진 위에 얹는다 -->
           <div id="resultTopBar">
             <div class="rtb-group">
+              <!-- 모바일 전용: 추가·촬영 대신 뒤로가기 하나 — 누르면 메인 드롭존으로 돌아간다 -->
+              <button class="rtb-btn" id="rtbBack" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>
+                <span class="rtb-lab" id="rtbBackLab">뒤로가기</span>
+              </button>
               <button class="rtb-btn" id="rtbAdd" type="button">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
                 <span class="rtb-lab" id="rtbAddLab">추가</span>
@@ -1353,7 +1377,7 @@ var STRINGS = {
     dropBig:"사진을 끌어다 놓으세요",
     dropSmall:"바로 필름 톤으로 바꿔드려요. 클릭해서 고르거나 복사한 이미지를 붙여넣어도 돼요. 여러 장도 한 번에 돼요.",
     pick:"사진 선택", sampleTry:"사진 없이 샘플로 체험하기", origAlt:"원본 사진", original:"원본",
-    compare:"전후 비교", hold:"원본 보기", addPhoto:"사진 추가", addShort:"추가", camShort:"카메라", compareShort:"전후", holdShort:"원본", adjust:"조절", pickStyleHint:"스타일을 고르면 저장할 수 있어요", presetRowLabel:"필름 프리셋", tabCamera:"카메라 스타일", tabCountry:"국가별", filterTabsLabel:"필터 그룹",
+    compare:"전후 비교", hold:"원본 보기", addPhoto:"사진 추가", addShort:"추가", camShort:"카메라", back:"뒤로가기", compareShort:"전후", holdShort:"원본", adjust:"조절", pickStyleHint:"스타일을 고르면 저장할 수 있어요", presetRowLabel:"필름 프리셋", tabCamera:"카메라 스타일", tabCountry:"국가별", filterTabsLabel:"필터 그룹",
     viewGroup:"보기", inputGroup:"사진 가져오기",
     intensity:"강도", reset:"초기화", resetLabel:"설정 초기화",
     resetTitle:"프리셋과 조절값을 기본값으로 되돌리기", more:"더 조절",
@@ -1409,7 +1433,7 @@ var STRINGS = {
     dropBig:"Drop your photo here",
     dropSmall:"We will give it a film look right away. Click to choose, or paste a copied image. Multiple photos work too.",
     pick:"Choose photo", sampleTry:"Try the sample without a photo", origAlt:"Original photo", original:"Original",
-    compare:"Before / after", hold:"Original", addPhoto:"Add photo", addShort:"Add", camShort:"Camera", compareShort:"Compare", holdShort:"Original", adjust:"Adjust", pickStyleHint:"Pick a style to save", presetRowLabel:"Film presets", tabCamera:"Camera styles", tabCountry:"Countries", filterTabsLabel:"Filter group",
+    compare:"Before / after", hold:"Original", addPhoto:"Add photo", addShort:"Add", camShort:"Camera", back:"Back", compareShort:"Compare", holdShort:"Original", adjust:"Adjust", pickStyleHint:"Pick a style to save", presetRowLabel:"Film presets", tabCamera:"Camera styles", tabCountry:"Countries", filterTabsLabel:"Filter group",
     viewGroup:"View", inputGroup:"Add photos",
     intensity:"Intensity", reset:"Reset", resetLabel:"Reset settings",
     resetTitle:"Restore preset and adjustments to defaults", more:"More adjustments",
@@ -1465,7 +1489,7 @@ var STRINGS = {
     dropBig:"写真をここにドロップ",
     dropSmall:"すぐにフィルム調に変換します。クリックして選んだり、コピーした画像を貼り付けたりもできます。複数枚まとめてもOKです。",
     pick:"写真を選ぶ", sampleTry:"写真なしでサンプルを試す", origAlt:"元の写真", original:"元画像",
-    compare:"前後比較", hold:"元画像を見る", addPhoto:"写真を追加", addShort:"追加", camShort:"カメラ", compareShort:"前後", holdShort:"元画像", adjust:"調整", pickStyleHint:"スタイルを選ぶと保存できます", presetRowLabel:"フィルムプリセット", tabCamera:"カメラスタイル", tabCountry:"国別", filterTabsLabel:"フィルターグループ",
+    compare:"前後比較", hold:"元画像を見る", addPhoto:"写真を追加", addShort:"追加", camShort:"カメラ", back:"戻る", compareShort:"前後", holdShort:"元画像", adjust:"調整", pickStyleHint:"スタイルを選ぶと保存できます", presetRowLabel:"フィルムプリセット", tabCamera:"カメラスタイル", tabCountry:"国別", filterTabsLabel:"フィルターグループ",
     viewGroup:"表示", inputGroup:"写真を追加",
     intensity:"強さ", reset:"リセット", resetLabel:"設定をリセット",
     resetTitle:"プリセットと調整値を初期値に戻す", more:"詳細調整",
@@ -1632,6 +1656,8 @@ function applyLanguage(next, save){
   $("tagL").textContent = t("original");
   $("compareLab").textContent = t("compare");
   $("holdLab").textContent = t("hold");
+  $("rtbBackLab").textContent = t("back");
+  $("rtbBack").setAttribute("aria-label", t("back"));
   $("rtbAddLab").textContent = t("addShort");
   $("rtbAdd").setAttribute("aria-label", t("addPhoto"));
   $("rtbCamLab").textContent = t("camShort");
@@ -2307,9 +2333,38 @@ function selectItem(idx){
   renderRecommendations();
   renderPresets();
 }
+/* 메인(초기 드롭존)으로 돌아간다 — 모바일 결과 화면의 뒤로가기.
+   사진 목록을 비워야 메인에서 다시 선택·촬영할 때 이전 사진에 덧붙지 않는다. */
+function goBackToMain(){
+  state.items.forEach(function(item){
+    if (item.url && item.url.indexOf("blob:") === 0) URL.revokeObjectURL(item.url);
+  });
+  state.items.length = 0;
+  state.current = -1;
+  if (moreOpen) closeMore();
+  $("controlPanel").classList.remove("adjust-open");
+  $("rtbAdjust").setAttribute("aria-expanded", "false");
+  $("dropzone").hidden = false;
+  $("stageWrap").hidden = true;
+  $("viewBar").hidden = true;
+  $("stageBar").hidden = true;
+  $("origImg").removeAttribute("src");
+  document.body.classList.remove("style-chosen");
+  $("downloadBtn").disabled = true;
+  recommendations = [];
+  renderThumbs();
+  renderRecommendations();
+  renderPresets();
+  syncIntensityRow();
+  syncFilterBox(); /* has-media·결과 모드 해제, 스트립·저장 버튼을 제자리로 */
+  window.scrollTo(0, 0);
+  $("dropzone").focus();
+}
 function renderThumbs(){
   var box = $("thumbs"); box.innerHTML = "";
   $("downloadAllBtn").hidden = state.items.length < 2;
+  /* 썸네일이 사진 위에 뜨는 결과 화면에서 필터 이름 칩과 겹치지 않게 표시해둔다 */
+  document.body.classList.toggle("has-thumbs", state.items.length >= 2);
   if (state.items.length < 2) return;
   state.items.forEach(function(item, i){
     var b = document.createElement("button");
@@ -2320,16 +2375,11 @@ function renderThumbs(){
     var x = document.createElement("span"); x.className = "x"; x.textContent = "×";
     x.addEventListener("click", function(ev){
       ev.stopPropagation();
-      state.items.splice(i, 1);
-      if (!state.items.length){
-        state.current = -1;
-        $("dropzone").hidden = false; $("stageWrap").hidden = true; $("viewBar").hidden = true; $("stageBar").hidden = true;
-        document.body.classList.remove("style-chosen");
-        syncIntensityRow();
-        syncFilterBox();
-        $("downloadBtn").disabled = true; renderThumbs();
-        recommendations = []; renderRecommendations(); renderPresets();
-      } else selectItem(Math.min(state.current, state.items.length - 1));
+      var removed = state.items.splice(i, 1)[0];
+      if (removed && removed.url && removed.url.indexOf("blob:") === 0)
+        URL.revokeObjectURL(removed.url);
+      if (!state.items.length) goBackToMain();
+      else selectItem(Math.min(state.current, state.items.length - 1));
     });
     b.appendChild(im); b.appendChild(x);
     b.addEventListener("click", function(){ selectItem(i); });
@@ -2935,7 +2985,9 @@ $("holdBtn").addEventListener("click", function(){
   updateCompare();
 });
 
-/* 결과 화면 상단 최소 컨트롤 — 기존 버튼 동작을 그대로 쓴다 */
+/* 결과 화면 상단 최소 컨트롤 — 기존 버튼 동작을 그대로 쓴다.
+   모바일의 뒤로가기는 메인 드롭존으로 돌아가 거기서 다시 선택·촬영하게 한다 */
+$("rtbBack").addEventListener("click", goBackToMain);
 $("rtbAdd").addEventListener("click", function(){ $("addBtn").click(); });
 $("rtbCam").addEventListener("click", function(){ $("cameraBtn2").click(); });
 $("rtbCompare").addEventListener("click", function(){ $("compareBtn").click(); });
