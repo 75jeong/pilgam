@@ -1378,6 +1378,8 @@
   html.os-mac #installWinWrap,html.os-win #installMacWrap{display:none;}
   html.os-mac .install-downloads,html.os-win .install-downloads{grid-template-columns:minmax(0,1fr);}
   html.os-ios #installAndroidItem,html.os-android #installIosItem{display:none;}
+  /* 폰에서는 PC 설치 안내(맥·윈도우 다운로드)를 숨긴다 */
+  html.os-ios #installDesktopBlock,html.os-android #installDesktopBlock{display:none;}
 </style>
 <script data-goatcounter="https://pilgam.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -1643,7 +1645,7 @@
         <span id="installAppBtnLab">앱 설치하기</span>
       </button>
     </div>
-    <div class="install-block">
+    <div class="install-block" id="installDesktopBlock">
       <h2 id="installDesktopTitle">맥·윈도우에서도 설치해서 쓰기</h2>
       <div class="install-downloads">
         <div class="install-dl-wrap" id="installMacWrap">
