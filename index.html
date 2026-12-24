@@ -1341,12 +1341,12 @@
   html.touch #installDesktopBlock{display:none;}
   @media (max-width:640px){ #installDesktopBlock{display:none;} }
 
-  /* ---------- 모바일 결과 화면: 카테고리 탭 + 저장·후원 버튼 줄 ----------
-     필터 스트립 위에 카메라/국가별/음식/프로 탭을 두고, 탭을 누르면
-     해당 카테고리 프리셋만 스트립에 보인다(state.filterTab으로 필터링).
-     저장 버튼은 사진 아래쪽 전체 폭 줄에서 넓게 채우고(주황),
-     커피 후원하기는 그 옆에 아웃라인 버튼으로 나란히 둔다.
-     기존에 저장 후에만 뜨던 후원 칩은 이 버튼으로 대체한다. */
+  /* ---------- 모바일 결과 화면: 사진 중앙 + 카테고리 탭 + 저장·후원 버튼 줄 ----------
+     사진은 스테이지 정중앙에 너비 꽉 채워 크게 보인다(layoutStage가 프레임 중앙 정렬).
+     상단 바(뒤로가기·전후·조절)는 사진 위 오버레이가 아니라 흐름 맨 위 한 줄로 두고,
+     저장·후원 버튼 줄은 사진 위에 겹치지 않게 사진 아래 독바 안(필터 카드 위)에 둔다.
+     둘 다 흐름 안에 있어 그만큼 스테이지가 줄어 사진 위아래 남는 공간이 최소화된다.
+     (DOM 이동은 placeFilterDock이 640px 이하에서만 수행한다) */
   @media (max-width:640px){
     .filter-dock.dock-strip .filter-tabs{display:grid;}
     .filter-dock.dock-strip .filter-tabs button{
@@ -1354,8 +1354,14 @@
     }
     /* 좁은 폭에서는 개수까지 넣으면 라벨이 잘리므로 탭 이름만 보인다 */
     .filter-dock.dock-strip .filter-tabs .tab-count{display:none;}
+    /* 상단 바: 스테이지 위 흐름 한 줄 — 독바와 같은 좌우 여백(10px)으로 정렬선을 맞춘다 */
+    body.result-mode #resultTopBar{
+      position:static;flex:none;
+      padding:calc(10px + env(safe-area-inset-top,0px)) 10px 10px;
+    }
+    /* 저장·후원 줄: 독바 안, 필터 카드와 같은 폭·같은 좌우 정렬선 */
     body.result-mode #saveFloat{
-      left:12px;right:12px;bottom:12px;
+      position:static;width:100%;margin:0 0 8px;
       flex-direction:row;align-items:stretch;justify-content:stretch;gap:8px;
     }
     body.result-mode #saveFloat #downloadBtn{
@@ -1364,21 +1370,22 @@
     body.result-mode #saveDonate{
       order:2;flex:0 0 auto;align-items:center;justify-content:center;
       min-height:56px;padding:14px 18px;border-radius:999px;
-      border:1.5px solid rgba(255,255,255,.65)!important;
-      background:rgba(10,11,10,.55);color:#f2f2ee;
+      border:1.5px solid rgba(255,255,255,.45)!important;
+      background:transparent;color:#f2f2ee;
       font-size:15px;font-weight:700;white-space:nowrap;
     }
     body.result-mode #saveDonate:hover{
-      border-color:var(--accent)!important;background:rgba(10,11,10,.72);
+      border-color:var(--accent)!important;background:rgba(255,255,255,.06);
     }
-    /* 스타일을 고른 뒤 저장 버튼과 함께 나타난다(고르기 전에는 둘 다 숨김) */
+    /* 스타일을 고른 뒤 저장 버튼과 함께 나타난다(고르기 전에는 둘 다 숨김, 줄 높이는 유지) */
     body.result-mode.style-chosen #saveDonate{
       display:inline-flex;animation:donate-in .28s ease;
     }
     body.result-mode:not(.style-chosen) #saveDonate{display:none;}
-    /* 필터 이름·썸네일은 버튼 줄 위로 올려 겹치지 않게 한다 */
-    body.result-mode .tag-filter{bottom:76px;}
-    body.result-mode.has-thumbs #thumbs{bottom:120px;}
+    /* 원본·필터 이름 칩은 사진 프레임 안쪽 모서리에 — 상단 바·저장 줄이 사진 밖이라 겹칠 일이 없다 */
+    body.result-mode .tag-l{top:12px;}
+    body.result-mode .tag-filter{bottom:12px;max-width:min(220px,60vw);}
+    body.result-mode #thumbs,body.result-mode.has-thumbs #thumbs{left:12px;bottom:52px;}
   }
   @media (max-width:640px) and (prefers-reduced-motion:reduce){
     body.result-mode.style-chosen #saveDonate{animation:none;}
@@ -1416,14 +1423,14 @@
       padding-bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     }
   }
-  /* 모바일 결과 화면: 가로 사진이라 프레임 위쪽에 남는 공간은 같은 사진을
-     흐리게 깔아 사진 영역이 화면을 채운 것으로 보이게 한다(프레임은 하단 정렬) */
+  /* 모바일 결과 화면: 사진은 스테이지 정중앙, 위아래로 남는 공간은 같은 사진을
+     어둡게 흐려 깔아 배경으로 읽히게 한다(사진이 하단에 붙어 위만 비어 보이지 않게) */
   #stageBackdrop{display:none;}
   @media (max-width:640px){
     body.result-mode #stageBackdrop{
       display:block;position:absolute;inset:0;width:100%;height:100%;
       object-fit:cover;pointer-events:none;
-      filter:blur(36px) brightness(.42) saturate(1.1);transform:scale(1.25);
+      filter:blur(44px) brightness(.34) saturate(1.1);transform:scale(1.25);
     }
   }
 </style>
@@ -1518,7 +1525,7 @@
               </button>
             </div>
           </div>
-          <!-- 스타일을 고른 뒤에야 저장 버튼이 이 자리에 나타난다(placeFilterDock이 버튼을 옮긴다) -->
+          <!-- 저장·후원 줄 — 모바일에서는 placeFilterDock이 독바 안으로 옮긴다(사진 위에 겹치지 않게) -->
           <div id="saveFloat"><a id="saveDonate" href="https://donate.stripe.com/fZufZha6n4pTfKu45w6Zy02" target="_blank" rel="noopener noreferrer">커피 후원하기 ☕</a></div>
         </div>
       </div>
@@ -2949,9 +2956,13 @@ function scrollActivePreset(){
     row.scrollLeft += (ar.left - rr.left) - (row.clientWidth - ar.width) / 2;
   });
 }
-/* 결과·카메라 화면(1024px 미만)에서는 둘 다 같은 구조로 둔다 — 스타일 스트립을
-   화면 아래 하단 바에, 저장 버튼을 사진 위 오른쪽 아래에, 썸네일을 사진 위
-   왼쪽 아래에. 그 외(넓은 화면·첫 화면)에서는 스트립을 패널로 되돌린다.
+/* 결과·카메라 화면(1024px 미만)에서는 스타일 스트립을 화면 아래 하단 바에 둔다.
+   모바일(640px 이하) 결과 화면은 사진이 스테이지 중앙에 크게 보이도록
+   상단 바를 스테이지 위 흐름으로, 저장·후원 줄을 사진 아래 독바 안으로 옮긴다
+   (사진 위에 겹치지 않고, 그만큼 스테이지가 줄어 위아래 빈 공간이 최소화된다).
+   태블릿은 기존대로 상단 바·저장 버튼을 사진 위 오버레이로 둔다.
+   썸네일은 사진 프레임 안 왼쪽 아래(필터 이름 칩 위)에 둔다.
+   그 외(넓은 화면·첫 화면)에서는 전부 원래 자리로 되돌린다.
    상태 전환과 화면 크기 변경 모두 여기를 거치므로 한 번만 처리한다.
    박스 폭·높이를 재기 전에 호출해야 한다(layoutStage·layoutCamera 첫머리). */
 function placeFilterDock(){
@@ -2974,15 +2985,27 @@ function placeFilterDock(){
     $("controlPanel").insertBefore(dock, $("intensityRow"));
   }
   dock.classList.toggle("dock-strip", !!target);
-  var save = $("downloadBtn");
-  if (full){
-    if (save.parentElement !== $("saveFloat")) $("saveFloat").insertBefore(save, $("saveDonate"));
-  } else if (save.parentElement !== $("viewBar")){
-    $("viewBar").appendChild(save);
+  var save = $("downloadBtn"), saveFloat = $("saveFloat"), topBar = $("resultTopBar");
+  if (full && window.innerWidth <= 640){
+    /* 모바일: 상단 바는 스테이지 위 흐름, 저장·후원 줄은 독바 안 필터 카드 위 */
+    if (topBar.parentElement !== $("photoSection"))
+      $("photoSection").insertBefore(topBar, $("stageWrap"));
+    if (saveFloat.parentElement !== $("dockBar"))
+      $("dockBar").insertBefore(saveFloat, dock);
+    if (save.parentElement !== saveFloat) saveFloat.insertBefore(save, $("saveDonate"));
+  } else if (full){
+    /* 태블릿: 상단 바·저장 버튼 모두 사진 위 오버레이 */
+    if (topBar.parentElement !== $("stage")) $("stage").appendChild(topBar);
+    if (saveFloat.parentElement !== $("stage")) $("stage").appendChild(saveFloat);
+    if (save.parentElement !== saveFloat) saveFloat.insertBefore(save, $("saveDonate"));
+  } else {
+    if (topBar.parentElement !== $("stage")) $("stage").appendChild(topBar);
+    if (saveFloat.parentElement !== $("stage")) $("stage").appendChild(saveFloat);
+    if (save.parentElement !== $("viewBar")) $("viewBar").appendChild(save);
   }
   var thumbs = $("thumbs");
   if (full){
-    if (thumbs.parentElement !== $("stage")) $("stage").appendChild(thumbs);
+    if (thumbs.parentElement !== $("stageFrame")) $("stageFrame").appendChild(thumbs);
   } else if (thumbs.parentElement !== $("photoSection")){
     $("photoSection").appendChild(thumbs);
   }
@@ -3126,9 +3149,9 @@ function layoutStage(){
   var fw = Math.min(w, boxH * ar), fh = fw / ar;
   frame.style.width = fw + "px"; frame.style.height = fh + "px";
   frame.style.left = ((w - fw) / 2) + "px";
-  /* 모바일은 사진 하단을 스테이지 하단(저장 버튼 줄·독바 바로 위)에 붙인다 —
-     가로 사진이 가운데 떠서 아래에 검은 띠가 남지 않게. 태블릿은 가운데 정렬 유지 */
-  frame.style.top = (window.innerWidth <= 640 ? (boxH - fh) : ((boxH - fh) / 2)) + "px";
+  /* 사진은 스테이지 정중앙 — 가로 사진은 너비 꽉 채우고 위아래 남는 공간을
+     반씩 나눈다(하단에 붙이면 위쪽 절반이 빈 블러 공간으로 보인다) */
+  frame.style.top = ((boxH - fh) / 2) + "px";
   frame.style.right = "auto"; frame.style.bottom = "auto";
   stage.style.width = w + "px";
   /* 좁은 화면 높이는 CSS flex 담당 — 픽셀로 고정하면 독바 높이 변화에 어긋난다 */
@@ -3917,8 +3940,8 @@ function layoutCamera(){
   stageEl.style.aspectRatio = "auto";
   frame.style.width = fw + "px"; frame.style.height = fh + "px";
   frame.style.left = ((w - fw) / 2) + "px";
-  /* 모바일은 프리뷰 하단을 스테이지 하단(셔터·독바 바로 위)에 붙인다 */
-  frame.style.top = (window.innerWidth <= 640 ? (boxH - fh) : ((boxH - fh) / 2)) + "px";
+  /* 프리뷰도 결과 화면과 같이 스테이지 정중앙 */
+  frame.style.top = ((boxH - fh) / 2) + "px";
   frame.style.right = "auto"; frame.style.bottom = "auto";
   /* 촬영 컨트롤·안내 문구도 박스와 같은 그리드 폭으로 좌우 라인을 맞춘다 */
   [document.querySelector(".cam-controls"), document.querySelector(".cam-hint")].forEach(function(el){
@@ -4367,7 +4390,7 @@ document.addEventListener("keydown", function(e){
 /* 메인 박스 크기가 바뀌면(사진 교체·폰트 로딩·상태 전환 등) 필터 박스도 다시 맞춘다.
    패널 크기 변경은 메인 박스에 영향을 주지 않으므로 순환하지 않는다.
    좁은 화면에서는 스테이지·독바 크기가 바뀔 때(주소창 접힘·폰트 로딩·탭 높이 변화)
-   사진 프레임 위치도 다시 잡아 하단에 붙은 상태를 유지한다. 프레임은 절대 배치라
+   사진 프레임 위치도 다시 잡아 스테이지 중앙을 유지한다. 프레임은 절대 배치라
    스테이지 크기를 바꾸지 않으므로 순환하지 않는다. */
 if (window.ResizeObserver){
   var filterBoxRO = new ResizeObserver(function(){
@@ -4440,7 +4463,7 @@ if ("serviceWorker" in navigator
    배포본(version.json)의 버전이 현재보다 높으면 상단 알림 바를 띄우고,
    본문 링크가 최신 릴리스 다운로드 페이지를 새 창/외부 브라우저로 연다.
    version.json 형식: { "version": "1.2.0" } — fetch 실패·형식 오류는 조용히 무시한다. */
-var APP_VERSION = "1.1.6";
+var APP_VERSION = "1.1.7";
 function normalizeVersion(v){
   return String(v == null ? "" : v).trim().replace(/^v/i, "");
 }
@@ -4482,11 +4505,13 @@ function checkForUpdate(){
 }
 /* 예전 새로고침 알림이 붙였던 캐시 우회 쿼리가 주소에 남아 있으면 지운다 */
 try {
-  var currentUrl = new URL(window.location.href);
-  if (currentUrl.searchParams.has("v") || currentUrl.searchParams.has("t")){
-    currentUrl.searchParams.delete("v");
-    currentUrl.searchParams.delete("t");
-    window.history.replaceState(null, "", currentUrl.toString());
+  var query = new URLSearchParams(window.location.search);
+  if (query.has("v") || query.has("t")){
+    query.delete("v");
+    query.delete("t");
+    var qs = query.toString();
+    window.history.replaceState(null, "",
+      window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
   }
 } catch (e) {}
 $("updateClose").addEventListener("click", function(){
