@@ -214,6 +214,33 @@
     .drop-install-rows{justify-self:end;min-width:0;}
     .drop-install-row b{text-align:left;}
   }
+  /* 맥·윈도우 설치파일 다운로드: 폰 안내 아래 한 줄로 작게.
+     PC에서는 제목 왼쪽 끝·버튼 오른쪽 끝으로 위 안내와 정렬선을 공유하고,
+     모바일에서는 가운데 정렬로 쌓인다. */
+  .drop-download{
+    grid-column:1/-1;width:100%;
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+    gap:8px 14px;margin-top:9px;padding-top:14px;
+    border-top:1px solid var(--line);
+  }
+  .drop-download-title{color:var(--ink);font-weight:800;letter-spacing:-.01em;}
+  .drop-download-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
+  .download-btn{
+    display:inline-flex;align-items:center;gap:6px;min-height:36px;
+    padding:8px 14px;border-radius:999px;
+    border:1px solid var(--chip-line);background:var(--chip);
+    color:var(--ink);font-size:12.5px;font-weight:700;line-height:1;
+    text-decoration:none;white-space:nowrap;cursor:pointer;
+    transition:border-color .15s,color .15s,transform .08s;
+  }
+  .download-btn svg{width:14px;height:14px;flex:none;color:var(--accent);}
+  .download-btn:hover{border-color:var(--accent);color:#fff;}
+  .download-btn:active{transform:scale(.97);}
+  .download-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  @media (min-width:641px){
+    .drop-download{justify-content:space-between;text-align:left;}
+    .drop-download-btns{justify-content:flex-end;}
+  }
   /* 사진이 들어오기 전에는 스타일 메뉴 전체를 숨긴다(단계형 흐름) */
   body:not(.has-media) .control-panel{display:none!important;}
   /* 첫 화면도 전체 UI(헤더+박스+카피라이트)를 화면 정중앙에 둔다 — .app의 justify-content:center 유지 */
@@ -1163,9 +1190,22 @@
         </div>
         <div class="drop-install" id="dropInstall">
           <span class="drop-install-title" id="dropInstallTitleLab">폰에서도 직접 필갬을 즐기는 방법</span>
-          <span class="drop-install-rows">
+          <span class="drop-install-rows" id="dropInstallRows">
             <span class="drop-install-row"><b id="dropInstallIosLab">아이폰</b><span id="dropInstallIosStepLab">사파리: 공유 → 홈 화면에 추가</span></span>
             <span class="drop-install-row"><b id="dropInstallAndroidLab">안드로이드</b><span id="dropInstallAndroidStepLab">크롬: 메뉴 → 홈 화면에 추가</span></span>
+          </span>
+          <span class="drop-download">
+            <span class="drop-download-title" id="dropDownloadTitleLab">맥·윈도우에서도 설치해서 쓰기</span>
+            <span class="drop-download-btns">
+              <a class="download-btn" href="https://github.com/75jeong/pilgam/releases/latest" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg>
+                <span id="dropDownloadMacLab">맥용 다운로드</span>
+              </a>
+              <a class="download-btn" href="https://github.com/75jeong/pilgam/releases/latest" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg>
+                <span id="dropDownloadWinLab">윈도우용 다운로드</span>
+              </a>
+            </span>
           </span>
         </div>
       </div>
@@ -1616,6 +1656,8 @@ var STRINGS = {
     dropInstallTitle:"폰에서도 직접 필갬을 즐기는 방법",
     dropInstallIos:"아이폰", dropInstallIosStep:"사파리: 공유 → 홈 화면에 추가",
     dropInstallAndroid:"안드로이드", dropInstallAndroidStep:"크롬: 메뉴 → 홈 화면에 추가",
+    dropDownloadTitle:"맥·윈도우에서도 설치해서 쓰기",
+    dropDownloadMac:"맥용 다운로드", dropDownloadWin:"윈도우용 다운로드",
     pick:"사진 선택", sampleTry:"사진 없이 샘플로 체험하기", origAlt:"원본 사진", original:"원본",
     compare:"전후 비교", hold:"원본 보기", addPhoto:"사진 추가", addShort:"추가", camShort:"카메라", back:"뒤로가기", compareShort:"전후", holdShort:"원본", adjust:"조절", pickStyleHint:"스타일을 고르면 저장할 수 있어요", presetRowLabel:"필름 프리셋", tabCamera:"카메라", tabCountry:"국가별", tabFood:"음식", filterTabsLabel:"필터 그룹",
     viewGroup:"보기", inputGroup:"사진 가져오기",
@@ -1681,6 +1723,8 @@ var STRINGS = {
     dropInstallTitle:"Enjoy Pilgam right on your phone",
     dropInstallIos:"iPhone", dropInstallIosStep:"Safari: Share → Add to Home Screen",
     dropInstallAndroid:"Android", dropInstallAndroidStep:"Chrome: menu → Add to Home Screen",
+    dropDownloadTitle:"Install it on Mac & Windows too",
+    dropDownloadMac:"Download for Mac", dropDownloadWin:"Download for Windows",
     pick:"Choose photo", sampleTry:"Try the sample without a photo", origAlt:"Original photo", original:"Original",
     compare:"Before / after", hold:"Original", addPhoto:"Add photo", addShort:"Add", camShort:"Camera", back:"Back", compareShort:"Compare", holdShort:"Original", adjust:"Adjust", pickStyleHint:"Pick a style to save", presetRowLabel:"Film presets", tabCamera:"Camera", tabCountry:"Countries", tabFood:"Food", filterTabsLabel:"Filter group",
     viewGroup:"View", inputGroup:"Add photos",
@@ -1746,6 +1790,8 @@ var STRINGS = {
     dropInstallTitle:"スマホでもPilgamをそのまま楽しむ方法",
     dropInstallIos:"iPhone", dropInstallIosStep:"Safari：共有 → ホーム画面に追加",
     dropInstallAndroid:"Android", dropInstallAndroidStep:"Chrome：メニュー → ホーム画面に追加",
+    dropDownloadTitle:"Mac・Windowsでもインストールして使えます",
+    dropDownloadMac:"Mac版をダウンロード", dropDownloadWin:"Windows版をダウンロード",
     pick:"写真を選ぶ", sampleTry:"写真なしでサンプルを試す", origAlt:"元の写真", original:"元画像",
     compare:"前後比較", hold:"元画像を見る", addPhoto:"写真を追加", addShort:"追加", camShort:"カメラ", back:"戻る", compareShort:"前後", holdShort:"元画像", adjust:"調整", pickStyleHint:"スタイルを選ぶと保存できます", presetRowLabel:"フィルムプリセット", tabCamera:"カメラ", tabCountry:"国別", tabFood:"フード", filterTabsLabel:"フィルターグループ",
     viewGroup:"表示", inputGroup:"写真を追加",
@@ -1932,6 +1978,9 @@ function applyLanguage(next, save){
   $("dropInstallIosStepLab").textContent = t("dropInstallIosStep");
   $("dropInstallAndroidLab").textContent = t("dropInstallAndroid");
   $("dropInstallAndroidStepLab").textContent = t("dropInstallAndroidStep");
+  $("dropDownloadTitleLab").textContent = t("dropDownloadTitle");
+  $("dropDownloadMacLab").textContent = t("dropDownloadMac");
+  $("dropDownloadWinLab").textContent = t("dropDownloadWin");
   $("pickBtnLab").textContent = t("pick");
   $("sampleBtn").textContent = t("sampleTry");
   $("origImg").alt = t("origAlt");
@@ -3323,6 +3372,11 @@ window.addEventListener("pagehide", function(){ if (cam.stream) stopCamera(); })
 var fileInput = $("fileInput");
 $("pickBtn").addEventListener("click", function(e){ e.stopPropagation(); fileInput.click(); });
 $("sampleBtn").addEventListener("click", function(e){ e.stopPropagation(); makeSample(); });
+/* 다운로드 링크는 드롭존 클릭(사진 선택)으로 번지지 않게 막는다 */
+Array.prototype.forEach.call(document.querySelectorAll(".download-btn"), function(a){
+  a.addEventListener("click", function(e){ e.stopPropagation(); });
+  a.addEventListener("keydown", function(e){ e.stopPropagation(); });
+});
 $("addBtn").addEventListener("click", function(){ fileInput.click(); });
 $("dropzone").addEventListener("click", function(){ fileInput.click(); });
 $("dropzone").addEventListener("keydown", function(e){
@@ -3596,11 +3650,15 @@ window.addEventListener("beforeinstallprompt", function(e){
   installIosMode = false;
   showInstallBar();
 });
-/* 이미 설치해 앱으로 연 경우엔 첫 화면 설치 안내를 숨긴다 */
-if (isStandalone()) $("dropInstall").hidden = true;
+/* 이미 설치해 앱으로 연 경우엔 폰 안내만 숨기고 맥·윈도우 다운로드는 남긴다 */
+function hidePhoneGuide(){
+  $("dropInstallTitleLab").hidden = true;
+  $("dropInstallRows").hidden = true;
+}
+if (isStandalone()) hidePhoneGuide();
 window.addEventListener("appinstalled", function(){
   deferredInstallPrompt = null;
-  $("dropInstall").hidden = true;
+  hidePhoneGuide();
   hideInstallBar();
   toast(t("installed"));
 });
