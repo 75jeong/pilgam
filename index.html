@@ -1502,14 +1502,14 @@
       <h2 id="installDesktopTitle">맥·윈도우에서도 설치해서 쓰기</h2>
       <div class="install-downloads">
         <div class="install-dl-wrap">
-          <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.1.1/Pilgam-1.1.1-universal.dmg" rel="noopener">
+          <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.1.2/Pilgam-1.1.2-arm64.dmg" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
-            <span class="dl-text"><span class="dl-lab" id="installMacLab">맥용 다운로드</span><span class="dl-sub" id="installMacSub">유니버설 DMG</span></span>
+            <span class="dl-text"><span class="dl-lab" id="installMacLab">맥용 다운로드</span><span class="dl-sub" id="installMacSub">Apple Silicon DMG</span></span>
           </a>
           <p class="install-dl-note" id="installMacNote">맥에서 처음 열 때 경고가 뜨면 시스템 설정 → 개인정보 보호 및 보안 → ‘그래도 열기’를 눌러주세요.</p>
         </div>
         <div class="install-dl-wrap">
-          <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.1.1/Pilgam.Setup.1.1.1.exe" rel="noopener">
+          <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.1.2/Pilgam.Setup.1.1.2.exe" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
             <span class="dl-text"><span class="dl-lab" id="installWinLab">윈도우용 다운로드</span><span class="dl-sub" id="installWinSub">설치 EXE</span></span>
           </a>
@@ -1904,7 +1904,7 @@ var STRINGS = {
     installAndroidLab:"안드로이드", installAndroid:"크롬 메뉴(⋮)에서 ‘홈 화면에 추가’ 또는 ‘앱 설치’를 선택하세요.",
     installApp:"앱 설치하기",
     installDesktopTitle:"맥·윈도우에서도 설치해서 쓰기",
-    installMac:"맥용 다운로드", installMacSub:"유니버설 DMG",
+    installMac:"맥용 다운로드", installMacSub:"Apple Silicon DMG",
     installMacNote:"맥에서 처음 열 때 경고가 뜨면 시스템 설정 → 개인정보 보호 및 보안 → ‘그래도 열기’를 눌러주세요.",
     installWin:"윈도우용 다운로드", installWinSub:"설치 EXE",
     installWinNote:"윈도우에서 경고가 뜨면 ‘추가 정보 → 실행’을 눌러주세요.",
@@ -1980,7 +1980,7 @@ var STRINGS = {
     installAndroidLab:"Android", installAndroid:"In Chrome, open the ⋮ menu and choose ‘Add to Home screen’ or ‘Install app’.",
     installApp:"Install the app",
     installDesktopTitle:"Install on Mac & Windows",
-    installMac:"Download for Mac", installMacSub:"Universal DMG",
+    installMac:"Download for Mac", installMacSub:"Apple Silicon DMG",
     installMacNote:"If you see a warning when opening it on Mac for the first time, go to System Settings → Privacy & Security and click ‘Open Anyway’.",
     installWin:"Download for Windows", installWinSub:"Installer EXE",
     installWinNote:"If Windows shows a warning, click ‘More info → Run anyway’.",
@@ -2056,7 +2056,7 @@ var STRINGS = {
     installAndroidLab:"Android", installAndroid:"Chromeのメニュー（⋮）から「ホーム画面に追加」または「アプリをインストール」を選んでください。",
     installApp:"アプリをインストール",
     installDesktopTitle:"Mac・Windowsでもインストールして使う",
-    installMac:"Mac版をダウンロード", installMacSub:"ユニバーサルDMG",
+    installMac:"Mac版をダウンロード", installMacSub:"Apple Silicon DMG",
     installMacNote:"Macで初めて開くときに警告が出たら、システム設定 → プライバシーとセキュリティ →「このまま開く」を押してください。",
     installWin:"Windows版をダウンロード", installWinSub:"インストーラーEXE",
     installWinNote:"Windowsで警告が出たら「詳細情報 → 実行」を押してください。",
@@ -4087,7 +4087,7 @@ if ("serviceWorker" in navigator
    배포본(version.json)의 버전이 현재보다 높으면 상단 알림 바를 띄우고,
    본문 링크가 최신 릴리스 다운로드 페이지를 새 창/외부 브라우저로 연다.
    version.json 형식: { "version": "1.2.0" } — fetch 실패·형식 오류는 조용히 무시한다. */
-var APP_VERSION = "1.1.1";
+var APP_VERSION = "1.1.2";
 function normalizeVersion(v){
   return String(v == null ? "" : v).trim().replace(/^v/i, "");
 }
