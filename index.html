@@ -150,13 +150,20 @@
     box-shadow:var(--shadow),var(--ring);
     /* 박스 폭은 그리드(.app 안쪽) 폭과 정확히 같게 — 헤더·카피라이트와 좌우 정렬선 공유 */
     width:100%;margin:0;
-    min-height:min(58dvh,600px);display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:14px;text-align:center;padding:48px 28px;cursor:pointer;
+    min-height:min(58dvh,600px);display:flex;flex-direction:column;align-items:center;
+    text-align:center;padding:40px 28px 22px;cursor:pointer;
     border:1px solid var(--line);transition:border-color .15s;
   }
   .dropzone:hover,.dropzone.drag{border-color:var(--accent);}
+  /* 본문은 설치 안내를 뺀 영역의 정중앙에 두고, 설치 안내는 박스 하단에 따로 정리한다 */
+  .drop-main{
+    flex:1 1 auto;width:100%;min-height:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:14px;padding:8px 0 28px;
+  }
   .dropzone .big{font-size:clamp(24px,3.4vw,32px);font-weight:800;letter-spacing:-.025em;line-height:1.35;}
-  .dropzone .small{font-size:14.5px;color:var(--sub);line-height:1.65;max-width:480px;}
+  .dropzone .small{font-size:14.5px;color:var(--sub);line-height:1.65;max-width:520px;}
+  html[lang="ko"] .dropzone .small{word-break:keep-all;}
   /* 입력 버튼 그룹: 주요 액션이라 둘 다 채운 알약 버튼으로, 아이콘+라벨 한 줄 */
   .drop-actions{
     display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
@@ -178,19 +185,22 @@
   #cameraBtn svg{color:var(--accent);}
   #cameraBtn:hover{border-color:var(--accent);color:#fff;}
   .drop-sample{margin-top:2px;}
-  /* 기기 내 처리 안내: 강조하지 않는 작은 보조 텍스트로만 둔다 */
-  .drop-privacy{
-    margin:-6px 0 0;max-width:min(480px,100%);
-    color:var(--sub);font-size:12.5px;font-weight:400;line-height:1.5;
-    text-align:center;
-  }
-  html[lang="ko"] .drop-privacy{word-break:keep-all;}
-  /* 폰 설치 안내: 첫 화면에 작게, 개인정보 문구와 같은 보조 위계로 */
+  /* 폰 설치 안내: 본문과 구분선으로 나눈 박스 하단 푸터. 좌우 끝은 박스 안쪽 그리드에 맞춘다 */
   .drop-install{
-    margin:-8px 0 0;max-width:min(560px,100%);
+    flex:none;width:100%;margin:0;padding-top:18px;
+    border-top:1px solid var(--line);
+    display:flex;flex-direction:column;align-items:center;gap:7px;
     color:var(--sub);font-size:12.5px;font-weight:400;line-height:1.55;
     text-align:center;
   }
+  .drop-install-title{color:var(--ink);font-weight:800;letter-spacing:-.01em;}
+  /* 아이폰/안드로이드를 한 줄씩 — 라벨 열과 단계 열의 시작점을 두 줄 모두 맞춘다 */
+  .drop-install-rows{display:grid;gap:3px;}
+  .drop-install-row{
+    display:grid;grid-template-columns:76px auto;column-gap:10px;
+    align-items:baseline;text-align:left;
+  }
+  .drop-install-row b{color:var(--ink);font-weight:700;text-align:right;white-space:nowrap;}
   html[lang="ko"] .drop-install{word-break:keep-all;}
   /* 사진이 들어오기 전에는 스타일 메뉴 전체를 숨긴다(단계형 흐름) */
   body:not(.has-media) .control-panel{display:none!important;}
@@ -581,7 +591,9 @@
        (안전 영역은 body 하단 패딩 + .app min-height 차감이 담당) */
     .app{padding:16px max(12px,env(safe-area-inset-right,0px)) 16px max(12px,env(safe-area-inset-left,0px));}
     header{padding-bottom:16px;}
-    .dropzone{min-height:58dvh;border-radius:20px;padding:36px 18px;}
+    .dropzone{min-height:58dvh;border-radius:20px;padding:28px 18px 18px;}
+    .drop-main{padding-bottom:22px;}
+    .drop-install{padding-top:16px;}
     /* 사진 선택·사진 찍기는 위아래로 쌓아 각각 전체 폭을 쓴다 */
     .drop-actions{display:grid;grid-template-columns:1fr;gap:10px;width:100%;}
     .choice-btn{min-height:56px;font-size:15px;padding:14px 10px;}
@@ -694,7 +706,7 @@
     header h1.logo.latin{font-size:25px;}
     .lang-seg button{padding:9px 14px;font-size:13.5px;}
     .btn-help{width:40px;height:40px;font-size:16px;}
-    .dropzone{min-height:60dvh;padding:52px 32px;}
+    .dropzone{min-height:60dvh;padding:44px 32px 24px;}
     .btn{padding:12px 24px;font-size:15px;}
     .btn-toggle{padding:10px 14px 10px 17px;font-size:14px;}
     .btn-input{padding:10px 18px;font-size:14px;}
@@ -1122,8 +1134,9 @@
       <!-- 메인 박스: 초기 버전의 드롭존. 스타일 메뉴(필터·강도·더 조절·저장)는
            사진이 들어온 뒤에야 나타난다. -->
       <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="사진 업로드">
+        <div class="drop-main">
         <div class="big" id="dropBig">사진을 끌어다 놓으세요</div>
-        <div class="small" id="dropSmall">바로 필름 톤으로 바꿔드려요. 클릭해서 고르거나 복사한 이미지를 붙여넣어도 돼요. 여러 장도 한 번에 돼요.</div>
+        <div class="small" id="dropSmall">바로 필름 톤으로 바꿔드려요. 클릭해서 고르거나 복사한 이미지를 붙여넣어도 돼요. 여러 장도 한 번에 돼요. 처리는 이 기기 안에서만 이뤄져요.</div>
         <div class="drop-actions">
           <button class="btn choice-btn" id="pickBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 17 4.5-4.5 3 3L16 12l3 3"/></svg>
@@ -1135,8 +1148,14 @@
           </button>
         </div>
         <button class="btn-text drop-sample" id="sampleBtn" type="button">사진 없이 샘플로 체험하기</button>
-        <p class="drop-privacy"><span id="dropPrivacyLab">처리는 이 기기 안에서만 이뤄져요.</span></p>
-        <p class="drop-install" id="dropInstall"><span id="dropInstallLab">폰에 설치 — 아이폰 사파리: 공유 → 홈 화면에 추가 · 안드로이드 크롬: 메뉴 → 앱 설치</span></p>
+        </div>
+        <div class="drop-install" id="dropInstall">
+          <span class="drop-install-title" id="dropInstallTitleLab">폰에 설치</span>
+          <span class="drop-install-rows">
+            <span class="drop-install-row"><b id="dropInstallIosLab">아이폰</b><span id="dropInstallIosStepLab">사파리: 공유 → 홈 화면에 추가</span></span>
+            <span class="drop-install-row"><b id="dropInstallAndroidLab">안드로이드</b><span id="dropInstallAndroidStepLab">크롬: 메뉴 → 앱 설치</span></span>
+          </span>
+        </div>
       </div>
 
       <div id="stageWrap" hidden>
@@ -1581,9 +1600,10 @@ var STRINGS = {
     title:"필갬", save:"저장", helpLabel:"사용법 보기", helpTitle:"사용법", langLabel:"언어 선택",
     dropOverlay:"여기에 놓으면 바로 변환돼요", photoSection:"사진", uploadLabel:"사진 업로드",
     dropBig:"사진을 끌어다 놓으세요",
-    dropSmall:"바로 필름 톤으로 바꿔드려요. 클릭해서 고르거나 복사한 이미지를 붙여넣어도 돼요. 여러 장도 한 번에 돼요.",
-    dropPrivacy:"처리는 이 기기 안에서만 이뤄져요.",
-    dropInstall:"폰에 설치 — 아이폰 사파리: 공유 → 홈 화면에 추가 · 안드로이드 크롬: 메뉴 → 앱 설치",
+    dropSmall:"바로 필름 톤으로 바꿔드려요. 클릭해서 고르거나 복사한 이미지를 붙여넣어도 돼요. 여러 장도 한 번에 돼요. 처리는 이 기기 안에서만 이뤄져요.",
+    dropInstallTitle:"폰에 설치",
+    dropInstallIos:"아이폰", dropInstallIosStep:"사파리: 공유 → 홈 화면에 추가",
+    dropInstallAndroid:"안드로이드", dropInstallAndroidStep:"크롬: 메뉴 → 앱 설치",
     pick:"사진 선택", sampleTry:"사진 없이 샘플로 체험하기", origAlt:"원본 사진", original:"원본",
     compare:"전후 비교", hold:"원본 보기", addPhoto:"사진 추가", addShort:"추가", camShort:"카메라", back:"뒤로가기", compareShort:"전후", holdShort:"원본", adjust:"조절", pickStyleHint:"스타일을 고르면 저장할 수 있어요", presetRowLabel:"필름 프리셋", tabCamera:"카메라", tabCountry:"국가별", tabFood:"음식", filterTabsLabel:"필터 그룹",
     viewGroup:"보기", inputGroup:"사진 가져오기",
@@ -1645,9 +1665,10 @@ var STRINGS = {
     title:"Pilgam", save:"Save", helpLabel:"How to use", helpTitle:"How to use", langLabel:"Language",
     dropOverlay:"Drop here to convert instantly", photoSection:"Photo", uploadLabel:"Upload photo",
     dropBig:"Drop your photo here",
-    dropSmall:"We will give it a film look right away. Click to choose, or paste a copied image. Multiple photos work too.",
-    dropPrivacy:"Everything is processed on this device.",
-    dropInstall:"Install on your phone — iPhone Safari: Share → Add to Home Screen · Android Chrome: menu → Install app",
+    dropSmall:"We will give it a film look right away. Click to choose, or paste a copied image. Multiple photos work too. Everything is processed on this device.",
+    dropInstallTitle:"Install on your phone",
+    dropInstallIos:"iPhone", dropInstallIosStep:"Safari: Share → Add to Home Screen",
+    dropInstallAndroid:"Android", dropInstallAndroidStep:"Chrome: menu → Install app",
     pick:"Choose photo", sampleTry:"Try the sample without a photo", origAlt:"Original photo", original:"Original",
     compare:"Before / after", hold:"Original", addPhoto:"Add photo", addShort:"Add", camShort:"Camera", back:"Back", compareShort:"Compare", holdShort:"Original", adjust:"Adjust", pickStyleHint:"Pick a style to save", presetRowLabel:"Film presets", tabCamera:"Camera", tabCountry:"Countries", tabFood:"Food", filterTabsLabel:"Filter group",
     viewGroup:"View", inputGroup:"Add photos",
@@ -1709,9 +1730,10 @@ var STRINGS = {
     title:"Pilgam", save:"保存", helpLabel:"使い方を見る", helpTitle:"使い方", langLabel:"言語",
     dropOverlay:"ここにドロップするとすぐ変換されます", photoSection:"写真", uploadLabel:"写真をアップロード",
     dropBig:"写真をここにドロップ",
-    dropSmall:"すぐにフィルム調に変換します。クリックして選んだり、コピーした画像を貼り付けたりもできます。複数枚まとめてもOKです。",
-    dropPrivacy:"処理はこの端末の中だけで行われます。",
-    dropInstall:"スマホにインストール — iPhone Safari: 共有 → ホーム画面に追加 · Android Chrome: メニュー → アプリをインストール",
+    dropSmall:"すぐにフィルム調に変換します。クリックして選んだり、コピーした画像を貼り付けたりもできます。複数枚まとめてもOKです。処理はこの端末の中だけで行われます。",
+    dropInstallTitle:"スマホにインストール",
+    dropInstallIos:"iPhone", dropInstallIosStep:"Safari：共有 → ホーム画面に追加",
+    dropInstallAndroid:"Android", dropInstallAndroidStep:"Chrome：メニュー → アプリをインストール",
     pick:"写真を選ぶ", sampleTry:"写真なしでサンプルを試す", origAlt:"元の写真", original:"元画像",
     compare:"前後比較", hold:"元画像を見る", addPhoto:"写真を追加", addShort:"追加", camShort:"カメラ", back:"戻る", compareShort:"前後", holdShort:"元画像", adjust:"調整", pickStyleHint:"スタイルを選ぶと保存できます", presetRowLabel:"フィルムプリセット", tabCamera:"カメラ", tabCountry:"国別", tabFood:"フード", filterTabsLabel:"フィルターグループ",
     viewGroup:"表示", inputGroup:"写真を追加",
@@ -1893,8 +1915,11 @@ function applyLanguage(next, save){
   $("dropzone").setAttribute("aria-label", t("uploadLabel"));
   $("dropBig").textContent = t("dropBig");
   $("dropSmall").innerHTML = t("dropSmall");
-  $("dropPrivacyLab").textContent = t("dropPrivacy");
-  $("dropInstallLab").textContent = t("dropInstall");
+  $("dropInstallTitleLab").textContent = t("dropInstallTitle");
+  $("dropInstallIosLab").textContent = t("dropInstallIos");
+  $("dropInstallIosStepLab").textContent = t("dropInstallIosStep");
+  $("dropInstallAndroidLab").textContent = t("dropInstallAndroid");
+  $("dropInstallAndroidStepLab").textContent = t("dropInstallAndroidStep");
   $("pickBtnLab").textContent = t("pick");
   $("sampleBtn").textContent = t("sampleTry");
   $("origImg").alt = t("origAlt");
