@@ -1708,7 +1708,7 @@
          PC에서는 placeFilterDock이 이 박스를 사진 아래 행으로 옮기고, 모바일·태블릿에서는 패널 안에 둔다 -->
     <div class="more" id="moreBox">
       <button class="more-toggle" id="moreToggle" type="button" aria-expanded="false" aria-controls="moreSheet">
-        <span id="moreSummary">더 조절</span>
+        <span id="moreSummary">사진 세부조절</span>
         <span class="more-arrow" aria-hidden="true"></span>
       </button>
       <div class="more-sheet" id="moreSheet" role="region" aria-labelledby="moreSummary" hidden>
@@ -1816,7 +1816,7 @@
         <span class="no" aria-hidden="true">3</span>
         <div>
           <b id="ob3t">다듬고 비교하기</b>
-          <p id="ob3p">강도 슬라이더로 세기를 조절하고, ‘더 조절’에서 그레인·밝기·비네트를 만질 수 있어요. ‘전후 비교’를 켜고 사진을 좌우로 끌면 원본과 비교할 수 있고, 끈 상태에서 사진을 누르고 있으면 원본이 보여요. 초기화 버튼으로 기본값으로 되돌립니다.</p>
+          <p id="ob3p">강도 슬라이더로 세기를 조절하고, ‘사진 세부조절’에서 그레인·밝기·비네트를 만질 수 있어요. ‘전후 비교’를 켜고 사진을 좌우로 끌면 원본과 비교할 수 있고, 끈 상태에서 사진을 누르고 있으면 원본이 보여요. 초기화 버튼으로 기본값으로 되돌립니다.</p>
         </div>
       </li>
       <li>
@@ -2166,7 +2166,7 @@ var STRINGS = {
     compare:"전후 비교", hold:"원본 보기", addPhoto:"사진 추가", addShort:"추가", camShort:"카메라", back:"뒤로가기", compareShort:"전후", holdShort:"원본", adjust:"조절", pickStyleHint:"스타일을 고르면 저장할 수 있어요", presetRowLabel:"필름 프리셋", tabCamera:"카메라", tabCountry:"국가별", tabFood:"음식", tabPro:"프로", filterTabsLabel:"필터 그룹",
     viewGroup:"보기", inputGroup:"사진 가져오기",
     intensity:"강도", reset:"초기화", resetLabel:"설정 초기화",
-    resetTitle:"프리셋과 조절값을 기본값으로 되돌리기", more:"더 조절",
+    resetTitle:"프리셋과 조절값을 기본값으로 되돌리기", more:"사진 세부조절",
     grain:"그레인", bright:"밝기", vignette:"비네트",
     letterbox:"레터박스 바", letterboxHint:"위아래 검은 바를 넣어 영화 화면처럼",
     formatLabel:"파일 형식", keepSettings:"설정 보존", settingsKept:"조절 설정을 보존했어요", onboardClose:"안내 닫기",
@@ -2177,7 +2177,7 @@ var STRINGS = {
     ob2t:"프리셋 고르기",
     ob2p:"샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지·니콘·라이카 같은 <span class=\"presets\">카메라 스타일 14종</span>과, 관광 랭킹 탑10에 한국을 더한 <span class=\"presets\">국가별 11종</span>, 음식 사진에 맞춘 <span class=\"presets\">음식 6종</span>, 그리고 미리보기로 써볼 수 있는 <span class=\"presets\">프로 15종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.",
     ob3t:"다듬고 비교하기",
-    ob3p:"강도 슬라이더로 세기를 조절하고, ‘더 조절’에서 그레인·밝기·비네트를 만질 수 있어요. ‘전후 비교’를 켜고 사진을 좌우로 끌면 원본과 비교할 수 있고, 끈 상태에서 사진을 누르고 있으면 원본이 보여요. 초기화 버튼으로 기본값으로 되돌립니다.",
+    ob3p:"강도 슬라이더로 세기를 조절하고, ‘사진 세부조절’에서 그레인·밝기·비네트를 만질 수 있어요. ‘전후 비교’를 켜고 사진을 좌우로 끌면 원본과 비교할 수 있고, 끈 상태에서 사진을 누르고 있으면 원본이 보여요. 초기화 버튼으로 기본값으로 되돌립니다.",
     ob4t:"저장하기",
     ob4p:"사진 아래 ‘저장’을 누르면 원본 해상도 그대로 내려받아요. 사진은 서버로 올라가지 않고 이 기기 안에서만 처리됩니다.",
     onboardSample:"샘플로 체험", onboardStart:"시작하기",
@@ -2243,7 +2243,7 @@ var STRINGS = {
     compare:"Before / after", hold:"Original", addPhoto:"Add photo", addShort:"Add", camShort:"Camera", back:"Back", compareShort:"Compare", holdShort:"Original", adjust:"Adjust", pickStyleHint:"Pick a style to save", presetRowLabel:"Film presets", tabCamera:"Camera", tabCountry:"Countries", tabFood:"Food", tabPro:"Pro", filterTabsLabel:"Filter group",
     viewGroup:"View", inputGroup:"Add photos",
     intensity:"Intensity", reset:"Reset", resetLabel:"Reset settings",
-    resetTitle:"Restore preset and adjustments to defaults", more:"More adjustments",
+    resetTitle:"Restore preset and adjustments to defaults", more:"Fine-tune photo",
     grain:"Grain", bright:"Brightness", vignette:"Vignette",
     letterbox:"Letterbox bars", letterboxHint:"Black bars top and bottom, like a movie screen",
     formatLabel:"File format", keepSettings:"Keep settings", settingsKept:"Adjustment settings kept", onboardClose:"Close guide",
@@ -2254,7 +2254,7 @@ var STRINGS = {
     ob2t:"Pick a preset",
     ob2p:"Compare colors on thumbnails of a sample photo with each filter applied. There are <span class=\"presets\">14 camera styles</span> like Fuji, Nikon, and Leica, plus <span class=\"presets\">11 country filters</span> — the top 10 most-visited countries and Korea — and <span class=\"presets\">6 food filters</span> tuned for dishes, plus <span class=\"presets\">15 Pro presets</span> you can preview freely. The country filters each translate that country's climate and light into color. When you add a photo, three presets that fit its mood are marked as recommendations.",
     ob3t:"Fine-tune and compare",
-    ob3p:"Use the intensity slider for strength, and ‘More adjustments’ for grain, brightness, and vignette. Turn on ‘Before / after’ and drag across the photo to compare with the original. With it off, press and hold the photo to see the original. Reset to defaults anytime.",
+    ob3p:"Use the intensity slider for strength, and ‘Fine-tune photo’ for grain, brightness, and vignette. Turn on ‘Before / after’ and drag across the photo to compare with the original. With it off, press and hold the photo to see the original. Reset to defaults anytime.",
     ob4t:"Save",
     ob4p:"Tap ‘Save’ below the photo to download at full original resolution. Your photos never leave this device — everything is processed locally.",
     onboardSample:"Try sample", onboardStart:"Get started",
@@ -2320,7 +2320,7 @@ var STRINGS = {
     compare:"前後比較", hold:"元画像を見る", addPhoto:"写真を追加", addShort:"追加", camShort:"カメラ", back:"戻る", compareShort:"前後", holdShort:"元画像", adjust:"調整", pickStyleHint:"スタイルを選ぶと保存できます", presetRowLabel:"フィルムプリセット", tabCamera:"カメラ", tabCountry:"国別", tabFood:"フード", tabPro:"プロ", filterTabsLabel:"フィルターグループ",
     viewGroup:"表示", inputGroup:"写真を追加",
     intensity:"強さ", reset:"リセット", resetLabel:"設定をリセット",
-    resetTitle:"プリセットと調整値を初期値に戻す", more:"詳細調整",
+    resetTitle:"プリセットと調整値を初期値に戻す", more:"写真の詳細調整",
     grain:"グレイン", bright:"明るさ", vignette:"ビネット",
     letterbox:"レターボックスバー", letterboxHint:"上下に黒いバーを入れて映画画面のように",
     formatLabel:"ファイル形式", keepSettings:"設定を保持", settingsKept:"調整設定を保持しました", onboardClose:"ガイドを閉じる",
@@ -2331,7 +2331,7 @@ var STRINGS = {
     ob2t:"プリセットを選ぶ",
     ob2p:"サンプル写真にフィルターを適用したサムネイルで色味を比べて選べます。富士・ニコン・ライカなどの<span class=\"presets\">カメラスタイル14種類</span>と、観光ランキング上位10か国に韓国を加えた<span class=\"presets\">国別11種類</span>、料理写真に合わせた<span class=\"presets\">フード6種類</span>、そして自由にプレビューできる<span class=\"presets\">プロ15種類</span>があります。国別は各国の気温・天気・光を色味に移したものです。写真をアップすると、ムードに合う3種類をおすすめとして表示します。",
     ob3t:"調整と比較",
-    ob3p:"強さスライダーで効き具合を、「詳細調整」でグレイン・明るさ・ビネットを調整できます。「前後比較」をオンにして写真を左右にドラッグすると元画像と比較でき、オフのときは写真を長押しすると元画像が見られます。リセットで初期値に戻ります。",
+    ob3p:"強さスライダーで効き具合を、「写真の詳細調整」でグレイン・明るさ・ビネットを調整できます。「前後比較」をオンにして写真を左右にドラッグすると元画像と比較でき、オフのときは写真を長押しすると元画像が見られます。リセットで初期値に戻ります。",
     ob4t:"保存する",
     ob4p:"写真の下の「保存」を押すと、元の解像度のままダウンロードできます。写真はサーバーに送られず、この端末の中だけで処理されます。",
     onboardSample:"サンプルを試す", onboardStart:"はじめる",
