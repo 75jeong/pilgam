@@ -796,7 +796,7 @@
   }
 
   /* ---------- 넓은 화면: 필터를 오른쪽 패널로 ----------
-     1024px 이상에서는 사진 왼쪽 크게, 프리셋·강도·더 조절은 오른쪽 패널에 모은다.
+     1024px 이상에서는 사진 왼쪽 크게, 프리셋·강도는 오른쪽 패널에 모으고 더 조절은 사진 아래 행으로 뺀다.
      그 아래에서는 기존처럼 사진 아래에 쌓인다. */
   /* 필터 박스 크기는 메인 박스(사진)와 맞춘다 — syncFilterBox()가
      넓은 화면에선 높이를, 좁은 화면에선 폭을 메인 박스와 같게 맞추고 정렬선을 일치시킨다. */
@@ -812,7 +812,7 @@
     .dropzone{min-height:min(52dvh,560px);}
     .control-panel{
       /* 높이는 syncFilterBox()가 메인 박스와 같게 설정한다.
-         내용이 넘치면 패널 내부 스크롤, 남는 공간은 '더 조절'을 아래에 붙여 채운다. */
+         내용이 넘치면 패널 내부 스크롤, 남는 공간은 강도 행을 아래에 붙여 채운다. */
       overflow-y:auto;overscroll-behavior:contain;
       /* 그리드 아이템 자동 최소 높이가 내용만큼 패널을 늘려 사진보다 길어지지 않게 */
       min-height:0;
@@ -829,9 +829,11 @@
     .control-panel .filter-tabs .tab-count{margin-left:4px;}
     .control-panel .preset-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 10px;margin-top:12px;}
     .control-panel .preset .nm{font-size:11.5px;height:2.5em;}
-    .control-panel .intensity-row{gap:10px;margin-top:14px;margin-bottom:12px;padding-top:14px;border-top:1px solid var(--line);}
-    /* 패널이 사진만큼 길어 남는 공간이 생기면 '더 조절'을 패널 아래에 붙인다(최소 간격은 강도 행 margin-bottom) */
-    .control-panel .more{margin-top:auto;}
+    .control-panel .filter-dock{margin-bottom:14px;}
+    .control-panel .intensity-row{gap:10px;margin-bottom:12px;padding-top:14px;border-top:1px solid var(--line);}
+    /* 더 조절은 사진 아래 행으로 빠졌으므로, 패널이 사진만큼 길어 남는 공간이 생기면
+       강도 행을 패널 아래에 붙여 위·아래 정렬선을 모두 채운다(최소 간격은 filter-dock margin-bottom) */
+    .control-panel .intensity-row{margin-top:auto;}
     .control-panel .sliders{grid-template-columns:1fr;gap:14px;}
     /* 입력 그룹은 패널 맨 위에 둔다 (보기 토글은 사진 결과 아래에 그대로) */
     .control-panel .stage-bar{margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line);gap:10px;}
@@ -1462,16 +1464,35 @@
     .site-credit a.donate-btn{display:none;}
   }
 
-  /* PC 저장 버튼: 오른쪽 패널 쪽이 아니라 사진 바로 아래 행에 둔다.
+  /* PC: 사진 바로 아래 한 행에 전후 비교(보기)·더 조절(편집)·저장(출력)을 둔다.
+     더 조절은 오른쪽 패널에서 빼서 이 행의 알약 버튼으로 분리하고(placeFilterDock이 옮긴다),
+     시트는 버튼 위에 떠오르는 오버레이라 행 높이가 변하지 않는다.
      행 폭·왼쪽 위치는 layoutStage가 실제 사진 프레임 폭에 맞춰 잡으므로
-     전후 비교 토글의 왼쪽 끝과 저장 버튼의 오른쪽 끝이 사진 양끝과 일치한다
+     전후 비교의 왼쪽 끝과 저장의 오른쪽 끝이 사진 양끝과 일치한다
      (세로 사진처럼 프레임이 박스보다 좁을 때도 사진 기준으로 정렬).
-     저장은 행의 남는 폭을 채워 사진 아래에서 바로 눈에 띄게 한다.
-     프레임이 아주 좁으면 저장이 다음 줄로 내려가 사진 폭을 꽉 채운다. */
+     저장은 행을 채우지 않고 적당한 폭만 차지하며, 프레임이 아주 좁으면
+     다음 줄 오른쪽 끝으로 내려가 정렬선을 유지한다. */
   @media (min-width:1024px){
     .view-bar{min-width:0;}
     .view-bar #viewGroup{flex:none;}
-    .view-bar #downloadBtn{flex:1 1 auto;margin-left:0;min-width:96px;}
+    .view-bar .btn-toggle{min-height:46px;}
+    .view-bar .more{margin:0;flex:none;}
+    .view-bar .more-toggle,#photoSection>.more .more-toggle{
+      width:auto;min-height:46px;padding:0 9px 0 17px;gap:10px;
+      font-size:14.5px;border:0;border-radius:999px;white-space:nowrap;
+    }
+    .view-bar .more-toggle:hover,#photoSection>.more .more-toggle:hover{
+      background:color-mix(in srgb,var(--accent) 16%,#151716);
+    }
+    .view-bar .more-arrow,#photoSection>.more .more-arrow{width:26px;height:26px;}
+    /* 카메라 화면에서는 보기 행이 숨으므로 더 조절 버튼만 프리뷰 아래 왼쪽에 둔다 */
+    #photoSection>.more{margin-top:14px;}
+    /* 시트는 버튼 폭이 아니라 슬라이더가 편한 폭으로 뜬다(positionMoreSheet) */
+    .view-bar .sliders,#photoSection>.more .sliders{grid-template-columns:1fr;gap:14px;}
+    .view-bar #downloadBtn{
+      flex:none;margin-left:auto;min-width:148px;min-height:46px;
+      padding:11px 28px;font-size:15px;
+    }
   }
 </style>
 <script data-goatcounter="https://pilgam.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -1570,7 +1591,8 @@
           <div id="saveFloat"><a id="saveDonate" href="https://buy.stripe.com/5kQ8wP3HZ4pTgOy7hI6Zy04" target="_blank" rel="noopener noreferrer">커피 후원하기 ☕</a></div>
         </div>
       </div>
-      <!-- 보기 토글·저장은 사진 결과 바로 아래 — 모바일·데스크톱 모두 사진 쪽에 둔다 -->
+      <!-- 보기 토글·저장은 사진 결과 바로 아래 — 모바일·데스크톱 모두 사진 쪽에 둔다.
+           PC에서는 더 조절 버튼도 이 행으로 옮겨 온다(placeFilterDock) -->
       <div class="view-bar" id="viewBar" hidden>
         <div class="bar-group" id="viewGroup" role="group" aria-label="보기">
           <button class="btn btn-toggle on" id="compareBtn" type="button" aria-pressed="true">
@@ -1674,7 +1696,8 @@
       </button>
     </div>
 
-    <!-- 더 조절: 인라인 확장이 아니라 토글 위에 떠오르는 오버레이 시트 — 레이아웃 높이가 변하지 않아 스크롤이 생기지 않는다 -->
+    <!-- 더 조절: 인라인 확장이 아니라 토글 위에 떠오르는 오버레이 시트 — 레이아웃 높이가 변하지 않아 스크롤이 생기지 않는다.
+         PC에서는 placeFilterDock이 이 박스를 사진 아래 행으로 옮기고, 모바일·태블릿에서는 패널 안에 둔다 -->
     <div class="more" id="moreBox">
       <button class="more-toggle" id="moreToggle" type="button" aria-expanded="false" aria-controls="moreSheet">
         <span id="moreSummary">더 조절</span>
@@ -3056,6 +3079,21 @@ function placeFilterDock(){
   } else if (thumbs.parentElement !== $("photoSection")){
     $("photoSection").appendChild(thumbs);
   }
+  /* 더 조절: PC에서는 오른쪽 패널에서 빼서 사진 아래 행(전후 비교 옆)의
+     알약 버튼으로 분리한다. 카메라 화면은 보기 행이 숨으므로 프리뷰 아래에 두고,
+     모바일·태블릿은 기존대로 조절 시트(패널) 안에 둔다. */
+  var more = $("moreBox");
+  if (window.innerWidth >= 1024 && camFull){
+    if (more.parentElement !== $("photoSection") ||
+        more.previousElementSibling !== $("cameraWrap"))
+      $("photoSection").insertBefore(more, $("dockBar"));
+  } else if (window.innerWidth >= 1024){
+    if (more.parentElement !== $("viewBar") ||
+        (save.parentElement === $("viewBar") && more.nextElementSibling !== save))
+      $("viewBar").insertBefore(more, save.parentElement === $("viewBar") ? save : null);
+  } else if (more.parentElement !== $("controlPanel")){
+    $("controlPanel").appendChild(more);
+  }
 }
 if (filterOverlayMq.addEventListener) filterOverlayMq.addEventListener("change", function(){
   layoutStage(); layoutCamera();
@@ -3090,10 +3128,18 @@ function syncFilterBox(){
    토글 바 위에 한 층 떠서 슬라이드업한다. position:fixed라 패널·페이지
    높이가 변하지 않아 스크롤이 생기지 않는다. 바깥 클릭·화살표 재클릭·
    Escape로 닫히고, 스크롤·리사이즈·레이아웃 변경 시 토글에 붙어 따라간다. */
+/* 시트 폭·왼쪽 위치 — 모바일·태블릿은 토글 바 폭 그대로,
+   PC는 토글이 작은 알약 버튼이라 슬라이더가 편한 폭으로 넓히고 화면 안에 가둔다 */
+function moreSheetGeom(r){
+  if (window.innerWidth < 1024) return { left: r.left, width: r.width };
+  var w = Math.min(360, window.innerWidth - 24);
+  return { left: Math.min(Math.max(12, r.left), window.innerWidth - w - 12), width: w };
+}
 function positionMoreSheet(){
   var r = $("moreToggle").getBoundingClientRect(), s = $("moreSheet");
-  s.style.left = r.left + "px";
-  s.style.width = r.width + "px";
+  var g = moreSheetGeom(r);
+  s.style.left = g.left + "px";
+  s.style.width = g.width + "px";
   if (moreBelow){
     s.style.top = (r.bottom + 10) + "px";
     s.style.bottom = "auto";
@@ -3110,8 +3156,9 @@ function openMore(){
   clearTimeout(moreCloseTimer);
   var s = $("moreSheet"), r = $("moreToggle").getBoundingClientRect();
   s.hidden = false;
-  s.style.left = r.left + "px";
-  s.style.width = r.width + "px";
+  var g = moreSheetGeom(r);
+  s.style.left = g.left + "px";
+  s.style.width = g.width + "px";
   /* 위 공간에 시트가 안 들어가고 아래가 더 넓을 때만 아래쪽에 띄운다(방향은 열 때만 결정) */
   moreBelow = s.scrollHeight > r.top - 22 &&
     (window.innerHeight - r.bottom) > r.top;
@@ -4607,7 +4654,7 @@ if ("serviceWorker" in navigator
    (같거나 낮으면 숨긴 채로 둔다), 본문 링크는 GitHub 페이지가 아니라
    OS에 맞는 최신 설치 파일을 바로 다운로드한다.
    version.json 형식: { "version": "1.2.0" } — fetch 실패·형식 오류는 조용히 무시한다. */
-var APP_VERSION = "1.2.3";
+var APP_VERSION = "1.2.4";
 function normalizeVersion(v){
   return String(v == null ? "" : v).trim().replace(/^v/i, "");
 }
