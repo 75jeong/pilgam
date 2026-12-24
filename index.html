@@ -1025,7 +1025,7 @@
     .rtb-btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink);}
     /* 저장 버튼은 사진 위 오른쪽 아래에 떠서 나타난다 — 사진 크기는 변하지 않는다 */
     body.result-mode #saveFloat{
-      display:flex;align-items:center;justify-content:flex-end;
+      display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:8px;
       position:absolute;right:12px;bottom:12px;z-index:6;cursor:default;
     }
     #saveFloatHint{
@@ -1082,7 +1082,7 @@
      자연스러운 간격을 두고 따라오며, 사진 박스의 왼쪽 정렬선에 맞춰 좌측 정렬한다. */
   .site-credit{
     margin:22px 0 0;text-align:left;
-    display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;
   }
   .site-credit a{
     display:inline-block;padding:2px 0;
@@ -1090,6 +1090,38 @@
     text-decoration:none;transition:opacity .15s,color .15s;
   }
   .site-credit a:hover{opacity:1;color:var(--ink);}
+  /* 후원 버튼: 카피라이트와 같은 줄 오른쪽 끝(그리드 정렬선)에 작게.
+     저장이 주 액션이므로 채우지 않은 알약 칩으로 위계를 낮춘다. */
+  .site-credit a.donate-btn{
+    margin-left:auto;flex:none;white-space:nowrap;
+    padding:7px 13px;border-radius:999px;
+    border:1px solid var(--chip-line);background:var(--chip);
+    font-size:12.5px;font-weight:600;letter-spacing:-.01em;
+    color:var(--ink);opacity:.85;
+    transition:opacity .15s,border-color .15s,color .15s,transform .08s;
+  }
+  .site-credit a.donate-btn:hover{opacity:1;border-color:var(--accent);color:#fff;}
+  .site-credit a.donate-btn:active{transform:scale(.97);}
+  .site-credit a.donate-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  /* 저장한 뒤 결과 화면(모바일·태블릿)에서는 카피라이트 줄이 숨으므로,
+     저장 버튼 위에 같은 후원 칩을 띄워 그 자리에서 바로 후원할 수 있게 한다. */
+  #saveDonate{
+    display:none;align-items:center;white-space:nowrap;
+    min-height:40px;padding:9px 15px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.20);color:#f2f2ee;
+    background:rgba(10,11,10,.62);
+    -webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);
+    font-size:14px;font-weight:600;letter-spacing:-.01em;text-decoration:none;
+    transition:background .15s,border-color .15s,transform .08s;
+  }
+  #saveDonate:hover{border-color:var(--accent);color:#fff;}
+  #saveDonate:active{transform:scale(.97);}
+  #saveDonate:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  body.has-saved #saveDonate{display:inline-flex;animation:donate-in .28s ease;}
+  @keyframes donate-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion:reduce){
+    body.has-saved #saveDonate{animation:none;}
+  }
   /* ---------- 모바일 최소 폰트 14px + 주요 액션 위계 ----------
      버튼·필터 이름·토글·카피라이트까지 모든 텍스트가 14px 미만이 되지 않게
      마지막에 한 번 더 못 박는다(앞선 모바일 규칙의 작은 값을 덮어쓴다). */
@@ -1264,7 +1296,7 @@
             </div>
           </div>
           <!-- 스타일을 고른 뒤에야 저장 버튼이 이 자리에 나타난다(placeFilterDock이 버튼을 옮긴다) -->
-          <div id="saveFloat"><span id="saveFloatHint">스타일을 고르면 저장할 수 있어요</span></div>
+          <div id="saveFloat"><a id="saveDonate" href="https://donate.stripe.com/fZufZha6n4pTfKu45w6Zy02" target="_blank" rel="noopener noreferrer">커피 한 잔 후원하기 ☕</a><span id="saveFloatHint">스타일을 고르면 저장할 수 있어요</span></div>
         </div>
       </div>
       <!-- 보기 토글·저장은 사진 결과 바로 아래 — 모바일·데스크톱 모두 사진 쪽에 둔다 -->
@@ -1418,7 +1450,7 @@
     </aside>
   </main>
 
-  <p class="site-credit"><a href="https://www.aftworks.com" target="_blank" rel="noopener noreferrer">© Jeong Jinho · aftworks</a></p>
+  <p class="site-credit"><a href="https://www.aftworks.com" target="_blank" rel="noopener noreferrer">© Jeong Jinho · aftworks</a><a class="donate-btn" id="donateBtn" href="https://donate.stripe.com/fZufZha6n4pTfKu45w6Zy02" target="_blank" rel="noopener noreferrer">커피 한 잔 후원하기 ☕</a></p>
 </div>
 
 <div class="onboard" id="onboard" hidden>
@@ -1667,7 +1699,7 @@ var view = $("view"), vctx = view.getContext("2d", { willReadFrequently:true });
 /* ================= 언어 (한국어 / English / 日本語) ================= */
 var STRINGS = {
   ko: {
-    title:"필갬", save:"저장", helpLabel:"사용법 보기", helpTitle:"사용법", langLabel:"언어 선택",
+    title:"필갬", save:"저장", donate:"커피 한 잔 후원하기 ☕", helpLabel:"사용법 보기", helpTitle:"사용법", langLabel:"언어 선택",
     dropOverlay:"여기에 놓으면 바로 변환돼요", photoSection:"사진", uploadLabel:"사진 업로드",
     dropBig:"사진을 끌어다 놓으세요",
     dropSmall:"바로 필름 톤으로 바꿔드려요. 클릭해서 고르거나 복사한 이미지를 붙여넣어도 돼요. 여러 장도 한 번에 돼요. 처리는 이 기기 안에서만 이뤄져요.",
@@ -1734,7 +1766,7 @@ var STRINGS = {
     installClose:"안내 닫기", installed:"홈 화면에 추가됐어요"
   },
   en: {
-    title:"Pilgam", save:"Save", helpLabel:"How to use", helpTitle:"How to use", langLabel:"Language",
+    title:"Pilgam", save:"Save", donate:"Buy me a coffee ☕", helpLabel:"How to use", helpTitle:"How to use", langLabel:"Language",
     dropOverlay:"Drop here to convert instantly", photoSection:"Photo", uploadLabel:"Upload photo",
     dropBig:"Drop your photo here",
     dropSmall:"We will give it a film look right away. Click to choose, or paste a copied image. Multiple photos work too. Everything is processed on this device.",
@@ -1801,7 +1833,7 @@ var STRINGS = {
     installClose:"Dismiss guide", installed:"Added to your home screen"
   },
   ja: {
-    title:"Pilgam", save:"保存", helpLabel:"使い方を見る", helpTitle:"使い方", langLabel:"言語",
+    title:"Pilgam", save:"保存", donate:"コーヒー一杯で応援 ☕", helpLabel:"使い方を見る", helpTitle:"使い方", langLabel:"言語",
     dropOverlay:"ここにドロップするとすぐ変換されます", photoSection:"写真", uploadLabel:"写真をアップロード",
     dropBig:"写真をここにドロップ",
     dropSmall:"すぐにフィルム調に変換します。クリックして選んだり、コピーした画像を貼り付けたりもできます。複数枚まとめてもOKです。処理はこの端末の中だけで行われます。",
@@ -1987,6 +2019,8 @@ function applyLanguage(next, save){
   $("helpBtn").title = t("helpTitle");
   if (typeof updateInstallText === "function") updateInstallText();
   if (!state.busy) $("downloadBtn").textContent = t("save");
+  $("donateBtn").textContent = t("donate");
+  $("saveDonate").textContent = t("donate");
   $("photoSection").setAttribute("aria-label", t("photoSection"));
   $("dropzone").setAttribute("aria-label", t("uploadLabel"));
   $("dropBig").textContent = t("dropBig");
@@ -3546,7 +3580,7 @@ $("downloadBtn").addEventListener("click", function(){
   if (!item || state.busy) return;
   state.busy = true;
   downloadOne(item, this).then(function(){
-    state.busy = false; toast(t("saved"));
+    state.busy = false; document.body.classList.add("has-saved"); toast(t("saved"));
   });
 });
 $("downloadAllBtn").addEventListener("click", function(){
@@ -3556,6 +3590,7 @@ $("downloadAllBtn").addEventListener("click", function(){
   function next(){
     if (i >= state.items.length){
       state.busy = false; btn.disabled = false; btn.textContent = t("downloadAll");
+      document.body.classList.add("has-saved");
       toast(t("allSaved", state.items.length)); return;
     }
     btn.disabled = true;
