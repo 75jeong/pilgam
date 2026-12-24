@@ -1150,6 +1150,9 @@
   .install-app-btn:active{transform:scale(.97);}
   .install-app-btn svg{width:17px;height:17px;flex:none;}
   .install-downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;}
+  .install-dl-wrap{display:flex;flex-direction:column;gap:6px;min-width:0;}
+  .install-dl-note{margin:0;padding:0 4px;font-size:11.5px;line-height:1.55;color:var(--sub);opacity:.85;}
+  html[lang="ko"] .install-dl-note{word-break:keep-all;}
   .install-dl{
     display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;
     background:var(--chip);border:1px solid var(--chip-line);color:var(--ink);
@@ -1172,7 +1175,9 @@
     .install-plat{font-size:14px;padding:5px 12px;}
     .install-steps p{font-size:14px;max-width:340px;}
     .install-downloads{grid-template-columns:1fr;justify-items:center;}
-    .install-dl{width:min(300px,100%);justify-content:center;padding:14px 12px;}
+    .install-dl-wrap{width:min(320px,100%);}
+    .install-dl{width:100%;justify-content:center;padding:14px 12px;}
+    .install-dl-note{text-align:center;}
     .install-dl .dl-sub{display:none;}
     /* 설치 안내가 아래에 붙어도 첫 화면은 선택 박스가 채우고, 안내는 스크롤해서 본다 */
     body:not(.has-media) main{min-height:calc(100dvh - 150px);}
@@ -1493,14 +1498,20 @@
     <div class="install-block">
       <h2 id="installDesktopTitle">맥·윈도우에서도 설치해서 쓰기</h2>
       <div class="install-downloads">
-        <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.0.0/Pilgam-1.0.0-universal.dmg" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
-          <span class="dl-text"><span class="dl-lab" id="installMacLab">맥용 다운로드</span><span class="dl-sub" id="installMacSub">유니버설 DMG</span></span>
-        </a>
-        <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.0.0/Pilgam.Setup.1.0.0.exe" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
-          <span class="dl-text"><span class="dl-lab" id="installWinLab">윈도우용 다운로드</span><span class="dl-sub" id="installWinSub">설치 EXE</span></span>
-        </a>
+        <div class="install-dl-wrap">
+          <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.0.0/Pilgam-1.0.0-universal.dmg" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+            <span class="dl-text"><span class="dl-lab" id="installMacLab">맥용 다운로드</span><span class="dl-sub" id="installMacSub">유니버설 DMG</span></span>
+          </a>
+          <p class="install-dl-note" id="installMacNote">맥에서 처음 열 때 경고가 뜨면 시스템 설정 → 개인정보 보호 및 보안 → ‘그래도 열기’를 눌러주세요.</p>
+        </div>
+        <div class="install-dl-wrap">
+          <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.0.0/Pilgam.Setup.1.0.0.exe" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+            <span class="dl-text"><span class="dl-lab" id="installWinLab">윈도우용 다운로드</span><span class="dl-sub" id="installWinSub">설치 EXE</span></span>
+          </a>
+          <p class="install-dl-note" id="installWinNote">윈도우에서 경고가 뜨면 ‘추가 정보 → 실행’을 눌러주세요.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1891,7 +1902,9 @@ var STRINGS = {
     installApp:"앱 설치하기",
     installDesktopTitle:"맥·윈도우에서도 설치해서 쓰기",
     installMac:"맥용 다운로드", installMacSub:"유니버설 DMG",
+    installMacNote:"맥에서 처음 열 때 경고가 뜨면 시스템 설정 → 개인정보 보호 및 보안 → ‘그래도 열기’를 눌러주세요.",
     installWin:"윈도우용 다운로드", installWinSub:"설치 EXE",
+    installWinNote:"윈도우에서 경고가 뜨면 ‘추가 정보 → 실행’을 눌러주세요.",
     installed:"홈 화면에 추가됐어요",
     updateAvailable:"새 버전이 나왔어요 — 새로고침", updateClose:"알림 닫기"
   },
@@ -1965,7 +1978,9 @@ var STRINGS = {
     installApp:"Install the app",
     installDesktopTitle:"Install on Mac & Windows",
     installMac:"Download for Mac", installMacSub:"Universal DMG",
+    installMacNote:"If you see a warning when opening it on Mac for the first time, go to System Settings → Privacy & Security and click ‘Open Anyway’.",
     installWin:"Download for Windows", installWinSub:"Installer EXE",
+    installWinNote:"If Windows shows a warning, click ‘More info → Run anyway’.",
     installed:"Added to your home screen",
     updateAvailable:"A new version is available — Refresh", updateClose:"Dismiss"
   },
@@ -2039,7 +2054,9 @@ var STRINGS = {
     installApp:"アプリをインストール",
     installDesktopTitle:"Mac・Windowsでもインストールして使う",
     installMac:"Mac版をダウンロード", installMacSub:"ユニバーサルDMG",
+    installMacNote:"Macで初めて開くときに警告が出たら、システム設定 → プライバシーとセキュリティ →「このまま開く」を押してください。",
     installWin:"Windows版をダウンロード", installWinSub:"インストーラーEXE",
+    installWinNote:"Windowsで警告が出たら「詳細情報 → 実行」を押してください。",
     installed:"ホーム画面に追加しました",
     updateAvailable:"新しいバージョンがあります — 再読み込み", updateClose:"通知を閉じる"
   }
@@ -2196,8 +2213,10 @@ function applyLanguage(next, save){
   $("installDesktopTitle").textContent = t("installDesktopTitle");
   $("installMacLab").textContent = t("installMac");
   $("installMacSub").textContent = t("installMacSub");
+  $("installMacNote").textContent = t("installMacNote");
   $("installWinLab").textContent = t("installWin");
   $("installWinSub").textContent = t("installWinSub");
+  $("installWinNote").textContent = t("installWinNote");
   $("photoSection").setAttribute("aria-label", t("photoSection"));
   $("dropzone").setAttribute("aria-label", t("uploadLabel"));
   $("dropBig").textContent = t("dropBig");
