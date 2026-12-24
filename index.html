@@ -1501,6 +1501,92 @@
       padding:11px 28px;font-size:15px;
     }
   }
+
+  /* ---------- 전체 변환 + 저장 옵션 ----------
+     전체 변환은 저장(출력) 그룹의 보조 버튼 — 저장보다 한 단계 낮은 면 색으로 둔다.
+     저장 옵션은 더 조절 시트 안에 한 섹션으로 모아, 레이아웃 높이를 바꾸지 않는다. */
+  #batchBtn{
+    background:var(--chip);color:var(--ink);font-weight:700;white-space:nowrap;
+    transition:opacity .25s ease,transform .25s ease,visibility .25s,background .15s;
+  }
+  #batchBtn:hover:not(:disabled){background:#262826;}
+  #batchBtn:disabled{color:var(--sub);cursor:default;}
+  body:not(.style-chosen) #batchBtn{
+    opacity:0;visibility:hidden;transform:translateY(10px);pointer-events:none;
+  }
+  .view-bar #batchBtn{margin-left:auto;flex:none;min-height:52px;padding:13px 22px;font-size:14.5px;}
+  body.has-batch .view-bar #downloadBtn{margin-left:0;}
+  @media (min-width:1024px){
+    .view-bar #batchBtn{min-height:46px;padding:11px 20px;}
+  }
+  /* 태블릿·모바일 결과 화면: 저장 버튼과 같은 줄/열에 나란히 */
+  #saveFloat #batchBtn{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:48px;padding:12px 20px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.20);color:#f2f2ee;
+    background:rgba(10,11,10,.62);
+    -webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);
+    font-size:14.5px;
+  }
+  #saveFloat #batchBtn:hover:not(:disabled){background:rgba(30,32,30,.72);}
+  @media (max-width:640px){
+    body.result-mode #saveFloat #batchBtn{
+      order:2;flex:0 0 auto;min-height:56px;padding:14px 16px;
+      border:1.5px solid rgba(255,255,255,.45);background:transparent;font-size:14.5px;
+    }
+    body.result-mode #saveDonate{order:3;}
+    /* 전체 변환이 보이면 후원 버튼은 접어 저장 버튼 폭을 지킨다(영어 라벨 기준) */
+    body.result-mode.has-batch #saveDonate{display:none!important;}
+  }
+  .drop-links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;}
+  html.touch #folderBtn,html.touch #folderBtn2{display:none!important;}
+
+  .save-opts{
+    margin-top:18px;padding-top:16px;border-top:1px solid var(--line);
+    display:grid;gap:14px;
+  }
+  .save-opts-title{font-size:13.5px;font-weight:800;letter-spacing:-.01em;}
+  .opt-lab{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    font-size:13.5px;font-weight:600;margin-bottom:8px;
+  }
+  .opt-hint{font-size:12px;color:var(--sub);font-weight:400;font-variant-numeric:tabular-nums;text-align:right;}
+  .mp-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .mp-chips{display:flex;align-items:center;gap:4px;flex-wrap:wrap;}
+  .mp-chips button{
+    appearance:none;border:0;background:transparent;cursor:pointer;color:var(--sub);
+    font:inherit;font-size:13.5px;font-weight:700;padding:8px 7px;border-radius:9px;
+    font-variant-numeric:tabular-nums;
+  }
+  .mp-chips button:hover{color:var(--ink);}
+  .mp-chips button.on{color:var(--ink);background:rgba(255,255,255,.09);}
+  .mp-input{display:inline-flex;align-items:center;gap:7px;margin-left:auto;font-size:13.5px;color:var(--sub);font-weight:600;}
+  .mp-input input,.copyright-text{
+    background:#0d0e0d;border:0;border-radius:12px;color:var(--ink);
+    font:inherit;font-size:14.5px;font-weight:600;padding:10px 12px;min-height:42px;
+  }
+  .mp-input input{width:68px;text-align:right;font-variant-numeric:tabular-nums;}
+  .mp-input input::placeholder,.copyright-text::placeholder{color:var(--sub);font-weight:500;}
+  .opt-toggles{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;}
+  .opt-toggles .toggle-row{justify-content:space-between;min-width:0;}
+  .copyright-text{width:100%;}
+  @media (max-width:640px){
+    .save-opts-title,.opt-lab,.mp-chips button,.mp-input{font-size:14px;}
+    .opt-hint{font-size:14px;}
+    .opt-toggles{grid-template-columns:1fr;}
+    .mp-chips button{padding:8px 6px;}
+    .mp-input input{width:62px;}
+  }
+  /* 폴더째 가져오면 썸네일이 수십 장 — 높이를 캡해 레이아웃이 밀리지 않게 한다 */
+  #thumbs{max-height:140px;overflow-y:auto;scrollbar-width:thin;}
+  @media (max-width:1023px){
+    body.result-mode #thumbs{
+      flex-wrap:nowrap;max-width:min(74vw,440px);max-height:none;
+      overflow-x:auto;overflow-y:hidden;padding:2px;scrollbar-width:none;
+    }
+    body.result-mode #thumbs::-webkit-scrollbar{display:none;}
+    body.result-mode .thumb{flex:none;}
+  }
 </style>
 <script data-goatcounter="https://pilgam.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -1553,7 +1639,10 @@
             <span id="cameraBtnLab">사진 찍기</span>
           </button>
         </div>
-        <button class="btn-text drop-sample" id="sampleBtn" type="button">사진 없이 샘플로 체험하기</button>
+        <div class="drop-links">
+          <button class="btn-text drop-sample" id="sampleBtn" type="button">사진 없이 샘플로 체험하기</button>
+          <button class="btn-text drop-sample" id="folderBtn" type="button">폴더째 가져오기</button>
+        </div>
         </div>
       </div>
 
@@ -1611,6 +1700,7 @@
             <span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>
           </button>
         </div>
+        <button class="btn" id="batchBtn" type="button" hidden>전체 변환</button>
         <button class="btn btn-primary" id="downloadBtn" type="button" disabled>저장</button>
       </div>
 
@@ -1660,6 +1750,10 @@
           <button class="btn btn-input" id="addBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
             <span id="addBtnLab">사진 추가</span>
+          </button>
+          <button class="btn btn-input" id="folderBtn2" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+            <span id="folderBtn2Lab">폴더 추가</span>
           </button>
           <button class="btn btn-input" id="cameraBtn2" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="14" r="3.5"/></svg>
@@ -1716,8 +1810,8 @@
         <div class="more-body">
         <div class="sliders">
           <div class="slider-row">
-            <div class="lab"><span id="grainLab">그레인</span><span class="val" id="grainVal">22</span></div>
-            <input type="range" id="grain" min="0" max="100" value="22" aria-label="그레인" />
+            <div class="lab"><span id="grainLab">필름 입자</span><span class="val" id="grainVal">22</span></div>
+            <input type="range" id="grain" min="0" max="100" value="22" aria-label="필름 입자" />
           </div>
           <div class="slider-row">
             <div class="lab"><span id="brightLab">밝기</span><span class="val" id="brightVal">0</span></div>
@@ -1729,10 +1823,32 @@
           </div>
         </div>
 
+        <div class="save-opts" id="saveOpts">
+          <div class="save-opts-title" id="saveOptsTitle">저장 옵션</div>
+          <div class="mp-block">
+            <div class="opt-lab"><span id="mpLab">최대 화소</span><span class="opt-hint" id="mpHint"></span></div>
+            <div class="mp-row">
+              <div class="mp-chips" id="mpChips" role="group" aria-label="최대 화소"></div>
+              <label class="mp-input"><input id="mpInput" type="number" min="0" step="100" inputmode="numeric" placeholder="원본" aria-label="최대 화소 직접 입력" /><span id="mpUnit">만</span></label>
+            </div>
+          </div>
+          <div class="opt-toggles">
+            <div class="toggle-row">
+              <span><span id="monoLab">흑백</span><span class="hint" id="monoHint">어떤 프리셋이든 흑백으로</span></span>
+              <label class="switch"><input type="checkbox" id="monoToggle" aria-label="흑백" /><span class="tr"></span></label>
+            </div>
+            <div class="toggle-row">
+              <span><span id="copyrightLab">저작권 표시</span><span class="hint" id="copyrightHint">사진 오른쪽 아래에 넣어요</span></span>
+              <label class="switch"><input type="checkbox" id="copyrightToggle" aria-label="저작권 표시" /><span class="tr"></span></label>
+            </div>
+          </div>
+          <input class="copyright-text" id="copyrightText" type="text" maxlength="60" placeholder="© 이름" aria-label="저작권 표시 문구" hidden />
+        </div>
+
         <div class="more-foot">
           <div class="toggle-row" id="letterboxRow" hidden>
             <span><span id="letterboxLab">레터박스 바</span><span class="hint" id="letterboxHint">위아래 검은 바를 넣어 영화 화면처럼</span></span>
-            <label class="switch"><input type="checkbox" id="letterbox" checked /><span class="tr"></span></label>
+            <label class="switch"><input type="checkbox" id="letterbox" checked aria-label="레터박스 바" /><span class="tr"></span></label>
           </div>
           <div class="fmt-pick" id="fmtSeg" role="group" aria-label="파일 형식">
             <button type="button" id="fmtJpg" class="on" aria-pressed="true">JPG</button>
@@ -1862,6 +1978,7 @@
 
 <div id="toast" role="status"></div>
 <input type="file" id="fileInput" accept="image/*" multiple hidden />
+<input type="file" id="folderInput" accept="image/*" webkitdirectory hidden />
 
 <script>
 "use strict";
@@ -2122,6 +2239,7 @@ var state = {
   preset: PRESETS[0],
   intensity: 85, grain: 22, bright: 0, vignette: 18,
   letterbox: true, format: "jpg",
+  mono: false, copyright: false, copyrightText: "", maxMP: 0,
   compare: true, comparePos: 50, original: false,
   filterTab: "camera",
   renderToken: 0, busy: false
@@ -2161,25 +2279,38 @@ var STRINGS = {
     dropBigTouch:"사진 한 장, 필름 감성으로",
     dropSmallTouch:"여기를 눌러 사진을 고르면 바로 필름 톤으로 바꿔드려요.",
     ob1pTouch:"사진을 고르거나 '사진 찍기'로 바로 찍으면 즉시 변환돼요. 여러 장도 한꺼번에 고를 수 있어요.",
-    dropSmall:"바로 필름 톤으로 바꿔드려요.",
+    dropSmall:"바로 필름 톤으로 바꿔드려요. 폴더째 끌어다 놓아도 돼요.",
     pick:"사진 선택", sampleTry:"사진 없이 샘플로 체험하기", origAlt:"원본 사진", original:"원본",
     compare:"전후 비교", hold:"원본 보기", addPhoto:"사진 추가", addShort:"추가", camShort:"카메라", back:"뒤로가기", compareShort:"전후", holdShort:"원본", adjust:"조절", pickStyleHint:"스타일을 고르면 저장할 수 있어요", presetRowLabel:"필름 프리셋", tabCamera:"카메라", tabCountry:"국가별", tabFood:"음식", tabPro:"프로", filterTabsLabel:"필터 그룹",
     viewGroup:"보기", inputGroup:"사진 가져오기",
     intensity:"강도", reset:"초기화", resetLabel:"설정 초기화",
     resetTitle:"프리셋과 조절값을 기본값으로 되돌리기", more:"사진 세부조절",
-    grain:"그레인", bright:"밝기", vignette:"비네트",
+    grain:"필름 입자", bright:"밝기", vignette:"비네트",
     letterbox:"레터박스 바", letterboxHint:"위아래 검은 바를 넣어 영화 화면처럼",
     formatLabel:"파일 형식", keepSettings:"설정 보존", settingsKept:"조절 설정을 보존했어요", onboardClose:"안내 닫기",
+    batchAll:function(n){ return "전체 변환 · " + n + "장"; },
+    batchDone:function(n){ return n + "장 전체 변환했어요"; },
+    batchPartial:function(n, f){ return n + "장 변환했어요 (" + f + "장은 실패했어요)"; },
+    batchFail:"전체 변환에 실패했어요",
+    saveOptions:"저장 옵션", maxPixels:"최대 화소", maxPixelsInput:"최대 화소 직접 입력",
+    mpUnit:"만", mpOriginal:"원본",
+    mpChip:function(v){ return v === 0 ? "원본" : (v * 100) + "만"; },
+    mpLabel:function(v){ return (v * 100) + "만 화소"; },
+    sizeNow:function(w, h){ return "현재 " + w + "×" + h; },
+    mono:"흑백", monoHint:"어떤 프리셋이든 흑백으로",
+    copyright:"저작권 표시", copyrightHint:"사진 오른쪽 아래에 넣어요", copyrightPh:"© 이름",
+    folderPick:"폴더째 가져오기", folderAdd:"폴더 추가",
+    folderCap:function(n){ return "한 번에 " + n + "장까지 가져왔어요"; },
     onboardTitle:"사진 한 장이면,<br/>필름 톤으로 바꿔드려요",
     onboardLead:"필갬은 올린 사진을 후지필름 같은 필름 카메라 색감으로 보정하는 앱이에요.",
     ob1t:"사진 올리기",
-    ob1p:"사진을 끌어다 놓거나 클릭해서 고르면 바로 변환돼요. 복사한 이미지 붙여넣기, 여러 장 한꺼번에도 됩니다.",
+    ob1p:"사진이나 폴더를 끌어다 놓거나 클릭해서 고르면 바로 변환돼요. 복사한 이미지 붙여넣기, 여러 장 한꺼번에도 됩니다.",
     ob2t:"프리셋 고르기",
     ob2p:"샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지·니콘·라이카 같은 <span class=\"presets\">카메라 스타일 14종</span>과, 관광 랭킹 탑10에 한국을 더한 <span class=\"presets\">국가별 11종</span>, 음식 사진에 맞춘 <span class=\"presets\">음식 6종</span>, 그리고 미리보기로 써볼 수 있는 <span class=\"presets\">프로 15종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.",
     ob3t:"다듬고 비교하기",
     ob3p:"강도 슬라이더로 세기를 조절하고, ‘사진 세부조절’에서 그레인·밝기·비네트를 만질 수 있어요. ‘전후 비교’를 켜고 사진을 좌우로 끌면 원본과 비교할 수 있고, 끈 상태에서 사진을 누르고 있으면 원본이 보여요. 초기화 버튼으로 기본값으로 되돌립니다.",
     ob4t:"저장하기",
-    ob4p:"사진 아래 ‘저장’을 누르면 원본 해상도 그대로 내려받아요. 사진은 서버로 올라가지 않고 이 기기 안에서만 처리됩니다.",
+    ob4p:"사진 아래 ‘저장’을 누르면 내려받아요. 여러 장이면 ‘전체 변환’으로 한 번에 ZIP으로 받고, ‘사진 세부조절’의 저장 옵션에서 최대 화소·흑백·저작권 표시를 정할 수 있어요. 원본은 그대로 두고, 사진은 서버로 올라가지 않고 이 기기 안에서만 처리됩니다.",
     onboardSample:"샘플로 체험", onboardStart:"시작하기",
     needImage:"이미지 파일을 올려주세요",
     added:function(n, f){ return n + "장 변환했어요" + (f ? " (" + f + "장은 열 수 없었어요)" : ""); },
@@ -2238,25 +2369,38 @@ var STRINGS = {
     dropBigTouch:"One photo, a film look",
     dropSmallTouch:"Tap here to choose a photo and we will give it a film look right away.",
     ob1pTouch:"Choose a photo or shoot one with 'Take a photo' and it is converted right away. You can pick several at once.",
-    dropSmall:"We will give it a film look right away.",
+    dropSmall:"We will give it a film look right away. You can drop a whole folder, too.",
     pick:"Choose photo", sampleTry:"Try the sample without a photo", origAlt:"Original photo", original:"Original",
     compare:"Before / after", hold:"Original", addPhoto:"Add photo", addShort:"Add", camShort:"Camera", back:"Back", compareShort:"Compare", holdShort:"Original", adjust:"Adjust", pickStyleHint:"Pick a style to save", presetRowLabel:"Film presets", tabCamera:"Camera", tabCountry:"Countries", tabFood:"Food", tabPro:"Pro", filterTabsLabel:"Filter group",
     viewGroup:"View", inputGroup:"Add photos",
     intensity:"Intensity", reset:"Reset", resetLabel:"Reset settings",
     resetTitle:"Restore preset and adjustments to defaults", more:"Fine-tune photo",
-    grain:"Grain", bright:"Brightness", vignette:"Vignette",
+    grain:"Film grain", bright:"Brightness", vignette:"Vignette",
     letterbox:"Letterbox bars", letterboxHint:"Black bars top and bottom, like a movie screen",
     formatLabel:"File format", keepSettings:"Keep settings", settingsKept:"Adjustment settings kept", onboardClose:"Close guide",
+    batchAll:function(n){ return "Convert all · " + n; },
+    batchDone:function(n){ return "Converted all " + n + " photos"; },
+    batchPartial:function(n, f){ return "Converted " + n + " photos (" + f + " failed)"; },
+    batchFail:"Batch conversion failed",
+    saveOptions:"Save options", maxPixels:"Max megapixels", maxPixelsInput:"Max megapixels, custom",
+    mpUnit:"MP", mpOriginal:"Original",
+    mpChip:function(v){ return v === 0 ? "Original" : v + "MP"; },
+    mpLabel:function(v){ return v + " MP"; },
+    sizeNow:function(w, h){ return "Now " + w + "×" + h; },
+    mono:"Black & white", monoHint:"Any preset, in monochrome",
+    copyright:"Copyright mark", copyrightHint:"Bottom-right of the photo", copyrightPh:"© Your name",
+    folderPick:"Bring a whole folder", folderAdd:"Add folder",
+    folderCap:function(n){ return "Brought in the first " + n + " photos"; },
     onboardTitle:"One photo,<br/>turned into film tones",
     onboardLead:"Pilgam grades your photos with the colors of film cameras like Fujifilm.",
     ob1t:"Add a photo",
-    ob1p:"Drop a photo or click to choose and it is converted right away. Pasting copied images, and adding several at once also work.",
+    ob1p:"Drop photos or a whole folder, or click to choose, and they are converted right away. Pasting copied images also works.",
     ob2t:"Pick a preset",
     ob2p:"Compare colors on thumbnails of a sample photo with each filter applied. There are <span class=\"presets\">14 camera styles</span> like Fuji, Nikon, and Leica, plus <span class=\"presets\">11 country filters</span> — the top 10 most-visited countries and Korea — and <span class=\"presets\">6 food filters</span> tuned for dishes, plus <span class=\"presets\">15 Pro presets</span> you can preview freely. The country filters each translate that country's climate and light into color. When you add a photo, three presets that fit its mood are marked as recommendations.",
     ob3t:"Fine-tune and compare",
     ob3p:"Use the intensity slider for strength, and ‘Fine-tune photo’ for grain, brightness, and vignette. Turn on ‘Before / after’ and drag across the photo to compare with the original. With it off, press and hold the photo to see the original. Reset to defaults anytime.",
     ob4t:"Save",
-    ob4p:"Tap ‘Save’ below the photo to download at full original resolution. Your photos never leave this device — everything is processed locally.",
+    ob4p:"Tap ‘Save’ below the photo to download. With several photos, ‘Convert all’ saves them as one ZIP, and Save options under ‘Fine-tune photo’ set max megapixels, black & white, and a copyright mark. Originals stay untouched, and photos never leave this device — everything is processed locally.",
     onboardSample:"Try sample", onboardStart:"Get started",
     needImage:"Please add an image file",
     added:function(n, f){ return "Converted " + n + (n === 1 ? " photo" : " photos") + (f ? " (" + f + " could not be opened)" : ""); },
@@ -2315,25 +2459,38 @@ var STRINGS = {
     dropBigTouch:"写真一枚を、フィルムの雰囲気に",
     dropSmallTouch:"ここをタップして写真を選ぶと、すぐにフィルム調に変換します。",
     ob1pTouch:"写真を選ぶか「写真を撮る」で撮影すると、すぐに変換されます。複数枚まとめて選べます。",
-    dropSmall:"すぐにフィルム調に変換します。",
+    dropSmall:"すぐにフィルム調に変換します。フォルダごとのドロップもできます。",
     pick:"写真を選ぶ", sampleTry:"写真なしでサンプルを試す", origAlt:"元の写真", original:"元画像",
     compare:"前後比較", hold:"元画像を見る", addPhoto:"写真を追加", addShort:"追加", camShort:"カメラ", back:"戻る", compareShort:"前後", holdShort:"元画像", adjust:"調整", pickStyleHint:"スタイルを選ぶと保存できます", presetRowLabel:"フィルムプリセット", tabCamera:"カメラ", tabCountry:"国別", tabFood:"フード", tabPro:"プロ", filterTabsLabel:"フィルターグループ",
     viewGroup:"表示", inputGroup:"写真を追加",
     intensity:"強さ", reset:"リセット", resetLabel:"設定をリセット",
     resetTitle:"プリセットと調整値を初期値に戻す", more:"写真の詳細調整",
-    grain:"グレイン", bright:"明るさ", vignette:"ビネット",
+    grain:"フィルムグレイン", bright:"明るさ", vignette:"ビネット",
     letterbox:"レターボックスバー", letterboxHint:"上下に黒いバーを入れて映画画面のように",
     formatLabel:"ファイル形式", keepSettings:"設定を保持", settingsKept:"調整設定を保持しました", onboardClose:"ガイドを閉じる",
+    batchAll:function(n){ return "すべて変換 · " + n + "枚"; },
+    batchDone:function(n){ return n + "枚すべて変換しました"; },
+    batchPartial:function(n, f){ return n + "枚変換しました（" + f + "枚は失敗）"; },
+    batchFail:"一括変換に失敗しました",
+    saveOptions:"保存オプション", maxPixels:"最大画素", maxPixelsInput:"最大画素を直接入力",
+    mpUnit:"万", mpOriginal:"原寸",
+    mpChip:function(v){ return v === 0 ? "原寸" : (v * 100) + "万"; },
+    mpLabel:function(v){ return (v * 100) + "万画素"; },
+    sizeNow:function(w, h){ return "現在 " + w + "×" + h; },
+    mono:"モノクロ", monoHint:"どのプリセットでも白黒に",
+    copyright:"著作権表示", copyrightHint:"写真の右下に入れます", copyrightPh:"© 名前",
+    folderPick:"フォルダごと取り込む", folderAdd:"フォルダ追加",
+    folderCap:function(n){ return "一度に" + n + "枚まで取り込みました"; },
     onboardTitle:"写真1枚で、<br/>フィルム調に変換",
     onboardLead:"Pilgamは、アップした写真を富士フイルムのようなフィルムカメラの色味に補正するアプリです。",
     ob1t:"写真をアップ",
-    ob1p:"写真をドラッグ＆ドロップするかクリックして選ぶと、すぐに変換されます。コピーした画像の貼り付け、複数枚まとめてもOKです。",
+    ob1p:"写真やフォルダをドラッグ＆ドロップするかクリックして選ぶと、すぐに変換されます。コピーした画像の貼り付けもOKです。",
     ob2t:"プリセットを選ぶ",
     ob2p:"サンプル写真にフィルターを適用したサムネイルで色味を比べて選べます。富士・ニコン・ライカなどの<span class=\"presets\">カメラスタイル14種類</span>と、観光ランキング上位10か国に韓国を加えた<span class=\"presets\">国別11種類</span>、料理写真に合わせた<span class=\"presets\">フード6種類</span>、そして自由にプレビューできる<span class=\"presets\">プロ15種類</span>があります。国別は各国の気温・天気・光を色味に移したものです。写真をアップすると、ムードに合う3種類をおすすめとして表示します。",
     ob3t:"調整と比較",
     ob3p:"強さスライダーで効き具合を、「写真の詳細調整」でグレイン・明るさ・ビネットを調整できます。「前後比較」をオンにして写真を左右にドラッグすると元画像と比較でき、オフのときは写真を長押しすると元画像が見られます。リセットで初期値に戻ります。",
     ob4t:"保存する",
-    ob4p:"写真の下の「保存」を押すと、元の解像度のままダウンロードできます。写真はサーバーに送られず、この端末の中だけで処理されます。",
+    ob4p:"写真の下の「保存」を押すとダウンロードできます。複数枚なら「すべて変換」でZIPにまとめて保存でき、「写真の詳細調整」の保存オプションで最大画素・モノクロ・著作権表示を設定できます。元の写真はそのまま、処理はこの端末の中だけで行われます。",
     onboardSample:"サンプルを試す", onboardStart:"はじめる",
     needImage:"画像ファイルをアップしてください",
     added:function(n, f){ return n + "枚変換しました" + (f ? "（" + f + "枚は開けませんでした）" : ""); },
@@ -2634,6 +2791,25 @@ function applyLanguage(next, save){
   $("letterboxLab").textContent = t("letterbox");
   $("letterboxHint").textContent = t("letterboxHint");
   $("fmtSeg").setAttribute("aria-label", t("formatLabel"));
+  updateBatchBtn();
+  $("folderBtn").textContent = t("folderPick");
+  $("folderBtn2Lab").textContent = t("folderAdd");
+  $("saveOptsTitle").textContent = t("saveOptions");
+  $("mpLab").textContent = t("maxPixels");
+  $("mpChips").setAttribute("aria-label", t("maxPixels"));
+  $("mpInput").placeholder = t("mpOriginal");
+  $("mpInput").setAttribute("aria-label", t("maxPixelsInput"));
+  $("mpUnit").textContent = t("mpUnit");
+  $("monoLab").textContent = t("mono");
+  $("monoToggle").setAttribute("aria-label", t("mono"));
+  $("copyrightToggle").setAttribute("aria-label", t("copyright"));
+  $("letterbox").setAttribute("aria-label", t("letterbox"));
+  $("monoHint").textContent = t("monoHint");
+  $("copyrightLab").textContent = t("copyright");
+  $("copyrightHint").textContent = t("copyrightHint");
+  $("copyrightText").placeholder = t("copyrightPh");
+  $("copyrightText").setAttribute("aria-label", t("copyright"));
+  syncMpUI();
   $("keepSettingsBtn").textContent = t("keepSettings");
   $("onboardClose").setAttribute("aria-label", t("onboardClose"));
   $("onboardTitle").innerHTML = t("onboardTitle");
@@ -2790,6 +2966,11 @@ function grade(imgData, p, opts, onProgress){
           r = r0 + (r - r0) * t;
           g = g0 + (g - g0) * t;
           b = b0 + (b - b0) * t;
+          /* 흑백 토글: 어떤 프리셋이든, 강도와 무관하게 완전히 흑백으로 */
+          if (opts.mono){
+            var ml = .2126 * r + .7152 * g + .0722 * b;
+            r = g = b = ml;
+          }
           /* 그레인 (어두울수록 강하게) */
           if (grainAmt > 0){
             var lum = .2126 * r + .7152 * g + .0722 * b;
@@ -2942,6 +3123,39 @@ function finish(canvas, p, opts){
     ctx.fillRect(W - side, 0, side, H);
     ctx.restore();
   }
+  /* 저작권 표시 (저장 옵션) */
+  if (opts.copyright) drawCopyright(ctx, W, H, p, opts);
+}
+
+/* 저작권 표시: 기본은 오른쪽 아래 알약 배경 위 흰 글자.
+   레터박스면 아래 검은 바 안에, 인스턴트면 아래 흰 테두리 안에 앉힌다. */
+function drawCopyright(ctx, W, H, p, opts){
+  var text = opts.copyright;
+  ctx.save();
+  var fs = Math.max(12, Math.round(Math.min(W, H) * .032));
+  function setFont(){ ctx.font = "600 " + fs + "px 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Hiragino Sans',sans-serif"; }
+  setFont();
+  var tw = ctx.measureText(text).width, maxW = W * .72;
+  if (tw > maxW){ fs = Math.max(10, Math.floor(fs * maxW / tw)); setFont(); tw = ctx.measureText(text).width; }
+  var pad = Math.round(fs * .9);
+  ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  if (opts.letterbox){
+    var bar = Math.round(H * .075);
+    ctx.fillStyle = "rgba(255,255,255,.92)";
+    ctx.fillText(text, W - pad, H - bar / 2);
+  } else if (p.instantFrame && opts.intensity > 0){
+    ctx.fillStyle = "rgba(40,38,34,.78)";
+    ctx.fillText(text, W - W * .045 - pad / 2, H - H * .08);
+  } else {
+    var pw = tw + pad * 1.4, ph = fs * 1.9;
+    var px = W - pad - pw, py = H - pad - ph;
+    ctx.fillStyle = "rgba(8,9,8,.45)";
+    if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(px, py, pw, ph, ph / 2); ctx.fill(); }
+    else ctx.fillRect(px, py, pw, ph);
+    ctx.fillStyle = "rgba(255,255,255,.94)";
+    ctx.fillText(text, W - pad - pad * .7, py + ph / 2);
+  }
+  ctx.restore();
 }
 
 function currentOpts(token){
@@ -2949,18 +3163,49 @@ function currentOpts(token){
     intensity: state.intensity, grain: state.grain, bright: state.bright,
     vignette: state.vignette,
     letterbox: state.preset.id === "cine" && state.letterbox,
+    mono: state.mono,
+    copyright: state.copyright
+      ? (state.copyrightText.trim() || "© " + new Date().getFullYear()) : "",
     token: token
   };
 }
 
-/* 원본 이미지를 목표 크기로 그려 보정까지 마친 캔버스 반환 */
-function processToCanvas(item, maxDim, onProgress){
-  var scale = Math.min(1, maxDim / Math.max(item.w, item.h));
-  var W = Math.max(1, Math.round(item.w * scale));
-  var H = Math.max(1, Math.round(item.h * scale));
+/* 저장 옵션의 최대 화소(state.maxMP, 0=원본)에 맞춘 목표 크기.
+   비율은 그대로, 원본보다 크게 만들지는 않는다. */
+function targetDims(item){
+  var scale = 1;
+  if (state.maxMP > 0){
+    var px = item.w * item.h, target = state.maxMP * 1000000;
+    if (px > target) scale = Math.sqrt(target / px);
+  }
+  return { w: Math.max(1, Math.round(item.w * scale)),
+           h: Math.max(1, Math.round(item.h * scale)) };
+}
+/* 큰 축소는 한 번에 줄이면 계단이 생겨, 절반씩 단계로 줄여 그린다 */
+function drawScaled(img, W, H){
+  var cw = img.naturalWidth || img.width, ch = img.naturalHeight || img.height;
+  var src = img;
+  while (cw > W * 2 && ch > H * 2){
+    var nw = Math.max(W, Math.round(cw / 2)), nh = Math.max(H, Math.round(ch / 2));
+    var tmp = document.createElement("canvas"); tmp.width = nw; tmp.height = nh;
+    var tc = tmp.getContext("2d");
+    tc.imageSmoothingEnabled = true; tc.imageSmoothingQuality = "high";
+    tc.drawImage(src, 0, 0, nw, nh);
+    src = tmp; cw = nw; ch = nh;
+  }
   var canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
   var ctx = canvas.getContext("2d", { willReadFrequently:true });
-  ctx.drawImage(item.img, 0, 0, W, H);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(src, 0, 0, W, H);
+  return canvas;
+}
+
+/* 원본 이미지를 목표 크기로 그려 보정까지 마친 캔버스 반환.
+   원본 파일·이미지는 건드리지 않는다(전부 새 캔버스에서 처리). */
+function processToCanvas(item, onProgress){
+  var dims = targetDims(item), W = dims.w, H = dims.h;
+  var canvas = drawScaled(item.img, W, H);
+  var ctx = canvas.getContext("2d", { willReadFrequently:true });
   var imgData = ctx.getImageData(0, 0, W, H);
   var opts = currentOpts(undefined);
   return grade(imgData, state.preset, opts, onProgress).then(function(){
@@ -2970,6 +3215,50 @@ function processToCanvas(item, maxDim, onProgress){
     finish(canvas, state.preset, opts);
     return canvas;
   });
+}
+
+/* ================= 저장 옵션 UI =================
+   최대 화소는 내부적으로 MP(백만 화소)로 들고, 한국어·일본어에서는
+   만 화소(1600만=16MP), 영어에서는 MP 숫자로 보여 준다. */
+var MP_CHIPS = [0, 16, 8, 2];
+function mpDisplay(mp){ return lang === "en" ? mp : mp * 100; }
+function syncMpUI(keepInput){
+  var box = $("mpChips");
+  box.innerHTML = "";
+  MP_CHIPS.forEach(function(v){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = t("mpChip", v);
+    b.dataset.mp = v;
+    var on = state.maxMP === v;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    box.appendChild(b);
+  });
+  if (!keepInput)
+    $("mpInput").value = state.maxMP > 0 ? mpDisplay(state.maxMP) : "";
+  $("mpInput").step = lang === "en" ? "1" : "100";
+  updateMpHint();
+}
+function updateMpHint(){
+  var item = state.items[state.current], hint = $("mpHint");
+  if (!item){ hint.textContent = ""; return; }
+  var dims = targetDims(item);
+  hint.textContent = t("sizeNow", item.w, item.h) +
+    (dims.w < item.w || dims.h < item.h
+      ? " → " + dims.w + "×" + dims.h
+      : " · " + t("mpOriginal"));
+}
+function setMaxMP(mp, keepInput){
+  state.maxMP = Math.max(0, Math.min(200, Math.round(mp * 100) / 100));
+  syncMpUI(keepInput);
+}
+/* 전체 변환 버튼: 두 장 이상일 때만, 장수와 함께 보인다 */
+function updateBatchBtn(){
+  var b = $("batchBtn"), n = state.items.length;
+  b.hidden = n < 2;
+  document.body.classList.toggle("has-batch", n >= 2);
+  if (!state.busy) b.textContent = t("batchAll", n);
 }
 
 /* ================= 미리보기 ================= */
@@ -3059,6 +3348,7 @@ function placeFilterDock(){
   }
   dock.classList.toggle("dock-strip", !!target);
   var save = $("downloadBtn"), saveFloat = $("saveFloat"), topBar = $("resultTopBar");
+  var batch = $("batchBtn");
   if (full && window.innerWidth <= 640){
     /* 모바일: 상단 바는 스테이지 위 흐름, 저장·후원 줄은 독바 안 필터 카드 위 */
     if (topBar.parentElement !== $("photoSection"))
@@ -3066,15 +3356,19 @@ function placeFilterDock(){
     if (saveFloat.parentElement !== $("dockBar"))
       $("dockBar").insertBefore(saveFloat, dock);
     if (save.parentElement !== saveFloat) saveFloat.insertBefore(save, $("saveDonate"));
+    if (batch.parentElement !== saveFloat) saveFloat.insertBefore(batch, save);
   } else if (full){
     /* 태블릿: 상단 바·저장 버튼 모두 사진 위 오버레이 */
     if (topBar.parentElement !== $("stage")) $("stage").appendChild(topBar);
     if (saveFloat.parentElement !== $("stage")) $("stage").appendChild(saveFloat);
     if (save.parentElement !== saveFloat) saveFloat.insertBefore(save, $("saveDonate"));
+    if (batch.parentElement !== saveFloat) saveFloat.insertBefore(batch, save);
   } else {
     if (topBar.parentElement !== $("stage")) $("stage").appendChild(topBar);
     if (saveFloat.parentElement !== $("stage")) $("stage").appendChild(saveFloat);
     if (save.parentElement !== $("viewBar")) $("viewBar").appendChild(save);
+    if (batch.parentElement !== $("viewBar"))
+      $("viewBar").insertBefore(batch, save);
   }
   var thumbs = $("thumbs");
   if (full){
@@ -3095,15 +3389,16 @@ function placeFilterDock(){
         more.previousElementSibling !== intensity)
       $("photoSection").insertBefore(more, $("dockBar"));
   } else if (window.innerWidth >= 1024){
+    var anchor = batch.parentElement === $("viewBar") ? batch : save;
     if (more.parentElement !== $("viewBar") ||
-        (more.nextElementSibling !== intensity && more.nextElementSibling !== save))
+        (more.nextElementSibling !== intensity && more.nextElementSibling !== anchor))
       $("viewBar").insertBefore(more,
         intensity.parentElement === $("viewBar") ? intensity
-        : save.parentElement === $("viewBar") ? save : null);
+        : anchor.parentElement === $("viewBar") ? anchor : null);
     if (intensity.parentElement !== $("viewBar") ||
-        (save.parentElement === $("viewBar") && intensity.nextElementSibling !== save))
+        (anchor.parentElement === $("viewBar") && intensity.nextElementSibling !== anchor))
       $("viewBar").insertBefore(intensity,
-        save.parentElement === $("viewBar") ? save : null);
+        anchor.parentElement === $("viewBar") ? anchor : null);
   } else {
     if (intensity.parentElement !== $("controlPanel"))
       $("controlPanel").appendChild(intensity);
@@ -3333,18 +3628,32 @@ function loadImage(url){
     img.src = url;
   });
 }
-function addFiles(fileList){
-  var files = Array.prototype.slice.call(fileList).filter(function(f){
-    return f.type.indexOf("image/") === 0 || /\.(heic|heif)$/i.test(f.name);
+var MAX_BATCH = 200;
+function addFiles(entries){
+  /* entries: File 목록 또는 {file, path} 목록(폴더째 가져올 때 경로 보존) */
+  var list = Array.prototype.slice.call(entries).map(function(e){
+    return e && e.file ? e : { file:e, path:(e && e.webkitRelativePath) || "" };
+  }).filter(function(e){
+    var f = e.file;
+    return (f.type.indexOf("image/") === 0 || /\.(heic|heif)$/i.test(f.name)) &&
+      f.name.indexOf("._") !== 0;
   });
-  if (!files.length){ toast(t("needImage")); return; }
+  if (!list.length){ toast(t("needImage")); return; }
+  /* 폴더 안 사진은 경로 이름순으로 — 전체 변환 ZIP 안 순서와 맞춘다 */
+  if (list.some(function(e){ return e.path.indexOf("/") !== -1; }))
+    list.sort(function(a, b){
+      return (a.path || a.file.name).localeCompare(b.path || b.file.name, undefined, { numeric:true });
+    });
+  var capped = list.length > MAX_BATCH;
+  if (capped) list = list.slice(0, MAX_BATCH);
   var added = 0, failed = 0;
   var chain = Promise.resolve();
-  files.forEach(function(file){
+  list.forEach(function(e){
     chain = chain.then(function(){
-      var url = URL.createObjectURL(file);
+      var url = URL.createObjectURL(e.file);
       return loadImage(url).then(function(img){
-        state.items.push({ name:file.name, url:url, img:img, w:img.naturalWidth, h:img.naturalHeight });
+        state.items.push({ name:e.file.name, path:e.path, url:url, img:img,
+          w:img.naturalWidth, h:img.naturalHeight });
         added++;
       }).catch(function(){ failed++; URL.revokeObjectURL(url); });
     });
@@ -3352,7 +3661,7 @@ function addFiles(fileList){
   chain.then(function(){
     if (added){
       selectItem(state.items.length - added);
-      toast(t("added", added, failed));
+      toast(t("added", added, failed) + (capped ? " · " + t("folderCap", MAX_BATCH) : ""));
     } else {
       toast(t("unsupported"));
     }
@@ -3379,6 +3688,7 @@ function selectItem(idx){
   $("rtbAdjust").setAttribute("aria-expanded", "false");
   $("camAdjustBtn").setAttribute("aria-expanded", "false");
   renderThumbs();
+  updateMpHint();
   layoutStage();
   renderPreview();
   recommendations = analyzePhoto(item);
@@ -3415,6 +3725,7 @@ function goBackToMain(){
   $("dropzone").focus();
 }
 function renderThumbs(){
+  updateBatchBtn();
   var box = $("thumbs"); box.innerHTML = "";
   /* 썸네일이 사진 위에 뜨는 결과 화면에서 필터 이름 칩과 겹치지 않게 표시해둔다 */
   document.body.classList.toggle("has-thumbs", state.items.length >= 2);
@@ -4014,6 +4325,8 @@ $("proCodeForm").addEventListener("submit", function(e){
     /* 저장하려다 막힌 경우라, 해제 직후 그 저장을 이어서 실행한다 */
     if (resume === "one" && state.items[state.current] && !state.busy)
       $("downloadBtn").click();
+    else if (resume === "all" && state.items.length >= 2 && !state.busy)
+      $("batchBtn").click();
   });
 });
 
@@ -4035,9 +4348,8 @@ function downloadBlob(blob, filename){
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
 }
 /* 반환값: "shared" | "downloaded" | "cancelled" */
-function saveCanvas(canvas, filename, useShare){
-  var mime = state.format === "png" ? "image/png" : "image/jpeg";
-  return canvasToBlob(canvas, mime).then(function(blob){
+function saveBlob(blob, filename, mime, useShare){
+  return Promise.resolve(blob).then(function(blob){
     if (!blob) return "cancelled";
     var canShareFile = useShare && window.innerWidth < 1024 &&
       typeof navigator.share === "function" &&
@@ -4063,13 +4375,19 @@ function saveCanvas(canvas, filename, useShare){
     return "downloaded";
   });
 }
+function saveCanvas(canvas, filename, useShare){
+  var mime = state.format === "png" ? "image/png" : "image/jpeg";
+  return canvasToBlob(canvas, mime).then(function(blob){
+    return saveBlob(blob, filename, mime, useShare);
+  });
+}
 function outName(item){
   var base = item.name.replace(/\.[^.]+$/, "");
   return base + "_" + state.preset.id + "." + state.format;
 }
 function downloadOne(item, btn, useShare){
   if (btn){ btn.disabled = true; btn.textContent = t("converting"); }
-  return processToCanvas(item, Infinity, function(pr){
+  return processToCanvas(item, function(pr){
     if (btn) btn.textContent = t("convertingPct", Math.round(pr * 100));
   }).then(function(canvas){
     return saveCanvas(canvas, outName(item), useShare);
@@ -4079,6 +4397,157 @@ function downloadOne(item, btn, useShare){
   });
 }
 
+
+/* ================= 전체 변환 (ZIP) =================
+   폴더째 가져온 사진 전부를 지금 프리셋·저장 옵션 그대로 변환해
+   ZIP 하나로 내려받는다. ZIP은 무압축(store) 방식 — JPEG/PNG는
+   이미 압축돼 있어 다시 압축해도 거의 줄지 않는다.
+   폴더 구조는 ZIP 안에 그대로 유지한다. 전부 기기 안에서 처리. */
+var CRC_TABLE = null;
+function crc32(bytes){
+  if (!CRC_TABLE){
+    CRC_TABLE = new Int32Array(256);
+    for (var n = 0; n < 256; n++){
+      var c = n;
+      for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+      CRC_TABLE[n] = c;
+    }
+  }
+  var crc = -1;
+  for (var i = 0; i < bytes.length; i++)
+    crc = (crc >>> 8) ^ CRC_TABLE[(crc ^ bytes[i]) & 0xFF];
+  return (crc ^ -1) >>> 0;
+}
+function makeZip(entries){
+  var enc = new TextEncoder();
+  var now = new Date();
+  var dosTime = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+  var dosDate = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+  var parts = [], central = [], offset = 0;
+  var chain = Promise.resolve();
+  entries.forEach(function(entry){
+    chain = chain.then(function(){
+      return entry.blob.arrayBuffer().then(function(buf){
+        var data = new Uint8Array(buf);
+        var name = enc.encode(entry.name);
+        var crc = crc32(data);
+        var head = new DataView(new ArrayBuffer(30));
+        head.setUint32(0, 0x04034b50, true);
+        head.setUint16(4, 20, true);            // version needed
+        head.setUint16(6, 0x0800, true);        // UTF-8 파일명
+        head.setUint16(8, 0, true);             // store
+        head.setUint16(10, dosTime, true);
+        head.setUint16(12, dosDate, true);
+        head.setUint32(14, crc, true);
+        head.setUint32(18, data.length, true);
+        head.setUint32(22, data.length, true);
+        head.setUint16(26, name.length, true);
+        parts.push(new Uint8Array(head.buffer), name, data);
+        var cen = new DataView(new ArrayBuffer(46));
+        cen.setUint32(0, 0x02014b50, true);
+        cen.setUint16(4, 20, true);
+        cen.setUint16(6, 20, true);
+        cen.setUint16(8, 0x0800, true);
+        cen.setUint16(10, 0, true);
+        cen.setUint16(12, dosTime, true);
+        cen.setUint16(14, dosDate, true);
+        cen.setUint32(16, crc, true);
+        cen.setUint32(20, data.length, true);
+        cen.setUint32(24, data.length, true);
+        cen.setUint16(28, name.length, true);
+        cen.setUint32(42, offset, true);
+        central.push(new Uint8Array(cen.buffer), name);
+        offset += 30 + name.length + data.length;
+      });
+    });
+  });
+  return chain.then(function(){
+    var centralSize = central.reduce(function(a, p){ return a + p.length; }, 0);
+    var end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(8, entries.length, true);
+    end.setUint16(10, entries.length, true);
+    end.setUint32(12, centralSize, true);
+    end.setUint32(16, offset, true);
+    return new Blob(parts.concat(central, [new Uint8Array(end.buffer)]),
+      { type:"application/zip" });
+  });
+}
+function zipEntryName(item, used){
+  var dir = "";
+  if (item.path && item.path.indexOf("/") !== -1)
+    dir = item.path.slice(0, item.path.lastIndexOf("/") + 1);
+  var name = dir + outName(item);
+  if (used[name]){
+    var dot = name.lastIndexOf("."), i = 2, candidate;
+    do { candidate = name.slice(0, dot) + "-" + i + name.slice(dot); i++; }
+    while (used[candidate]);
+    name = candidate;
+  }
+  used[name] = true;
+  return name;
+}
+function zipFileName(items){
+  /* 폴더째 가져왔으면 폴더 이름을 ZIP 이름에 남긴다 */
+  var root;
+  items.forEach(function(item){
+    var seg = item.path && item.path.indexOf("/") !== -1
+      ? item.path.split("/")[0] : null;
+    if (root === undefined) root = seg;
+    else if (root !== seg) root = "";
+  });
+  if (root) return root + "-pilgam.zip";
+  var now = new Date(), pad = function(n){ return ("0" + n).slice(-2); };
+  return "pilgam-" + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) +
+    "-" + pad(now.getHours()) + pad(now.getMinutes()) + ".zip";
+}
+function downloadAll(btn){
+  if (state.busy || state.items.length < 2) return;
+  if (guardProSave("all")) return;
+  state.busy = true;
+  btn.disabled = true;
+  $("downloadBtn").disabled = true;
+  var items = state.items.slice();
+  var mime = state.format === "png" ? "image/png" : "image/jpeg";
+  var entries = [], used = {}, failed = 0;
+  var chain = Promise.resolve();
+  items.forEach(function(item, i){
+    chain = chain.then(function(){
+      btn.textContent = t("convertingPct", Math.round(i / items.length * 100));
+      return processToCanvas(item, function(pr){
+        btn.textContent = t("convertingPct",
+          Math.round((i + pr) / items.length * 100));
+      }).then(function(canvas){
+        return canvasToBlob(canvas, mime);
+      }).then(function(blob){
+        if (blob) entries.push({ name:zipEntryName(item, used), blob:blob });
+        else failed++;
+      }).catch(function(){ failed++; });
+    });
+  });
+  function done(){
+    state.busy = false;
+    btn.disabled = false;
+    $("downloadBtn").disabled = false;
+    updateBatchBtn();
+  }
+  chain.then(function(){
+    if (!entries.length) throw new Error("empty");
+    btn.textContent = t("convertingPct", 100);
+    return makeZip(entries);
+  }).then(function(zip){
+    return saveBlob(zip, zipFileName(items), "application/zip", true);
+  }).then(function(result){
+    done();
+    if (result === "cancelled") return;
+    document.body.classList.add("has-saved");
+    toast(failed ? t("batchPartial", entries.length, failed)
+                 : t("batchDone", entries.length));
+  }).catch(function(){
+    done();
+    toast(t("batchFail"));
+  });
+}
 
 /* ================= 카메라 촬영 =================
    웹캠·내장 카메라 미리보기에 선택한 프리셋을 실시간 적용하고,
@@ -4303,9 +4772,11 @@ document.addEventListener("keydown", function(e){
 window.addEventListener("pagehide", function(){ if (cam.stream) stopCamera(); });
 
 /* ================= 이벤트 ================= */
-var fileInput = $("fileInput");
+var fileInput = $("fileInput"), folderInput = $("folderInput");
 $("pickBtn").addEventListener("click", function(e){ e.stopPropagation(); fileInput.click(); });
 $("sampleBtn").addEventListener("click", function(e){ e.stopPropagation(); makeSample(); });
+$("folderBtn").addEventListener("click", function(e){ e.stopPropagation(); folderInput.click(); });
+$("folderBtn2").addEventListener("click", function(){ folderInput.click(); });
 $("addBtn").addEventListener("click", function(){ fileInput.click(); });
 $("dropzone").addEventListener("click", function(){ fileInput.click(); });
 $("dropzone").addEventListener("keydown", function(e){
@@ -4314,6 +4785,10 @@ $("dropzone").addEventListener("keydown", function(e){
 fileInput.addEventListener("change", function(){
   if (fileInput.files.length) addFiles(fileInput.files);
   fileInput.value = "";
+});
+folderInput.addEventListener("change", function(){
+  if (folderInput.files.length) addFiles(folderInput.files);
+  folderInput.value = "";
 });
 
 /* 파일 끌어오기: 파일일 때만 화면 전체에 안내를 띄우고, 장수·이미지 여부를 미리 보여 준다.
@@ -4361,11 +4836,50 @@ window.addEventListener("dragover", function(e){
   e.preventDefault();
   e.dataTransfer.dropEffect = $("dropOverlay").classList.contains("invalid") ? "none" : "copy";
 });
+/* 끌어다 놓은 폴더를 재귀 탐색해 안의 사진을 전부 모은다(하위 폴더 포함).
+   경로는 보존해 전체 변환 ZIP 안 폴더 구조와 맞춘다. */
+function collectDropFiles(dt){
+  var items = dt ? Array.prototype.slice.call(dt.items || []) : [];
+  var entries = items.filter(function(it){ return it.kind === "file"; })
+    .map(function(it){ return it.webkitGetAsEntry && it.webkitGetAsEntry(); })
+    .filter(Boolean);
+  if (!entries.length || !entries.some(function(e){ return e.isDirectory; })){
+    return Promise.resolve(Array.prototype.map.call(dt.files || [], function(f){
+      return { file:f, path:f.webkitRelativePath || "" };
+    }));
+  }
+  var out = [];
+  function walk(entry, path){
+    return new Promise(function(resolve){
+      if (entry.isFile){
+        entry.file(function(f){ out.push({ file:f, path:path + f.name }); resolve(); },
+                   function(){ resolve(); });
+      } else if (entry.isDirectory){
+        var reader = entry.createReader();
+        (function read(){
+          reader.readEntries(function(list){
+            if (!list.length){ resolve(); return; }
+            var chain = Promise.resolve();
+            Array.prototype.forEach.call(list, function(child){
+              chain = chain.then(function(){ return walk(child, path + entry.name + "/"); });
+            });
+            chain.then(read);
+          }, function(){ resolve(); });
+        })();
+      } else resolve();
+    });
+  }
+  var chain = Promise.resolve();
+  entries.forEach(function(e){
+    chain = chain.then(function(){ return walk(e, ""); });
+  });
+  return chain.then(function(){ return out; });
+}
 window.addEventListener("drop", function(e){
   if (!dragHasFiles(e)) return;
   e.preventDefault(); dragDepth = 0;
   hideDropOverlay(true);
-  if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+  if (e.dataTransfer) collectDropFiles(e.dataTransfer).then(addFiles);
 });
 document.addEventListener("paste", function(e){
   var files = [];
@@ -4469,6 +4983,8 @@ $("resetBtn").addEventListener("click", function(){
   $("vignette").value = p.vignette; $("vignetteVal").textContent = p.vignette;
   $("letterbox").checked = true;
   $("letterboxRow").hidden = true;
+  state.mono = false;
+  $("monoToggle").checked = false;
   state.filterTab = "camera";
   renderTabs();
   renderPresets();
@@ -4495,11 +5011,42 @@ $("downloadBtn").addEventListener("click", function(){
   if (!item || state.busy) return;
   if (guardProSave("one")) return;
   state.busy = true;
+  $("batchBtn").disabled = true;
   downloadOne(item, this, true).then(function(result){
     state.busy = false;
+    $("batchBtn").disabled = false;
     if (result === "cancelled") return;
     document.body.classList.add("has-saved"); toast(t("saved"));
   });
+});
+$("batchBtn").addEventListener("click", function(){ downloadAll(this); });
+
+/* 저장 옵션: 최대 화소 칩/숫자, 흑백, 저작권 표시 */
+$("mpChips").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-mp]");
+  if (b) setMaxMP(+b.dataset.mp);
+});
+$("mpInput").addEventListener("input", function(){
+  var v = parseFloat(this.value);
+  if (!isFinite(v) || v <= 0) setMaxMP(0, true);
+  else setMaxMP(lang === "en" ? v : v / 100, true);
+});
+$("mpInput").addEventListener("change", function(){ syncMpUI(); });
+$("monoToggle").addEventListener("change", function(){
+  state.mono = this.checked;
+  scheduleRender();
+});
+$("copyrightToggle").addEventListener("change", function(){
+  state.copyright = this.checked;
+  $("copyrightText").hidden = !this.checked;
+  if (this.checked) $("copyrightText").focus({ preventScroll:true });
+  scheduleRender();
+});
+var copyrightTimer = null;
+$("copyrightText").addEventListener("input", function(){
+  state.copyrightText = this.value;
+  clearTimeout(copyrightTimer);
+  copyrightTimer = setTimeout(scheduleRender, 250);
 });
 /* 설정 보존: 조절값은 이미 실시간으로 적용돼 있으니, 그대로 둔 채
    더 조절 시트를 닫아 조절을 완료한 느낌으로 마무리한다(파일 저장은 하지 않는다).
