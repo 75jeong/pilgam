@@ -1351,6 +1351,29 @@
   .filter-dock .rec-bar{margin:0 0 18px;gap:8px 10px;}
   .filter-dock .rec-text{flex:1 1 0;font-size:13.5px;color:var(--ink);}
   .filter-dock .rec-chips{flex-basis:100%;}
+  /* 첫 화면 드롭존: 버튼 없이 상자 전체가 누르는 곳, 배경에 필름 톤 예시 사진 */
+  .dropzone{position:relative;overflow:hidden;isolation:isolate;}
+  .drop-bg{
+    position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;
+    opacity:0;transform:scale(1.04);transition:opacity .6s ease,transform 1.2s ease;
+  }
+  .drop-bg.ready{opacity:1;transform:scale(1);}
+  .drop-bg::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse at center,rgba(8,9,8,.66) 0%,rgba(8,9,8,.74) 60%,rgba(8,9,8,.86) 100%);
+    transition:background .2s;
+  }
+  .dropzone:hover .drop-bg::after,.dropzone.drag .drop-bg::after{
+    background:radial-gradient(ellipse at center,rgba(8,9,8,.54) 0%,rgba(8,9,8,.64) 60%,rgba(8,9,8,.8) 100%);
+  }
+  .dropzone .big{text-shadow:0 2px 18px rgba(0,0,0,.45);}
+  .dropzone .small{color:rgba(242,242,237,.82);text-shadow:0 1px 10px rgba(0,0,0,.5);}
+  .dropzone .drop-sample{color:rgba(242,242,237,.78);}
+  .drop-actions[hidden]{display:none!important;}
+  .drop-credit{
+    position:absolute;right:14px;bottom:12px;font-size:11px;font-weight:500;letter-spacing:.01em;
+    color:rgba(242,242,237,.6);pointer-events:none;
+  }
 </style>
 <script data-goatcounter="https://pilgam.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -1386,10 +1409,13 @@
       <!-- 메인 박스: 초기 버전의 드롭존. 스타일 메뉴(필터·강도·더 조절·저장)는
            사진이 들어온 뒤에야 나타난다. -->
       <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="사진 업로드">
+        <!-- 배경: 샘플 사진에 필름 톤(클래식 크롬)을 입힌 예시 — buildDropBg가 채운다 -->
+        <div class="drop-bg" id="dropBg" aria-hidden="true"></div>
+        <span class="drop-credit" aria-hidden="true">Photo by Guus Baggermans / Unsplash</span>
         <div class="drop-main">
         <div class="big" id="dropBig">사진을 끌어다 놓으세요</div>
         <div class="small" id="dropSmall">바로 필름 톤으로 바꿔드려요. 클릭해서 고르거나 복사한 이미지를 붙여넣어도 돼요. 여러 장도 한 번에 돼요. 처리는 이 기기 안에서만 이뤄져요.</div>
-        <div class="drop-actions">
+        <div class="drop-actions" hidden>
           <button class="btn choice-btn" id="pickBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 17 4.5-4.5 3 3L16 12l3 3"/></svg>
             <span id="pickBtnLab">사진 선택</span>
@@ -1961,7 +1987,7 @@ var STRINGS = {
     dropOverlay:"놓으면 바로 필름 톤으로 바꿔드려요", dropAdd:"놓으면 사진이 추가돼요", dropCount:function(n){ return "사진 " + n + "장"; }, dropInvalid:"이미지 파일만 놓을 수 있어요", photoSection:"사진", uploadLabel:"사진 업로드",
     dropBig:"사진을 끌어다 놓으세요",
     dropBigTouch:"사진 한 장, 필름 감성으로",
-    dropSmallTouch:"사진을 고르거나 바로 찍으면 필름 톤으로 바꿔드려요. 여러 장도 한 번에 돼요. 처리는 이 기기 안에서만 이뤄져요.",
+    dropSmallTouch:"여기를 눌러 사진을 고르면 바로 필름 톤으로 바꿔드려요. 여러 장도 한 번에 돼요. 처리는 이 기기 안에서만 이뤄져요.",
     ob1pTouch:"사진을 고르거나 '사진 찍기'로 바로 찍으면 즉시 변환돼요. 여러 장도 한꺼번에 고를 수 있어요.",
     dropSmall:"바로 필름 톤으로 바꿔드려요. 클릭해서 고르거나 복사한 이미지를 붙여넣어도 돼요. 여러 장도 한 번에 돼요. 처리는 이 기기 안에서만 이뤄져요.",
     pick:"사진 선택", sampleTry:"사진 없이 샘플로 체험하기", origAlt:"원본 사진", original:"원본",
@@ -2040,7 +2066,7 @@ var STRINGS = {
     dropOverlay:"Drop to give it a film look", dropAdd:"Drop to add photos", dropCount:function(n){ return n === 1 ? "1 photo" : n + " photos"; }, dropInvalid:"Only image files can be dropped", photoSection:"Photo", uploadLabel:"Upload photo",
     dropBig:"Drop your photo here",
     dropBigTouch:"One photo, a film look",
-    dropSmallTouch:"Choose a photo or take one and we will give it a film look right away. Multiple photos work too. Everything is processed on this device.",
+    dropSmallTouch:"Tap here to choose a photo and we will give it a film look right away. Multiple photos work too. Everything is processed on this device.",
     ob1pTouch:"Choose a photo or shoot one with 'Take a photo' and it is converted right away. You can pick several at once.",
     dropSmall:"We will give it a film look right away. Click to choose, or paste a copied image. Multiple photos work too. Everything is processed on this device.",
     pick:"Choose photo", sampleTry:"Try the sample without a photo", origAlt:"Original photo", original:"Original",
@@ -2119,7 +2145,7 @@ var STRINGS = {
     dropOverlay:"ドロップするとすぐフィルム調に", dropAdd:"ドロップで写真を追加", dropCount:function(n){ return "写真" + n + "枚"; }, dropInvalid:"画像ファイルのみドロップできます", photoSection:"写真", uploadLabel:"写真をアップロード",
     dropBig:"写真をここにドロップ",
     dropBigTouch:"写真一枚を、フィルムの雰囲気に",
-    dropSmallTouch:"写真を選ぶか撮るだけで、すぐにフィルム調に変換します。複数枚まとめてもOKです。処理はこの端末の中だけで行われます。",
+    dropSmallTouch:"ここをタップして写真を選ぶと、すぐにフィルム調に変換します。複数枚まとめてもOKです。処理はこの端末の中だけで行われます。",
     ob1pTouch:"写真を選ぶか「写真を撮る」で撮影すると、すぐに変換されます。複数枚まとめて選べます。",
     dropSmall:"すぐにフィルム調に変換します。クリックして選んだり、コピーした画像を貼り付けたりもできます。複数枚まとめてもOKです。処理はこの端末の中だけで行われます。",
     pick:"写真を選ぶ", sampleTry:"写真なしでサンプルを試す", origAlt:"元の写真", original:"元画像",
@@ -3501,6 +3527,26 @@ function renderPresets(){
   /* 오버레이 스트립은 다시 그릴 때마다 스크롤이 초기화되므로 선택 위치로 되돌린다 */
   scrollActivePreset();
 }
+/* 첫 화면 배경: 샘플 사진에 클래식 크롬을 입혀 '이렇게 바뀐다'를 미리 보여 준다 */
+function buildDropBg(){
+  var p = presetById("chrome");
+  if (!p) return;
+  loadImage(SAMPLE_SRC).then(function(img){
+    var W = Math.min(1400, img.naturalWidth), H = Math.round(W * img.naturalHeight / img.naturalWidth);
+    var c = document.createElement("canvas"); c.width = W; c.height = H;
+    var ctx = c.getContext("2d", { willReadFrequently:true });
+    ctx.drawImage(img, 0, 0, W, H);
+    var data = ctx.getImageData(0, 0, W, H);
+    var opts = { intensity:85, grain:p.grain, bright:0, vignette:p.vignette, letterbox:false };
+    return grade(data, p, opts).then(function(){
+      ctx.putImageData(data, 0, 0);
+      finish(c, p, opts);
+      var bg = $("dropBg");
+      bg.style.backgroundImage = "url(" + c.toDataURL("image/jpeg", .85) + ")";
+      bg.classList.add("ready");
+    });
+  }).catch(function(){ /* 실패하면 원래의 어두운 배경 그대로 */ });
+}
 function buildPresetThumbs(){
   loadImage(SAMPLE_SRC).then(function(img){
     var chain = Promise.resolve();
@@ -4382,6 +4428,7 @@ $("updateClose").addEventListener("click", function(){
 
 applyLanguage(lang);
 buildPresetThumbs();
+buildDropBg();
 checkForUpdate();
 /* 첫 화면은 선택 박스만 — 안내는 도움말(?)에서 연다 */
 </script>
