@@ -18,9 +18,7 @@ jobs:
         with:
           node-version: 20
       - name: Decode app icon
-        run: |
-          mkdir -p build
-          base64 -d desktop/icon.png.b64 > build/icon.png
+        run: node -e "const fs=require('fs');fs.mkdirSync('build',{recursive:true});fs.writeFileSync('build/icon.png',Buffer.from(fs.readFileSync('desktop/icon.png.b64','utf8').replace(/\s/g,''),'base64'))"
       - run: npm install --no-audit --no-fund
       - name: Build macOS dmg + zip (universal, unsigned)
         env:
@@ -45,9 +43,7 @@ jobs:
           node-version: 20
       - name: Decode app icon
         shell: bash
-        run: |
-          mkdir -p build
-          base64 -d desktop/icon.png.b64 > build/icon.png
+        run: node -e "const fs=require('fs');fs.mkdirSync('build',{recursive:true});fs.writeFileSync('build/icon.png',Buffer.from(fs.readFileSync('desktop/icon.png.b64','utf8').replace(/\s/g,''),'base64'))"
       - run: npm install --no-audit --no-fund
       - name: Build Windows NSIS installer (x64, unsigned)
         run: npx electron-builder --win nsis --x64 --publish never
