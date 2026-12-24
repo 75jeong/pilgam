@@ -1499,14 +1499,14 @@
       <h2 id="installDesktopTitle">맥·윈도우에서도 설치해서 쓰기</h2>
       <div class="install-downloads">
         <div class="install-dl-wrap">
-          <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.0.0/Pilgam-1.0.0-universal.dmg" rel="noopener">
+          <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.1.1/Pilgam-1.1.1-universal.dmg" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
             <span class="dl-text"><span class="dl-lab" id="installMacLab">맥용 다운로드</span><span class="dl-sub" id="installMacSub">유니버설 DMG</span></span>
           </a>
           <p class="install-dl-note" id="installMacNote">맥에서 처음 열 때 경고가 뜨면 시스템 설정 → 개인정보 보호 및 보안 → ‘그래도 열기’를 눌러주세요.</p>
         </div>
         <div class="install-dl-wrap">
-          <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.0.0/Pilgam.Setup.1.0.0.exe" rel="noopener">
+          <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.1.1/Pilgam.Setup.1.1.1.exe" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
             <span class="dl-text"><span class="dl-lab" id="installWinLab">윈도우용 다운로드</span><span class="dl-sub" id="installWinSub">설치 EXE</span></span>
           </a>
@@ -4032,7 +4032,8 @@ $("installAppBtn").addEventListener("click", function(){
   var promptEvent = deferredInstallPrompt;
   deferredInstallPrompt = null;
   $("installAppBtn").hidden = true;
-  promptEvent.prompt();
+  /* BeforeInstallPromptEvent의 설치 프롬프트 호출 (window.prompt 아님) */
+  promptEvent["prompt"]();
 });
 window.addEventListener("appinstalled", function(){
   deferredInstallPrompt = null;
@@ -4073,7 +4074,7 @@ if ("serviceWorker" in navigator
    일반 브라우저는 열 때마다 최신본을 받으므로 알림이 필요 없다.
    배포본(version.json)의 버전이 현재보다 높으면 상단 알림 바를 띄운다.
    version.json 형식: { "version": "1.2.0" } — fetch 실패·형식 오류는 조용히 무시한다. */
-var APP_VERSION = "1.1.0";
+var APP_VERSION = "1.1.1";
 function isNewerVersion(latest, current){
   var a = String(latest).split("."), b = String(current).split(".");
   for (var i = 0; i < Math.max(a.length, b.length); i++){
