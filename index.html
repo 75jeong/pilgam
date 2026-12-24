@@ -25,7 +25,7 @@
     document.documentElement.classList.add("installed-app");
 })();
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c0b'/%3E%3Cg fill='%23f7f1e3'%3E%3Crect x='12' y='16' width='30' height='7'/%3E%3Crect x='14' y='16' width='7' height='33'/%3E%3Crect x='33' y='16' width='7' height='33'/%3E%3Crect x='14' y='31' width='26' height='6'/%3E%3C/g%3E%3Ccircle cx='51' cy='15' r='7' fill='%23e60023'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c0b'/%3E%3Cg fill='%23f7f1e3'%3E%3Crect x='12' y='16' width='30' height='7'/%3E%3Crect x='14' y='16' width='7' height='33'/%3E%3Crect x='33' y='16' width='7' height='33'/%3E%3Crect x='14' y='31' width='26' height='6'/%3E%3C/g%3E%3Ccircle cx='51' cy='15' r='7' fill='%23d22630'/%3E%3C/svg%3E" />
 <title>필갬 Pilgam — 사진 한 장, 필름 감성으로</title>
 <meta name="description" content="사진을 올리면 필름 카메라·국가별 빛·음식 감성으로 자동 변환. 모든 처리는 기기 안에서만.">
 <meta property="og:type" content="website">
@@ -54,7 +54,12 @@
   :root{
     color-scheme:dark;
     --bg:#0b0c0b; --ink:#f2f2ed; --sub:#a6a8a2; --line:#272927;
-    --accent:#e8853a; --accent-ink:#1e0f04; /* 레트로 필름 상자 주황 */ --stage:#050606;
+    --accent:#c1272d; --accent-ink:#fff9f5; /* 라이카 레드 — 채도를 낮춘 깊은 레드(오류 버튼처럼 보이지 않게), 흰 글자 대비 확보 */
+    --accent-on-dark:#e0605f; /* 어두운 배경 위 작은 글자·아이콘용 한 톤 밝은 레드 */ --stage:#050606;
+    /* 주요 버튼: 은색 메탈(라이카 실버 바디) — 레드는 포인트로만 남긴다 */
+    --metal:linear-gradient(180deg,#f7f8f8 0%,#e4e6e6 38%,#c7caca 54%,#dde0e0 100%);
+    --metal-ink:#191a1b;
+    --metal-shadow:0 8px 22px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.22);
     --chip:#161817; --chip-line:#2b2d2b;
     --track:color-mix(in srgb,var(--sub) 38%,var(--line));
     /* 그림자는 컨테이너 여백(좌우 패딩·패널 간격) 안에서 잦아들 만큼만 — 패널/화면 끝에 잘리지 않게 */
@@ -99,7 +104,7 @@
   }
   .logo .logo-dot{
     position:absolute;top:.02em;right:0;
-    width:.30em;height:.30em;border-radius:50%;background:#e60023;
+    width:.30em;height:.30em;border-radius:50%;background:#d22630;
   }
   header h1.logo{font-size:27px;}
   header h1.logo.latin{font-size:23px;letter-spacing:.03em;padding-top:2px;}
@@ -112,11 +117,11 @@
   .btn:active{transform:scale(.97);}
   /* 저장 = 화면에서 가장 강한 primary: 채운 액센트 + 큰 터치 타깃 + 그림자로 위계를 분명히 */
   .btn-primary{
-    background:var(--accent);color:var(--accent-ink);min-width:96px;min-height:52px;
+    background:var(--metal);color:var(--metal-ink);min-width:96px;min-height:52px;
     padding:13px 28px;font-size:15.5px;font-weight:800;letter-spacing:-.01em;
-    box-shadow:0 8px 22px rgba(232,133,58,.28),inset 0 1px 0 rgba(255,255,255,.35);
+    box-shadow:var(--metal-shadow);
   }
-  .btn-primary:hover:not(:disabled){filter:brightness(1.06);}
+  .btn-primary:hover:not(:disabled){filter:brightness(1.04);}
   .btn-primary:disabled{background:var(--chip);color:var(--sub);box-shadow:inset 0 0 0 1px var(--line);cursor:default;}
   .btn-ghost{background:var(--chip);color:var(--ink);border:1px solid #3a3d3a;padding:9px 16px;font-size:13.5px;font-weight:700;}
   .btn-ghost.on{background:var(--ink);color:var(--bg);border-color:var(--ink);}
@@ -151,8 +156,8 @@
   }
   .btn-toggle.on .toggle-track{background:var(--accent);}
   .btn-toggle.on .toggle-knob{transform:translateX(16px);}
-  .btn-toggle.on .toggle-state{color:var(--accent);}
-  .btn-light{background:#f2f2ee;color:#161716;}
+  .btn-toggle.on .toggle-state{color:var(--accent-on-dark);}
+  .btn-light{background:var(--metal);color:var(--metal-ink);box-shadow:var(--metal-shadow);}
   .btn-text{background:none;border:0;color:var(--sub);font-size:13px;cursor:pointer;padding:8px 6px;text-decoration:underline;text-underline-offset:3px;}
 
   /* ---------- photo stage ---------- */
@@ -189,14 +194,14 @@
     font-size:15.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
   }
   .choice-btn svg{width:20px;height:20px;flex:none;}
-  #pickBtn{background:#f2f2ee;color:#161716;box-shadow:0 8px 22px rgba(0,0,0,.35);}
+  #pickBtn{background:var(--metal);color:var(--metal-ink);box-shadow:var(--metal-shadow);}
   #pickBtn:hover{filter:brightness(1.04);}
   #cameraBtn{
     background:color-mix(in srgb,var(--accent) 17%,#151716);color:var(--ink);
     border:1.5px solid color-mix(in srgb,var(--accent) 65%,var(--line));
     box-shadow:0 8px 22px rgba(0,0,0,.35);
   }
-  #cameraBtn svg{color:var(--accent);}
+  #cameraBtn svg{color:var(--accent-on-dark);}
   #cameraBtn:hover{border-color:var(--accent);color:#fff;}
   .drop-sample{margin-top:2px;}
   /* 사진이 들어오기 전에는 스타일 메뉴 전체를 숨긴다(단계형 흐름) */
@@ -300,7 +305,7 @@
     background:color-mix(in srgb,var(--accent) 17%,#151716);
   }
   .btn-input:hover{border-color:var(--accent);color:#fff;}
-  .btn-input svg{width:18px;height:18px;flex:none;color:var(--accent);}
+  .btn-input svg{width:18px;height:18px;flex:none;color:var(--accent-on-dark);}
   #thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
   #thumbs:empty{display:none;}
   .thumb{position:relative;width:56px;height:56px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:#222;}
@@ -544,7 +549,7 @@
     color:var(--ink);font-size:13.5px;font-weight:700;letter-spacing:-.01em;
     padding:8px 4px;text-align:left;text-decoration:none;
   }
-  .update-main svg{width:15px;height:15px;flex:none;color:var(--accent);}
+  .update-main svg{width:15px;height:15px;flex:none;color:var(--accent-on-dark);}
   .update-main:hover{color:#fff;}
   .update-close{
     appearance:none;border:0;background:transparent;color:var(--sub);cursor:pointer;flex:none;
@@ -1093,12 +1098,12 @@
   .install-app-btn{
     appearance:none;border:0;cursor:pointer;margin-top:16px;
     display:inline-flex;align-items:center;gap:8px;
-    background:var(--accent);color:var(--accent-ink);
+    background:var(--metal);color:var(--metal-ink);
     padding:11px 22px;border-radius:999px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;
-    box-shadow:0 8px 22px rgba(232,133,58,.25);
+    box-shadow:var(--metal-shadow);
     transition:transform .08s,filter .15s;
   }
-  .install-app-btn:hover{filter:brightness(1.06);}
+  .install-app-btn:hover{filter:brightness(1.04);}
   .install-app-btn:active{transform:scale(.97);}
   .install-app-btn svg{width:17px;height:17px;flex:none;}
   .install-downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;}
@@ -1113,7 +1118,7 @@
   .install-dl:hover{border-color:var(--accent);}
   .install-dl:active{transform:scale(.97);}
   .install-dl:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-  .install-dl svg{width:18px;height:18px;color:var(--accent);flex:none;}
+  .install-dl svg{width:18px;height:18px;color:var(--accent-on-dark);flex:none;}
   .install-dl .dl-text{display:flex;flex-direction:column;gap:1px;text-align:left;}
   .install-dl .dl-lab{font-size:14.5px;font-weight:700;letter-spacing:-.01em;line-height:1.25;}
   .install-dl .dl-sub{font-size:11.5px;color:var(--sub);line-height:1.25;}
@@ -1278,7 +1283,7 @@
   #dropOverlay.show .drop-card{transform:scale(1);}
   #dropOverlay .drop-icon{
     width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    background:var(--accent);color:var(--accent-ink,#0b0c0b);
+    background:var(--metal);color:var(--metal-ink);
     box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent);
     animation:dropPulse 1.4s ease-out infinite;
   }
@@ -4584,7 +4589,7 @@ if ("serviceWorker" in navigator
    (같거나 낮으면 숨긴 채로 둔다), 본문 링크는 GitHub 페이지가 아니라
    OS에 맞는 최신 설치 파일을 바로 다운로드한다.
    version.json 형식: { "version": "1.2.0" } — fetch 실패·형식 오류는 조용히 무시한다. */
-var APP_VERSION = "1.2.0";
+var APP_VERSION = "1.2.1";
 function normalizeVersion(v){
   return String(v == null ? "" : v).trim().replace(/^v/i, "");
 }
