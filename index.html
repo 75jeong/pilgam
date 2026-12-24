@@ -1424,7 +1424,7 @@
         <span class="drop-credit" aria-hidden="true">Photo by Guus Baggermans / Unsplash</span>
         <div class="drop-main">
         <div class="big" id="dropBig">사진을 끌어다 놓으세요</div>
-        <div class="small" id="dropSmall">바로 필름 톤으로 바꿔드려요. 클릭해서 고르거나 복사한 이미지를 붙여넣어도 돼요. 여러 장도 한 번에 돼요. 처리는 이 기기 안에서만 이뤄져요.</div>
+        <div class="small" id="dropSmall">바로 필름 톤으로 바꿔드려요.</div>
         <div class="drop-actions" hidden>
           <button class="btn choice-btn" id="pickBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 17 4.5-4.5 3 3L16 12l3 3"/></svg>
@@ -2014,9 +2014,9 @@ var STRINGS = {
     dropOverlay:"놓으면 바로 필름 톤으로 바꿔드려요", dropAdd:"놓으면 사진이 추가돼요", dropCount:function(n){ return "사진 " + n + "장"; }, dropInvalid:"이미지 파일만 놓을 수 있어요", photoSection:"사진", uploadLabel:"사진 업로드",
     dropBig:"사진을 끌어다 놓으세요",
     dropBigTouch:"사진 한 장, 필름 감성으로",
-    dropSmallTouch:"여기를 눌러 사진을 고르면 바로 필름 톤으로 바꿔드려요. 여러 장도 한 번에 돼요. 처리는 이 기기 안에서만 이뤄져요.",
+    dropSmallTouch:"여기를 눌러 사진을 고르면 바로 필름 톤으로 바꿔드려요.",
     ob1pTouch:"사진을 고르거나 '사진 찍기'로 바로 찍으면 즉시 변환돼요. 여러 장도 한꺼번에 고를 수 있어요.",
-    dropSmall:"바로 필름 톤으로 바꿔드려요. 클릭해서 고르거나 복사한 이미지를 붙여넣어도 돼요. 여러 장도 한 번에 돼요. 처리는 이 기기 안에서만 이뤄져요.",
+    dropSmall:"바로 필름 톤으로 바꿔드려요.",
     pick:"사진 선택", sampleTry:"사진 없이 샘플로 체험하기", origAlt:"원본 사진", original:"원본",
     compare:"전후 비교", hold:"원본 보기", addPhoto:"사진 추가", addShort:"추가", camShort:"카메라", back:"뒤로가기", compareShort:"전후", holdShort:"원본", adjust:"조절", pickStyleHint:"스타일을 고르면 저장할 수 있어요", presetRowLabel:"필름 프리셋", tabCamera:"카메라", tabCountry:"국가별", tabFood:"음식", tabPro:"프로", filterTabsLabel:"필터 그룹",
     viewGroup:"보기", inputGroup:"사진 가져오기",
@@ -2093,9 +2093,9 @@ var STRINGS = {
     dropOverlay:"Drop to give it a film look", dropAdd:"Drop to add photos", dropCount:function(n){ return n === 1 ? "1 photo" : n + " photos"; }, dropInvalid:"Only image files can be dropped", photoSection:"Photo", uploadLabel:"Upload photo",
     dropBig:"Drop your photo here",
     dropBigTouch:"One photo, a film look",
-    dropSmallTouch:"Tap here to choose a photo and we will give it a film look right away. Multiple photos work too. Everything is processed on this device.",
+    dropSmallTouch:"Tap here to choose a photo and we will give it a film look right away.",
     ob1pTouch:"Choose a photo or shoot one with 'Take a photo' and it is converted right away. You can pick several at once.",
-    dropSmall:"We will give it a film look right away. Click to choose, or paste a copied image. Multiple photos work too. Everything is processed on this device.",
+    dropSmall:"We will give it a film look right away.",
     pick:"Choose photo", sampleTry:"Try the sample without a photo", origAlt:"Original photo", original:"Original",
     compare:"Before / after", hold:"Original", addPhoto:"Add photo", addShort:"Add", camShort:"Camera", back:"Back", compareShort:"Compare", holdShort:"Original", adjust:"Adjust", pickStyleHint:"Pick a style to save", presetRowLabel:"Film presets", tabCamera:"Camera", tabCountry:"Countries", tabFood:"Food", tabPro:"Pro", filterTabsLabel:"Filter group",
     viewGroup:"View", inputGroup:"Add photos",
@@ -2172,9 +2172,9 @@ var STRINGS = {
     dropOverlay:"ドロップするとすぐフィルム調に", dropAdd:"ドロップで写真を追加", dropCount:function(n){ return "写真" + n + "枚"; }, dropInvalid:"画像ファイルのみドロップできます", photoSection:"写真", uploadLabel:"写真をアップロード",
     dropBig:"写真をここにドロップ",
     dropBigTouch:"写真一枚を、フィルムの雰囲気に",
-    dropSmallTouch:"ここをタップして写真を選ぶと、すぐにフィルム調に変換します。複数枚まとめてもOKです。処理はこの端末の中だけで行われます。",
+    dropSmallTouch:"ここをタップして写真を選ぶと、すぐにフィルム調に変換します。",
     ob1pTouch:"写真を選ぶか「写真を撮る」で撮影すると、すぐに変換されます。複数枚まとめて選べます。",
-    dropSmall:"すぐにフィルム調に変換します。クリックして選んだり、コピーした画像を貼り付けたりもできます。複数枚まとめてもOKです。処理はこの端末の中だけで行われます。",
+    dropSmall:"すぐにフィルム調に変換します。",
     pick:"写真を選ぶ", sampleTry:"写真なしでサンプルを試す", origAlt:"元の写真", original:"元画像",
     compare:"前後比較", hold:"元画像を見る", addPhoto:"写真を追加", addShort:"追加", camShort:"カメラ", back:"戻る", compareShort:"前後", holdShort:"元画像", adjust:"調整", pickStyleHint:"スタイルを選ぶと保存できます", presetRowLabel:"フィルムプリセット", tabCamera:"カメラ", tabCountry:"国別", tabFood:"フード", tabPro:"プロ", filterTabsLabel:"フィルターグループ",
     viewGroup:"表示", inputGroup:"写真を追加",
