@@ -1370,6 +1370,10 @@
   .dropzone .small{color:rgba(242,242,237,.82);text-shadow:0 1px 10px rgba(0,0,0,.5);}
   .dropzone .drop-sample{color:rgba(242,242,237,.78);}
   .drop-actions[hidden]{display:none!important;}
+  /* 외곽선은 점선 — '여기에 놓는 곳'임을 알린다. 마우스를 올리거나 끌어오면 강조색으로 */
+  .dropzone{border:2px dashed rgba(242,242,237,.42);transition:border-color .15s,box-shadow .15s;}
+  .dropzone:hover{border-color:rgba(242,242,237,.6);}
+  .dropzone.drag{border-color:var(--accent);}
   .drop-credit{
     position:absolute;right:14px;bottom:12px;font-size:11px;font-weight:500;letter-spacing:.01em;
     color:rgba(242,242,237,.6);pointer-events:none;
