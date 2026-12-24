@@ -202,6 +202,18 @@
   }
   .drop-install-row b{color:var(--ink);font-weight:700;text-align:right;white-space:nowrap;}
   html[lang="ko"] .drop-install{word-break:keep-all;}
+  /* 넓은 화면(PC·태블릿): 제목은 왼쪽 끝, 아이폰/안드로이드 안내는 오른쪽 끝에 두고
+     양쪽 모두 왼쪽 정렬 — 제목·라벨·단계의 시작점이 각 열 안에서 일치한다.
+     모바일(640px 이하)은 기존 가운데 정렬 스택 그대로 둔다. */
+  @media (min-width:641px){
+    .drop-install{
+      display:grid;grid-template-columns:minmax(0,1fr) auto;
+      column-gap:40px;align-items:start;text-align:left;
+    }
+    .drop-install-title{justify-self:start;}
+    .drop-install-rows{justify-self:end;min-width:0;}
+    .drop-install-row b{text-align:left;}
+  }
   /* 사진이 들어오기 전에는 스타일 메뉴 전체를 숨긴다(단계형 흐름) */
   body:not(.has-media) .control-panel{display:none!important;}
   /* 첫 화면도 전체 UI(헤더+박스+카피라이트)를 화면 정중앙에 둔다 — .app의 justify-content:center 유지 */
