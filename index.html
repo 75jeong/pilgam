@@ -19,6 +19,8 @@
   try { standalone = window.matchMedia("(display-mode: standalone)").matches; } catch (e) {}
   var electron = false;
   try { electron = !!(window.process && window.process.versions && window.process.versions.electron); } catch (e) {}
+  if (electron || /Electron\//i.test(window.navigator.userAgent || ""))
+    document.documentElement.classList.add("electron-app");
   if (standalone || window.navigator.standalone === true || electron || /Electron\//i.test(window.navigator.userAgent || ""))
     document.documentElement.classList.add("installed-app");
 })();
@@ -70,7 +72,7 @@
     -webkit-font-smoothing:antialiased;
   }
   button{font:inherit;}
-  button:focus-visible,[role="button"]:focus-visible,summary:focus-visible,input:focus-visible{
+  button:focus-visible,[role="button"]:focus-visible,summary:focus-visible,input:focus-visible,a.update-main:focus-visible{
     outline:2px solid var(--accent);outline-offset:2px;
   }
   /* UI 전체(헤더+사진+패널)를 뷰포트 정중앙에 둔다 — 가로 auto 마진, 세로 flex 가운데.
@@ -530,7 +532,8 @@
   }
   #toast.show{opacity:1;transform:translate(-50%,0);}
   /* 버전 업데이트 알림: 레이아웃을 밀지 않게 상단에 떠 있는 작은 알약 바.
-     본문 클릭 시 새로고침, 오른쪽 ✕로 닫는다. */
+     Electron 데스크톱 앱에서만 뜨고, 본문은 다운로드 페이지 링크, 오른쪽 ✕로 닫는다.
+     PWA·일반 브라우저는 자동으로 최신본이 적용되므로 알림 자체를 띄우지 않는다. */
   .update-bar{
     position:fixed;left:50%;z-index:55;
     top:calc(12px + env(safe-area-inset-top,0px));
@@ -548,7 +551,7 @@
     appearance:none;border:0;background:transparent;cursor:pointer;
     display:inline-flex;align-items:center;gap:8px;min-width:0;
     color:var(--ink);font-size:13.5px;font-weight:700;letter-spacing:-.01em;
-    padding:8px 4px;text-align:left;
+    padding:8px 4px;text-align:left;text-decoration:none;
   }
   .update-main svg{width:15px;height:15px;flex:none;color:var(--accent);}
   .update-main:hover{color:#fff;}
@@ -1581,10 +1584,10 @@
 
 
 <div class="update-bar" id="updateBar" role="status" hidden>
-  <button class="update-main" id="updateBtn" type="button">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-    <span id="updateText">새 버전이 나왔어요 — 새로고침</span>
-  </button>
+  <a class="update-main" id="updateBtn" href="https://github.com/75jeong/pilgam/releases/latest" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+    <span id="updateText">새 버전이 나왔어요 — 다운로드</span>
+  </a>
   <button class="update-close" id="updateClose" type="button" aria-label="알림 닫기">✕</button>
 </div>
 
@@ -1906,7 +1909,7 @@ var STRINGS = {
     installWin:"윈도우용 다운로드", installWinSub:"설치 EXE",
     installWinNote:"윈도우에서 경고가 뜨면 ‘추가 정보 → 실행’을 눌러주세요.",
     installed:"홈 화면에 추가됐어요",
-    updateAvailable:"새 버전이 나왔어요 — 새로고침", updateClose:"알림 닫기"
+    updateDownload:"새 버전이 나왔어요 — 다운로드", updateClose:"알림 닫기"
   },
   en: {
     title:"Pilgam", save:"Save", donate:"Buy me a coffee ☕", helpLabel:"How to use", helpTitle:"How to use", langLabel:"Language",
@@ -1982,7 +1985,7 @@ var STRINGS = {
     installWin:"Download for Windows", installWinSub:"Installer EXE",
     installWinNote:"If Windows shows a warning, click ‘More info → Run anyway’.",
     installed:"Added to your home screen",
-    updateAvailable:"A new version is available — Refresh", updateClose:"Dismiss"
+    updateDownload:"A new version is available — Download", updateClose:"Dismiss"
   },
   ja: {
     title:"Pilgam", save:"保存", donate:"コーヒー一杯で応援 ☕", helpLabel:"使い方を見る", helpTitle:"使い方", langLabel:"言語",
@@ -2058,7 +2061,7 @@ var STRINGS = {
     installWin:"Windows版をダウンロード", installWinSub:"インストーラーEXE",
     installWinNote:"Windowsで警告が出たら「詳細情報 → 実行」を押してください。",
     installed:"ホーム画面に追加しました",
-    updateAvailable:"新しいバージョンがあります — 再読み込み", updateClose:"通知を閉じる"
+    updateDownload:"新しいバージョンがあります — ダウンロード", updateClose:"通知を閉じる"
   }
 };
 var PRESET_I18N = {
@@ -2175,6 +2178,17 @@ function t(key){
   if (typeof v === "function") return v.apply(null, Array.prototype.slice.call(arguments, 1));
   return v;
 }
+/* Electron 데스크톱 앱 여부 — 업데이트 알림은 여기서만 띄운다.
+   데스크톱 앱은 페이지가 앱 안에 들어 있어 자동으로 새 버전을 받을 수 없고,
+   최신 릴리스를 다시 다운로드해 설치해야 한다.
+   PWA·일반 브라우저는 자동으로 최신본이 적용되므로 알림이 필요 없다. */
+function isElectronApp(){
+  try {
+    if (window.process && window.process.versions && window.process.versions.electron) return true;
+  } catch (e) {}
+  return document.documentElement.classList.contains("electron-app")
+    || /Electron\//i.test(window.navigator.userAgent || "");
+}
 function pName(p){ return lang === "ko" ? p.name : PRESET_I18N[p.id][lang].name; }
 function pGroup(p){ return lang === "ko" ? p.group : PRESET_I18N[p.id][lang].group; }
 function pDesc(p){ return lang === "ko" ? p.desc : PRESET_I18N[p.id][lang].desc; }
@@ -2196,7 +2210,7 @@ function applyLanguage(next, save){
     b.classList.toggle("on", on);
     b.setAttribute("aria-pressed", on ? "true" : "false");
   });
-  $("updateText").textContent = t("updateAvailable");
+  $("updateText").textContent = t("updateDownload");
   $("updateClose").setAttribute("aria-label", t("updateClose"));
   $("helpBtn").setAttribute("aria-label", t("helpLabel"));
   $("helpBtn").title = t("helpTitle");
@@ -4046,11 +4060,9 @@ try {
   var standaloneMq = window.matchMedia("(display-mode: standalone)");
   var onStandaloneChange = function(e){
     document.documentElement.classList.toggle("installed-app", !!e.matches);
-    /* 설치된 앱으로 전환되면 그때 버전 업데이트도 확인하고,
-       일반 브라우저로 돌아가면 떠 있던 업데이트 알림을 거둔다 */
-    if (e.matches){
-      if (typeof checkForUpdate === "function") checkForUpdate();
-    } else {
+    /* 업데이트 알림은 Electron에서만 — PWA standalone으로 전환돼도 띄우지 않고,
+       혹시 떠 있던 알림이 있으면 거둔다 */
+    if (!isElectronApp()){
       var bar = $("updateBar");
       bar.classList.remove("show");
       bar.hidden = true;
@@ -4070,17 +4082,17 @@ if ("serviceWorker" in navigator
 }
 
 /* ================= 버전 업데이트 알림 =================
-   설치된 앱(PWA standalone·Electron)에서만 표시한다 — 설치 안내와 정확히 반대 조건.
-   일반 브라우저는 열 때마다 최신본을 받으므로 알림이 필요 없다.
-   배포본(version.json)의 버전이 현재보다 높으면 상단 알림 바를 띄운다.
+   Electron 데스크톱 앱에서만 표시한다. PWA 설치본·일반 브라우저는
+   자동으로 최신본이 적용되므로 알림 바를 아예 띄우지 않는다.
+   배포본(version.json)의 버전이 현재보다 높으면 상단 알림 바를 띄우고,
+   본문 링크가 최신 릴리스 다운로드 페이지를 새 창/외부 브라우저로 연다.
    version.json 형식: { "version": "1.2.0" } — fetch 실패·형식 오류는 조용히 무시한다. */
 var APP_VERSION = "1.1.1";
-var latestVersion = null;
 function normalizeVersion(v){
   return String(v == null ? "" : v).trim().replace(/^v/i, "");
 }
 function isNewerVersion(latest, current){
-  /* 엄격히 클 때만 true — 같거나 낮으면(새로고침으로 이미 최신본을 받은 경우 포함)
+  /* 엄격히 클 때만 true — 같거나 낮으면(이미 최신본인 경우 포함)
      절대 알림을 띄우지 않는다 */
   var a = normalizeVersion(latest).split("."), b = normalizeVersion(current).split(".");
   if (!a[0] || !b[0]) return false;
@@ -4098,7 +4110,7 @@ function hideUpdateBar(){
   bar.hidden = true;
 }
 function checkForUpdate(){
-  if (!document.documentElement.classList.contains("installed-app")) return;
+  if (!isElectronApp()) return;
   if (!window.fetch) return;
   /* 쿼리를 붙여 브라우저·CDN·서비스워커 캐시에 남은 옛 version.json을 우회한다 */
   fetch("https://75jeong.github.io/pilgam/version.json?t=" + Date.now(), { cache: "no-store" })
@@ -4106,59 +4118,16 @@ function checkForUpdate(){
     .then(function(data){
       var latest = normalizeVersion(data && (data.version || data.latest || data.latestVersion));
       if (!latest || !isNewerVersion(latest, APP_VERSION)){
-        latestVersion = null;
         hideUpdateBar();
         return;
       }
-      latestVersion = latest;
       var bar = $("updateBar");
       bar.hidden = false;
       requestAnimationFrame(function(){ bar.classList.add("show"); });
     })
     .catch(function(){});
 }
-/* 업데이트 적용: 일반 reload()는 HTTP·서비스워커 캐시에 남은 옛 index.html을
-   다시 불러와 알림이 계속 뜨므로, 서비스워커 업데이트(skipWaiting)와 캐시 정리를
-   먼저 하고 버전 쿼리를 붙인 주소로 이동해 캐시를 우회한다. */
-function applyUpdate(){
-  hideUpdateBar();
-  var navigated = false;
-  function go(){
-    if (navigated) return;
-    navigated = true;
-    try {
-      var url = new URL(window.location.href);
-      url.searchParams.set("v", latestVersion || APP_VERSION);
-      url.searchParams.set("t", String(Date.now()));
-      window.location.replace(url.toString());
-    } catch (e) {
-      window.location.reload();
-    }
-  }
-  var tasks = [];
-  if ("serviceWorker" in navigator && navigator.serviceWorker.getRegistration){
-    tasks.push(navigator.serviceWorker.getRegistration().then(function(reg){
-      if (!reg) return null;
-      return reg.update().catch(function(){}).then(function(){
-        var worker = reg.waiting || reg.installing;
-        if (worker) worker.postMessage({ type: "SKIP_WAITING" });
-      });
-    }).catch(function(){}));
-  }
-  if (window.caches && navigator.onLine){
-    tasks.push(caches.keys().then(function(keys){
-      return Promise.all(keys.map(function(key){ return caches.delete(key); }));
-    }).catch(function(){}));
-  }
-  if (!tasks.length){ go(); return; }
-  /* 정리가 늦어져도 새로고침 자체는 막지 않는다 */
-  Promise.race([
-    Promise.all(tasks),
-    new Promise(function(resolve){ setTimeout(resolve, 1200); })
-  ]).then(go, go);
-}
-$("updateBtn").addEventListener("click", applyUpdate);
-/* 캐시 우회용으로 붙인 쿼리는 새 페이지를 받은 뒤 주소에서 지운다 */
+/* 예전 새로고침 알림이 붙였던 캐시 우회 쿼리가 주소에 남아 있으면 지운다 */
 try {
   var currentUrl = new URL(window.location.href);
   if (currentUrl.searchParams.has("v") || currentUrl.searchParams.has("t")){
