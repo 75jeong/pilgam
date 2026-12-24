@@ -1702,7 +1702,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
             <span class="dl-text"><span class="dl-lab" id="installMacLab">맥용 다운로드</span><span class="dl-sub" id="installMacSub">Apple Silicon DMG</span></span>
           </a>
-          <p class="install-dl-note" id="installMacNote">맥에서 처음 열 때 경고가 뜨면 시스템 설정 → 개인정보 보호 및 보안 → ‘그래도 열기’를 눌러주세요.</p>
+          <p class="install-dl-note" id="installMacNote">맥에서 처음 열 때 경고가 뜨면 시스템 설정 → 개인정보 보호 및 보안 → ‘그래도 열기’를 눌러주세요. ‘손상되었기 때문에 열 수 없습니다’가 뜨면 터미널에서 xattr -cr /Applications/Pilgam.app 을 실행한 뒤 다시 열어주세요.</p>
         </div>
         <div class="install-dl-wrap" id="installWinWrap">
           <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.1.7/Pilgam.Setup.1.1.7.exe" rel="noopener">
@@ -1769,7 +1769,7 @@
     <p class="lead" id="proDesc">테알오렌지부터 거친 흑백까지, 프로 프리셋 15종은 미리보기로 자유롭게 써볼 수 있어요. 저장하려면 한 번만 결제하면 돼요.</p>
     <ul class="pro-list" id="proList"></ul>
     <a class="btn btn-primary pro-pay" id="proPay" href="https://buy.stripe.com/8x228r7Yf8G97dYgSi6Zy03" target="_blank" rel="noopener noreferrer">¥500 결제하고 잠금 해제</a>
-    <p class="pro-code-hint" id="proCodeHint">결제 완료 화면에 표시되는 코드를 입력하세요. 다른 기기에서도 같은 코드로 해제할 수 있어요.</p>
+    <p class="pro-code-hint" id="proCodeHint">결제 완료 화면에 표시되는 코드를 결제 후 바로 입력해 주세요. 코드는 2주마다 바뀌어요. 한 번 해제하면 이 기기에서는 계속 쓸 수 있어요.</p>
     <form class="pro-code-row" id="proCodeForm">
       <input id="proCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="잠금 해제 코드" aria-label="잠금 해제 코드" />
       <button class="btn btn-ghost" id="proUnlockBtn" type="submit">해제</button>
@@ -2143,7 +2143,7 @@ var STRINGS = {
     proTitle:"프로 프리셋 15종",
     proDesc:"테알오렌지부터 거친 흑백까지, 프로 프리셋 15종은 미리보기로 자유롭게 써볼 수 있어요. 저장하려면 한 번만 결제하면 돼요.",
     proPay:"¥500 결제하고 잠금 해제",
-    proCodeHint:"결제 완료 화면에 표시되는 코드를 입력하세요. 다른 기기에서도 같은 코드로 해제할 수 있어요.",
+    proCodeHint:"결제 완료 화면에 표시되는 코드를 결제 후 바로 입력해 주세요. 코드는 2주마다 바뀌어요. 한 번 해제하면 이 기기에서는 계속 쓸 수 있어요.",
     proCodePh:"잠금 해제 코드", proUnlock:"해제",
     proWrong:"코드가 맞지 않아요. 다시 확인해주세요.",
     proUnlocked:"프로 프리셋이 해제됐어요", proClose:"닫기",
@@ -2154,7 +2154,7 @@ var STRINGS = {
     installApp:"앱 설치하기",
     installDesktopTitle:"맥·윈도우에서도 설치해서 쓰기", installDesktopTitleMac:"맥에서도 설치해서 쓰기", installDesktopTitleWin:"윈도우에서도 설치해서 쓰기",
     installMac:"맥용 다운로드", installMacSub:"Apple Silicon DMG",
-    installMacNote:"맥에서 처음 열 때 경고가 뜨면 시스템 설정 → 개인정보 보호 및 보안 → ‘그래도 열기’를 눌러주세요.",
+    installMacNote:"맥에서 처음 열 때 경고가 뜨면 시스템 설정 → 개인정보 보호 및 보안 → ‘그래도 열기’를 눌러주세요. ‘손상되었기 때문에 열 수 없습니다’가 뜨면 터미널에서 xattr -cr /Applications/Pilgam.app 을 실행한 뒤 다시 열어주세요.",
     installWin:"윈도우용 다운로드", installWinSub:"설치 EXE",
     installWinNote:"윈도우에서 경고가 뜨면 ‘추가 정보 → 실행’을 눌러주세요.",
     installed:"홈 화면에 추가됐어요",
@@ -2222,7 +2222,7 @@ var STRINGS = {
     proTitle:"15 Pro presets",
     proDesc:"From Teal & Orange to Gritty B&W — preview all 15 Pro presets freely. One ¥500 payment unlocks saving with them, for good.",
     proPay:"Unlock for ¥500",
-    proCodeHint:"Enter the code shown after checkout. The same code unlocks Pro on your other devices too.",
+    proCodeHint:"Enter the code shown after checkout right away — codes rotate every two weeks. Once unlocked, Pro stays unlocked on this device.",
     proCodePh:"Unlock code", proUnlock:"Unlock",
     proWrong:"That code doesn't match. Please check and try again.",
     proUnlocked:"Pro presets unlocked", proClose:"Close",
@@ -2233,7 +2233,7 @@ var STRINGS = {
     installApp:"Install the app",
     installDesktopTitle:"Install on Mac & Windows", installDesktopTitleMac:"Install on your Mac", installDesktopTitleWin:"Install on Windows",
     installMac:"Download for Mac", installMacSub:"Apple Silicon DMG",
-    installMacNote:"If you see a warning when opening it on Mac for the first time, go to System Settings → Privacy & Security and click ‘Open Anyway’.",
+    installMacNote:"If you see a warning when opening it on Mac for the first time, go to System Settings → Privacy & Security and click ‘Open Anyway’. If it says the app is damaged and can't be opened, run xattr -cr /Applications/Pilgam.app in Terminal, then open it again.",
     installWin:"Download for Windows", installWinSub:"Installer EXE",
     installWinNote:"If Windows shows a warning, click ‘More info → Run anyway’.",
     installed:"Added to your home screen",
@@ -2301,7 +2301,7 @@ var STRINGS = {
     proTitle:"プロプリセット15種類",
     proDesc:"ティール＆オレンジからグリッティモノクロまで、プロプリセット15種類は自由にプレビューできます。保存するには¥500の一回払いで永久に解除できます。",
     proPay:"¥500で解除する",
-    proCodeHint:"決済完了画面に表示されるコードを入力してください。別の端末でも同じコードで解除できます。",
+    proCodeHint:"決済完了画面に表示されるコードを、決済後すぐに入力してください。コードは2週間ごとに変わります。一度解除すれば、この端末ではずっと使えます。",
     proCodePh:"解除コード", proUnlock:"解除",
     proWrong:"コードが一致しません。確認してもう一度お試しください。",
     proUnlocked:"プロプリセットを解除しました", proClose:"閉じる",
@@ -2312,7 +2312,7 @@ var STRINGS = {
     installApp:"アプリをインストール",
     installDesktopTitle:"Mac・Windowsでもインストールして使う", installDesktopTitleMac:"Macでもインストールして使う", installDesktopTitleWin:"Windowsでもインストールして使う",
     installMac:"Mac版をダウンロード", installMacSub:"Apple Silicon DMG",
-    installMacNote:"Macで初めて開くときに警告が出たら、システム設定 → プライバシーとセキュリティ →「このまま開く」を押してください。",
+    installMacNote:"Macで初めて開くときに警告が出たら、システム設定 → プライバシーとセキュリティ →「このまま開く」を押してください。「破損しているため開けません」と表示されたら、ターミナルで xattr -cr /Applications/Pilgam.app を実行してから開き直してください。",
     installWin:"Windows版をダウンロード", installWinSub:"インストーラーEXE",
     installWinNote:"Windowsで警告が出たら「詳細情報 → 実行」を押してください。",
     installed:"ホーム画面に追加しました",
@@ -3684,11 +3684,90 @@ function selectPreset(p){
 
 /* ================= 프로 프리셋 잠금 =================
    미리보기는 자유롭게, 저장만 막는다. 결제 후 받은 코드를 입력하면
-   해제 상태가 localStorage에 남아 영구 유지되고, 다른 기기에서도
-   같은 코드로 다시 해제할 수 있다. 코드 평문은 소스에 두지 않고
-   SHA-256 해시와만 비교한다. */
+   해제 상태가 localStorage에 남아 이 기기에서 영구 유지된다.
+   코드는 고정값이 아니라 2주마다 자동으로 바뀐다: 2026-01-01(UTC)
+   기준 14일 단위 구간마다 코드가 달라지고, 현재 구간 코드만 인정한다.
+   유출된 코드도 구간이 끝나면 쓸 수 없게 된다.
+   코드 생성 비밀은 결제 완료 페이지(pro.html)에만 두고, 앱에는
+   구간별 코드의 SHA-256 해시(앞 32자)만 넣어 소스를 봐도 현재·미래
+   코드를 도출할 수 없게 했다. 구간 0부터 285까지(약 2036년 말) 수록. */
 var PRO_KEY = "pilgam:pro:v1";
-var PRO_CODE_HASH = "4186d03fc896eb72b96c8b2105327cdc12a6af7d8fc0ad1bd3204a98e39030c4";
+var PRO_EPOCH = Date.UTC(2026, 0, 1);
+var PRO_PERIOD_MS = 14 * 24 * 60 * 60 * 1000;
+var PRO_CODE_HASHES = [
+  "a6e4a8e6a3ea0a3323f817e587fff738","216b8e2f97760ce6bb4acfbd84a9da25","37b60e99dfccf98af92dff4ea6a03e62","13ecbcd2e555d831223dee002952447c",
+  "7cdcb9ece07706c01083b44ddd5d5cc6","8d6627aeb91fc33aa77f23716edc7bc8","c805632a95557b126f0d84cc08ba5881","6d6fdd920cada21cdecc1e781f9bf3de",
+  "ba5b2219ee2e485a66014e8e128eb0cb","1e1b6998f0577ba76ee2fe85b91905e1","75b35c2eda06d4bffd937ef06e03fa9c","791cd3ddd1d83ef9915068a31c6421c5",
+  "57cc207d078032a7788ab1c38e07f315","4512d2ecf1bce462df3b9eb20cda5b3b","46272f1f8a1e8f36b11986dd589f0592","6ccf45811d370fb9448ac76d87c9e62c",
+  "2b8280d9896d73c4781b7e369968e48f","a92cb923c850063ff2914d69ee57c782","473c6c48c9d2e61386cd42060f6f010d","cb0bb66f33305f8ba98c548cda8125af",
+  "e6b545afd031b42a4953beed33d53737","d9c3e71fbf802491c09312592c25cb4b","44fb350162677560ecc0874154b76183","333fe544aa2de06dac4219077bd4ffd5",
+  "321345b90fcc58481b5e777923e4d393","e5873e6892d4458134c5fd75000bb718","c84c02ca30ca3ca4958d598b229d5ee5","da16313e3afec3960cfbe09beece867f",
+  "cf98639c69220f651eeaa7e472041d8e","51313fe71e82f88a4a0c68d5f6467c7f","689b17ff16724e1ac41626bff26ebcca","a67f4583094cf0a7b27c8a33b98238d1",
+  "b1ef3eb577317508b64fa90c9a5dafa5","bfe97d370fdb75a9bbc87410efe5a978","609db3c53c52cf4c4a24851dbdc946db","ee07b3107af7ca6f7d0c5a0b21b54a7a",
+  "a998ff7ddb5e3969e2542ed974d146bf","e62f613dda8d8014f8bbe2d7b83ebfb2","6dd39d5dbeb60ff9029718857d3837e1","ce059bd8dba501f33675313afbfc72f5",
+  "d7d099eb79a3d28dcc66d4d87480930a","bab03ab1f3a99adcbb28b0943f81315a","08760c9a93beb55291338954772a7e5e","98efded7ddc03b1eb34277d9a1553577",
+  "06f6296969fbc6ee8363beb7d8d2090c","20eac2bea9c525d10a50a7b416a75356","503fa387e8c812fceaeb3ebe4044927b","11d6dea49d940f150b862c2982c4ab06",
+  "640f93e02e2f844eecec0bb4462992e2","4d8885117831f0a3a10177c589ea6813","b2bb945df0233d4d69678857d945da32","ff74fe75913eca5e39da5564367a1876",
+  "c86f28ae5fa719b6603ea2bdb13600bb","be3865fff37b6d50185072cefef84171","374c67077e47c78b9ea2206dd6980233","277dadab0e350676403825059fb3565b",
+  "2e40c0aba68b41f4ec700deadcf06ad3","04f02e5bc44dd00e62db252626e3afce","376410ce3bb59320dd345650b5999b92","74186f9b197facacaed854a10600e964",
+  "be166c29d65f768641cd8df88d5899a3","34b4e8f666ae4ba4de137fe764bf564f","2a139b67085bf35422ebcf2174942fcf","7c2728d16d7960f0220e77f4abd23892",
+  "7a007835b3a42fb4857727b5951c7b24","adda7af06f45737ee72e7fe0487b1ed1","45e8d5a3b2021a0e532c7c82b70741a8","e30c2a2ca03b7e9c7037f08b1a56435f",
+  "c03fa3f6d32f15d3a131a256c7987b75","edafa3b7e2c092bae0d4f36b72623b20","3b072854398e21e0f28478de282f4b33","b1974cba0ffba6ac95cdcf65d468294b",
+  "9afcc9336ad9addb151724232556f9fb","0a3be6f7dc30dfb3cffa1f6b26e920a4","2a1cf0d65905efaf12c6c3562e80e257","6d60c8ad164a41094e2ec21840e376da",
+  "91d37b6b922172ad41c8480693849f84","17549959eaff9e2cb69e27c70ffefba5","1eb06cd7a4a245f5ce5c109a162358f4","621f4e99129e7be4dd795cd4d1d1a5a0",
+  "8f51617efb37db044a8877fcab84044b","e194417fbc07caaf3227c3591daeb16d","e2354e21fd0c7b3dfc3b51e710d7211e","d3650a7755392429d90d87744132116e",
+  "4b633c3fd130c92efa24b1859779cc32","4fd3d6299db323bd56b8c934ea48da00","c650525b77beb5e27c8db905d28b034b","c817e9fe86e4eb6db5e194f88a1c92c1",
+  "209f1a7c73be958b42a442cbb44a9355","d9b9e619ace294c4ed88b2ff5b09e05a","f86cd5f8f98fbfe1ef5736a199232d7a","37de3f260ef27392b9897d2e895da930",
+  "083b3f323cf362bc0a1b178f2c425c9e","690aeb09918f69b67607d796eb198aa0","d8de3787d7cfed32938f5ef31c5925e0","20948946d7784079e5a4c418468dcf16",
+  "7988d129f2cf8e53f487190609e9b416","9e3cfb199bc11fabfd8f7874e9ef5f8b","8e57e54c580c55a44d3571d1bc752183","ac1edd0165781465d56ea2f0c8373d13",
+  "6a622e3d1240b8ad9c4c375e2527206f","a64363e1a51409caf6d2e6980ff07a06","a48006362e89ba09ba02cd51295a9848","802356ba3fe2b924a24d285e44ee4780",
+  "595ed3fc732f0929b685f988e04c5773","71c82fa3724d9b54f5be8a41f0a9457b","7ff3ddc61bdcd46946809511c1471ded","bfffe92ad0a0acaa2ca6fb34cb2c4371",
+  "e76e0dff13feb94a5ddea8db7acd1d3e","9be2abc9928d5fe81d2fd13db2b0bebc","ecf967da3cec76be69b402b62115690b","67dd4f356d5eaa0846deddf38570d6ad",
+  "17b5a5254c9c6cdd211cf622d1a6bd2c","df7ad15c161975d2b98f088246a157d4","ab649575f821e9cdbe7046cb10a135e5","7e3e3cfee49dbec745ee61954f9d4212",
+  "a5954146a0a21eae40ea9bf1371ef4a2","dc6790f136ebdb38e84bac1ede8312b3","54028add9b7dfeb9a34c5e5f6a203c29","a7590141bc66e7484d690f18bddc1006",
+  "79878bfdcfd2a8512dfdc5e384f72330","79fc29b1e927d3e9ea12102acaddfa4a","40e430ab2d2f75fa430a49737fac6072","f17daead86987e4de72800a3cc619a52",
+  "c4eede22ec6d719af945840a26849b59","a5063af5b7c821269e82a8d0359357bd","9c99c666cc6c6412f86a448df88c5d88","183c27bbfcce0210edd7fb87427cf1e4",
+  "86ac369c7f43fc3d6722781274d7ca91","9d0420289234e5ccbf526b5de547f563","06d5b21fe119d92042dc141e1eca74a3","6750a01f264ba75948762fb5c6972e2d",
+  "089f169c9ca448cba5c0a14a86ed02f5","ed5b30d55aed92621f436ac3bc397555","ffae5d6cb14f9fbc5950e7629ef7d870","69938d1dcc6c3d13ac546a891bc41bd2",
+  "a490c60feb0f3d6f85473de9f8dfce21","4f723d97193294cbc57dff18b1f71697","6ee1ea908dbc9e15b4153791015a19a2","d99f07107830bbb5690c364020a5dae9",
+  "2ff220adc401067423bbfb4acbc11103","3f26b074789b28249aa6266bdf4fc52f","cfe6e6f30d13240cb27a4593e486dc24","053a2bccfc2ed214a8ffae07c8aa9d0d",
+  "0659e37e7fa55d976969ea03b3e5c500","ddcfa14193f5791295c714d24d0eef62","9bc35acebc004013c420a2aca383af87","3abafe208fffb6672e85625d4daf61c2",
+  "50d10d3785f68f352350a49ef4b5ec8b","b3cb3ef73d8cb603f4c72f4f807974f2","1f09ce8280f4cc9b092ed0e4d5120b33","e8d72fa5d55be174d59fca189de2dd5d",
+  "bc15a4187c810454ac60eb4188009d80","b24996123e5d84d82c80164bbe10ece2","0da2947d8e789a6bad28401d537b9b2a","fb6a1abefc973c7ebc62c1c25dac6d8f",
+  "df805e4db374af302e4fed06a99764ad","d6916c59282a03c26f3936741e873b4c","e4b98318142e1b05b3950f731acc45ca","9aaf33d78af68be9becb2fdab2076cf0",
+  "5e3ffc228ab244497f92b7526ce8369a","90b5e7ee220a0e69001be929468ee5d4","39b6e1b41cf8046ec2321bfb29c2c32f","f9e14ab47f59d443afdee0ec1676702d",
+  "1ef2a71e1896a9722a48ffc0c2ea2633","234e1a080b81a57f209c038b5c577960","9564dceee8ab3218a1b671227064bd75","a0c0a34362f82b5a49266891170a9d5d",
+  "e338a7c9f2b6f1459ada8cb0208e5c2d","a7d873296a6ea190717b36b7986edd04","0c228d664345be7b479b2922d414d8c8","9cb9f862532ff2cdbad2c7924df0623a",
+  "d80e481dac697c2c99766bf8516f8dcf","696585b119a3583d971ea06c609042c6","6bf9d566e77a3c039ee6d6999a41346f","971718409e4e66a8be3dde3cc5eaa93b",
+  "b615151b340c61ea28b5d57ed6f89373","a01506390620545d8b1adf4bf8a13de1","28d7f817df8357a2b4d34645cb8b0c81","2bb7afe0a00a3f2fe0d4fbbea97944cb",
+  "cd79843d4be2ce8dcc6dcce6051bffd0","4db4d944d61f920faa2b80d7b8ecef7c","68fc2df71f70359b91dd7e76f063c86c","eabd3272611959326772be2480694020",
+  "1f1d3f562f1c482151c0ddbe3af31a4d","16976b948326ce05a8dfd02eb4c0b4fe","c212a8d2caf1e87d8b8ec3bf1b15d940","e27fde772344b301197b51c4212ded7b",
+  "f0559dec533bcfe8f6b3e14163ae1f25","c61a13fa146d44b0a7a6e6ca075bb03f","8d465dd8e075c3772f7f18c850b65a23","2d8131fd0698fdd53d33d4090b4793a8",
+  "7e9397ed8d72be6d877531b5aa708bcc","f00b3977b7f90cb61fe32588a0b16430","085c56115ece4110701fbd38bfebd346","71d4021c18fb61408d9b3a4cf8dda602",
+  "1e57aaa5814c323ca721478cb2380176","80f779057b855d7e786d193c30dc773f","e6125d2442279a2df91d233c978d6437","54c50326e63907f4cd3be0d6107c5c4c",
+  "b52c478da221e3589e11757f0bd4560c","7b3eb0d8f0fcf33cb837db387e30eebe","d3ccdeaea1fa2ca72bfd706bfdc11d61","0af7261d9d2681effde4a1bb358b95de",
+  "53d838b77f9c341f9281894ba10055ee","125d3be3ecdcebbf630f1820aa661ba6","e0c3bc5bbd76254136ca5275b060f623","6fc1bd0c10a34eb971687e746490a3cf",
+  "26e9b43c9b5d5e0dd980a51512ef2ec1","168a529a22c15bf60778026a6b94c8e4","ee097f8ae53c781134bb513dfd467ed3","497f6c57f0a3820278965ed7465bfea4",
+  "4239ec200cb8fa260753b2044fb16b91","136c75026951a258c10f58c53ddfdb9b","629cfe31b5b81a403ca6836b21c1aae8","e14b0be0cfcbdc79f254312817689737",
+  "a242f9346eeb9b0464fc803ba3dbf777","22beba751215642e6e56d923b654c4c8","28328a91a0dcc38386afe4a02331cea1","a4d42560308b3bd5a4504741bee35e4f",
+  "cfd67a3624ea33367f3ac8656405bf0b","f6c1a8565d153138c25db8729511bab2","d0afb9e8ebfee7e99735c974fd042bed","9a3f450ae400f4019eee0c5cf7f2d85f",
+  "6e8c7291a8e037eb1e68573c86097dce","02a7bcd805045cffd3054c6d23685c8f","fbfbb6a5601862336a47ebb8fac85378","812ab92990d9e848259fe4bef168c4c3",
+  "8a9786d137e8d7d724771b4b1e3b6f7d","07c4735e129f909524e88dfb2724b6f7","63ef7e85201bd7a51e60d3a745bb76f1","1c3bca555f02ba77ed6a2a3315f8fc82",
+  "53b21c3e935b22d885bf774318977b15","b968b58623f09147163e4b4e070521da","5567b5f359bcf917b2cd2b214b608605","d3a1ec30f678ade719bb3e24f6548937",
+  "67c36267eee1893305416c1d734324a5","3d75229e057649b07219af9889408957","e56ccf981e5948d3760e0ae8eb9afc52","3b17b54c4cb18b6553e866099528f402",
+  "e3f1a8cd7a782322c56cb398923c5ec5","42f929b0ca2b6dda5be3d1b3b261cbdc","710457de6f744cd9ddaa69ff6be298a0","5069670acf650320ef8025d51f87abf1",
+  "21765922b98095af24ce30b49f038cdb","fb850e2654588de5260268991cea79a2","63c034a5132d78d219801f822a496041","37713f1905b8afc90aa674f7c5536d30",
+  "e0d23369a31bb6f17af023affda4326e","fea8f19774dcc46a2c5d0b9ac1f96fc8","fcc878ed20dc446f7c5403c4e14b5206","9ea27e5e07dbbcc54ecbc503dcbcd278",
+  "288176c70aff0b501bafd90051aa6f60","234f985d9e2ba551f158587e3533bb18","1406c0f2181af8b731b8689bf45ce9b0","124d9cdc43a8b5a4bef4a50a270f2d60",
+  "b77df79bd430e6637aef409ca3600b0f","ce9c60edb9b40d58f51853327c9b0d11","858ceedb834df15646fc73781ed46e2d","a0838fb588872709a19a59e23268b713",
+  "cf6055c67234f1bcf516d3e292df6163","abaee61baf9bcea301b32a1904fe53a1","e994ba828aee055d4478446e4e9b6226","dea814a921a4472ddcb3ff15ebf732a2",
+  "a7e2a0bb662a0b9e5469878cf04da6dc","95a4fed3b29a7bd95643e25be923609d","36e66460a2df530ffeb0f27e7b6a596f","71b57c9c43b04665d5d336ca27b1a02c",
+  "d97eefea6ab30be9681be87e8ef73b17","bf0a7809d3c2963c011010faba24b910","0d0f66c09b5f2e83075ae7b4f57a6183","fb199ee2ea3e391367d6b62c5d319785",
+  "05b67ac2a64bf9dd3f619af13172ae38","e63de8bb98fc690b4a026421e6971025","6bf3313abdb7573b8688064eb7ecb1a2","ff0d164a5110c43207f4a9c345ac086f",
+  "1e93a47c8cddd017322226e4af10e3bf","985363ee3d689480ac9c97a9fbce4c61","8854c27dec776dc9f9652e447986252d","8ede70e895f6ff1b8b0f6b4c1e98e5d2",
+  "fc082cedd039676f3188e13ac8d6c16b","b2e1cbac836a656dd08acb79689736e3","dcf5402e706635e2aa5de855dc407e71","a64e31f5a90075760a3935ae7fb73c78",
+  "f891401dd6a504ac1bb8d63ac9d06cf6","e93d787e332fa9b75bf48fbe2cfa63b4"
+];
 var proUnlocked = false;
 try { proUnlocked = localStorage.getItem(PRO_KEY) === "1"; } catch (e) {}
 if (proUnlocked) document.body.classList.add("pro-unlocked");
@@ -3797,12 +3876,18 @@ function hashCode(code){
   }
   return Promise.resolve(sha256Hex(code));
 }
+/* 현재 2주 구간 코드의 해시. 목록 밖 구간이면 null이라 항상 불일치. */
+function currentProCodeHash(){
+  var period = Math.floor((Date.now() - PRO_EPOCH) / PRO_PERIOD_MS);
+  return PRO_CODE_HASHES[period] || null;
+}
 $("proCodeForm").addEventListener("submit", function(e){
   e.preventDefault();
-  var code = $("proCode").value.trim().toUpperCase();
+  var code = $("proCode").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (code.indexOf("PILGAMPRO") === 0) code = code.slice(9);
   if (!code){ $("proCode").focus(); return; }
   hashCode(code).then(function(hex){
-    if (hex !== PRO_CODE_HASH){
+    if (hex.slice(0, 32) !== currentProCodeHash()){
       $("proError").textContent = t("proWrong");
       $("proError").hidden = false;
       $("proCode").select();
@@ -4460,10 +4545,11 @@ if ("serviceWorker" in navigator
 /* ================= 버전 업데이트 알림 =================
    Electron 데스크톱 앱에서만 표시한다. PWA 설치본·일반 브라우저는
    자동으로 최신본이 적용되므로 알림 바를 아예 띄우지 않는다.
-   배포본(version.json)의 버전이 현재보다 높으면 상단 알림 바를 띄우고,
-   본문 링크가 최신 릴리스 다운로드 페이지를 새 창/외부 브라우저로 연다.
+   배포본(version.json)의 버전이 현재보다 높을 때만 상단 알림 바를 띄우고
+   (같거나 낮으면 숨긴 채로 둔다), 본문 링크는 GitHub 페이지가 아니라
+   OS에 맞는 최신 설치 파일을 바로 다운로드한다.
    version.json 형식: { "version": "1.2.0" } — fetch 실패·형식 오류는 조용히 무시한다. */
-var APP_VERSION = "1.1.7";
+var APP_VERSION = "1.1.8";
 function normalizeVersion(v){
   return String(v == null ? "" : v).trim().replace(/^v/i, "");
 }
@@ -4479,6 +4565,12 @@ function isNewerVersion(latest, current){
     if (x !== y) return x > y;
   }
   return false;
+}
+function installerUrl(version){
+  var base = "https://github.com/75jeong/pilgam/releases/download/v" + version + "/";
+  if (DESKTOP_OS === "win") return base + "Pilgam.Setup." + version + ".exe";
+  if (DESKTOP_OS === "mac") return base + "Pilgam-" + version + "-arm64.dmg";
+  return "https://github.com/75jeong/pilgam/releases/latest";
 }
 function hideUpdateBar(){
   var bar = $("updateBar");
@@ -4497,6 +4589,7 @@ function checkForUpdate(){
         hideUpdateBar();
         return;
       }
+      $("updateBtn").href = installerUrl(latest);
       var bar = $("updateBar");
       bar.hidden = false;
       requestAnimationFrame(function(){ bar.classList.add("show"); });
@@ -4523,6 +4616,9 @@ $("updateClose").addEventListener("click", function(){
 applyLanguage(lang);
 buildPresetThumbs();
 buildDropBg();
+/* 업데이트 바 링크는 처음부터 설치 파일 직접 다운로드로 두고,
+   새 버전이 확인되면 그 버전 파일로 교체한다 */
+$("updateBtn").href = installerUrl(APP_VERSION);
 checkForUpdate();
 /* 첫 화면은 선택 박스만 — 안내는 도움말(?)에서 연다 */
 </script>
