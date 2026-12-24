@@ -1377,6 +1377,7 @@
   /* 설치 안내: 감지한 OS의 다운로드만 */
   html.os-mac #installWinWrap,html.os-win #installMacWrap{display:none;}
   html.os-mac .install-downloads,html.os-win .install-downloads{grid-template-columns:minmax(0,1fr);}
+  html.os-ios #installAndroidItem,html.os-android #installIosItem{display:none;}
 </style>
 <script data-goatcounter="https://pilgam.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -1628,11 +1629,11 @@
     <div class="install-block">
       <h2 id="installPhoneTitle">폰에서도 직접 필갬을 즐기는 방법</h2>
       <ul class="install-steps">
-        <li>
+        <li id="installIosItem">
           <span class="install-plat" id="installIosLab">아이폰</span>
           <p id="installIosText">사파리에서 공유 버튼을 누르고 ‘홈 화면에 추가’를 선택하세요.</p>
         </li>
-        <li>
+        <li id="installAndroidItem">
           <span class="install-plat" id="installAndroidLab">안드로이드</span>
           <p id="installAndroidText">크롬 메뉴(⋮)에서 ‘홈 화면에 추가’ 또는 ‘앱 설치’를 선택하세요.</p>
         </li>
@@ -1991,6 +1992,14 @@ var DESKTOP_OS = (function(){
   return "";
 })();
 if (DESKTOP_OS) document.documentElement.classList.add("os-" + DESKTOP_OS);
+/* 폰 설치 안내도 같은 방식: 아이폰·아이패드면 사파리 안내만, 안드로이드면 크롬 안내만. 그 밖에는 둘 다 */
+var MOBILE_OS = (function(){
+  var ua = navigator.userAgent || "", plat = navigator.platform || "";
+  if (/Android/i.test(ua)) return "android";
+  if (/iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(plat) && navigator.maxTouchPoints > 1)) return "ios";
+  return "";
+})();
+if (MOBILE_OS) document.documentElement.classList.add("os-" + MOBILE_OS);
 /* PC에서는 사진 찍기(웹캠)를 빼고, 폰·태블릿에서만 보여 준다 */
 document.documentElement.classList.toggle("touch", IS_TOUCH);
 var STRINGS = {
