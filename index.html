@@ -1461,6 +1461,18 @@
     .header-donate:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
     .site-credit a.donate-btn{display:none;}
   }
+
+  /* PC 저장 버튼: 오른쪽 패널 쪽이 아니라 사진 바로 아래 행에 둔다.
+     행 폭·왼쪽 위치는 layoutStage가 실제 사진 프레임 폭에 맞춰 잡으므로
+     전후 비교 토글의 왼쪽 끝과 저장 버튼의 오른쪽 끝이 사진 양끝과 일치한다
+     (세로 사진처럼 프레임이 박스보다 좁을 때도 사진 기준으로 정렬).
+     저장은 행의 남는 폭을 채워 사진 아래에서 바로 눈에 띄게 한다.
+     프레임이 아주 좁으면 저장이 다음 줄로 내려가 사진 폭을 꽉 채운다. */
+  @media (min-width:1024px){
+    .view-bar{min-width:0;}
+    .view-bar #viewGroup{flex:none;}
+    .view-bar #downloadBtn{flex:1 1 auto;margin-left:0;min-width:96px;}
+  }
 </style>
 <script data-goatcounter="https://pilgam.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -3191,14 +3203,20 @@ function layoutStage(){
   stage.style.width = w + "px";
   /* 좁은 화면 높이는 CSS flex 담당 — 픽셀로 고정하면 독바 높이 변화에 어긋난다 */
   stage.style.height = window.innerWidth < 1024 ? "" : boxH + "px";
-  /* 사진 아래 요소(보기 토글·썸네일·추천)도 박스와 같은 그리드 폭으로 좌우 라인을 맞춘다.
+  /* 보기 토글·저장 행은 사진 바로 아래에 둔다. 넓은 화면에서는 박스 폭이 아니라
+     실제 사진 프레임 폭(fw)에 맞추고 프레임과 같은 왼쪽 위치에서 시작해,
+     토글 왼쪽 끝·저장 오른쪽 끝이 사진 양끝과 정렬된다.
      stage-bar(입력 그룹)가 오른쪽 패널로 옮겨진 넓은 화면에서는 패널 폭을 그대로 쓴다. */
-  ["viewBar"].forEach(function(id){
-    var el = $(id);
-    el.style.width = w + "px";
-    el.style.marginLeft = "0";
-    el.style.marginRight = "0";
-  });
+  var viewBarEl = $("viewBar");
+  if (window.innerWidth >= 1024){
+    viewBarEl.style.width = fw + "px";
+    viewBarEl.style.marginLeft = ((w - fw) / 2) + "px";
+    viewBarEl.style.marginRight = "0";
+  } else {
+    viewBarEl.style.width = w + "px";
+    viewBarEl.style.marginLeft = "0";
+    viewBarEl.style.marginRight = "0";
+  }
   /* 썸네일은 넓은 화면에서만 박스 폭, 결과 화면에서는 사진 위 왼쪽 아래 오버레이라 자동 폭 */
   var thumbsEl = $("thumbs");
   if (window.innerWidth >= 1024){
@@ -4589,7 +4607,7 @@ if ("serviceWorker" in navigator
    (같거나 낮으면 숨긴 채로 둔다), 본문 링크는 GitHub 페이지가 아니라
    OS에 맞는 최신 설치 파일을 바로 다운로드한다.
    version.json 형식: { "version": "1.2.0" } — fetch 실패·형식 오류는 조용히 무시한다. */
-var APP_VERSION = "1.2.1";
+var APP_VERSION = "1.2.2";
 function normalizeVersion(v){
   return String(v == null ? "" : v).trim().replace(/^v/i, "");
 }
