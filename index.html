@@ -54,7 +54,7 @@
   :root{
     color-scheme:dark;
     --bg:#0b0c0b; --ink:#f2f2ed; --sub:#a6a8a2; --line:#272927;
-    --accent:#34c47e; --accent-ink:#05130b; --stage:#050606;
+    --accent:#e8853a; --accent-ink:#1e0f04; /* 레트로 필름 상자 주황 */ --stage:#050606;
     --chip:#161817; --chip-line:#2b2d2b;
     --track:color-mix(in srgb,var(--sub) 38%,var(--line));
     /* 그림자는 컨테이너 여백(좌우 패딩·패널 간격) 안에서 잦아들 만큼만 — 패널/화면 끝에 잘리지 않게 */
@@ -114,7 +114,7 @@
   .btn-primary{
     background:var(--accent);color:var(--accent-ink);min-width:96px;min-height:52px;
     padding:13px 28px;font-size:15.5px;font-weight:800;letter-spacing:-.01em;
-    box-shadow:0 8px 22px rgba(52,196,126,.28),inset 0 1px 0 rgba(255,255,255,.35);
+    box-shadow:0 8px 22px rgba(232,133,58,.28),inset 0 1px 0 rgba(255,255,255,.35);
   }
   .btn-primary:hover:not(:disabled){filter:brightness(1.06);}
   .btn-primary:disabled{background:var(--chip);color:var(--sub);box-shadow:inset 0 0 0 1px var(--line);cursor:default;}
@@ -1130,6 +1130,8 @@
     display:grid;grid-template-columns:1fr 1fr;gap:20px 44px;
   }
   html.installed-app .install-section{display:none;}
+  /* 사진을 편집하는 동안(데스크톱 포함)에는 설치 안내를 숨겨 편집에 집중하게 한다 — 첫 화면에서만 보인다 */
+  body.has-media .install-section{display:none;}
   .install-block h2{margin:0 0 14px;font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4;}
   .install-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;}
   .install-steps li{display:flex;gap:12px;align-items:flex-start;}
@@ -1146,7 +1148,7 @@
     display:inline-flex;align-items:center;gap:8px;
     background:var(--accent);color:var(--accent-ink);
     padding:11px 22px;border-radius:999px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;
-    box-shadow:0 8px 22px rgba(52,196,126,.25);
+    box-shadow:0 8px 22px rgba(232,133,58,.25);
     transition:transform .08s,filter .15s;
   }
   .install-app-btn:hover{filter:brightness(1.06);}
@@ -1245,22 +1247,176 @@
     .filter-tabs button{padding:10px 6px;min-height:44px;}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
+
+  /* ================= 2026-12 UX 정리 =================
+     캡슐(알약) 모양 UI는 테두리 선을 쓰지 않고 면 색으로만 구분한다.
+     켜고 끄는 분할형 캡슐(세그먼트)도 쓰지 않는다 — 언어는 지구본 메뉴, 파일 형식은 글자 선택. */
+  .btn-ghost,.btn-toggle,.btn-input,#cameraBtn,.rec-chip,.filter-tabs,
+  .tag-filter,.tag-credit,.rtb-btn,.pro-list li,.pro-code-row input,
+  .site-credit a.donate-btn,.install-plat,#saveDonate,
+  .filter-dock.dock-strip .filter-tabs{border:0!important;}
+  .btn-ghost:hover,.btn-toggle:hover,.rec-chip:hover{background:#262826;}
+  #cameraBtn:hover{background:color-mix(in srgb,var(--accent) 26%,#151716);}
+  .btn-input:hover{background:#262826;}
+  .btn-toggle.on,.btn-toggle.on:hover{background:color-mix(in srgb,var(--accent) 14%,var(--chip));}
+  /* 필터 그룹 탭: 분할 캡슐 대신 글자 탭(고른 탭만 밝게) */
+  .filter-tabs,.filter-dock.dock-strip .filter-tabs{background:none!important;padding:0;gap:2px;}
+  .filter-tabs button,.filter-dock.dock-strip .filter-tabs button{border-radius:10px;}
+  .filter-tabs button.on,.filter-dock.dock-strip .filter-tabs button.on{background:rgba(255,255,255,.09);color:var(--ink);}
+  .filter-tabs button.on .tab-count{color:var(--sub);}
+  /* 원본 보기는 전후 비교 하나로 합쳤다(사진을 누르고 있으면 원본) */
+  .merged-away{display:none!important;}
+  /* PC에서는 사진 찍기 버튼을 숨긴다 */
+  html:not(.touch) #cameraBtn,html:not(.touch) #cameraBtn2,html:not(.touch) #rtbCam{display:none!important;}
+  html:not(.touch) .drop-actions{width:min(300px,100%);}
+
+  /* 헤더: 지구본 언어 메뉴 + About */
+  .lang-wrap{position:relative;}
+  .icon-btn{
+    appearance:none;border:0;background:transparent;color:var(--sub);cursor:pointer;
+    width:38px;height:38px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;
+    transition:color .15s,background .15s;
+  }
+  .icon-btn svg{width:21px;height:21px;}
+  .icon-btn:hover,.icon-btn[aria-expanded="true"]{color:var(--ink);background:rgba(255,255,255,.07);}
+  .lang-menu{
+    position:absolute;top:calc(100% + 8px);right:0;z-index:60;min-width:150px;
+    display:flex;flex-direction:column;padding:6px;border-radius:14px;
+    background:#171917;box-shadow:0 18px 44px rgba(0,0,0,.55);
+  }
+  .lang-menu[hidden]{display:none;}
+  .lang-menu button{
+    appearance:none;border:0;background:transparent;color:var(--sub);cursor:pointer;text-align:left;
+    font:inherit;font-size:14.5px;font-weight:600;padding:10px 12px;border-radius:9px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .lang-menu button:hover{background:rgba(255,255,255,.07);color:var(--ink);}
+  .lang-menu button.on{color:var(--ink);}
+  .lang-menu button.on::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;}
+  .about-btn{
+    appearance:none;border:0;background:transparent;color:var(--sub);cursor:pointer;
+    font:inherit;font-size:14px;font-weight:700;letter-spacing:.01em;padding:9px 10px;border-radius:10px;
+    transition:color .15s,background .15s;
+  }
+  .about-btn:hover{color:var(--ink);background:rgba(255,255,255,.07);}
+  .header-actions{gap:4px;}
+
+  /* 로고: 한글·영문 어느 쪽이든 같은 높이 상자에 가운데로 — 언어를 바꿔도 헤더가 들썩이지 않는다 */
+  header h1.logo,header h1.logo.latin{height:30px;display:inline-flex;align-items:center;padding-top:0;}
+  header h1.logo .logo-dot{top:3px;}
+
+  /* JPG / PNG: 글자 선택 */
+  .fmt-pick{display:flex;align-items:center;gap:4px;}
+  .fmt-pick button{
+    appearance:none;border:0;background:transparent;cursor:pointer;color:var(--sub);
+    font:inherit;font-size:13.5px;font-weight:800;letter-spacing:.04em;padding:8px 10px;border-radius:9px;
+  }
+  .fmt-pick button:hover{color:var(--ink);}
+  .fmt-pick button.on{color:var(--ink);background:rgba(255,255,255,.09);}
+
+  /* 파일 끌어오기 안내 */
+  #dropOverlay{
+    border:0;margin:0;border-radius:0;padding:24px;
+    background:rgba(8,9,8,.62);
+    -webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
+    opacity:0;transition:opacity .16s;
+  }
+  #dropOverlay.show{opacity:1;}
+  #dropOverlay .drop-card{
+    display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;
+    transform:scale(.94);transition:transform .22s cubic-bezier(.2,.9,.3,1.2);
+  }
+  #dropOverlay.show .drop-card{transform:scale(1);}
+  #dropOverlay .drop-icon{
+    width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:var(--accent);color:var(--accent-ink,#0b0c0b);
+    box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent);
+    animation:dropPulse 1.4s ease-out infinite;
+  }
+  #dropOverlay .drop-icon svg{width:36px;height:36px;animation:dropBob 1.4s ease-in-out infinite;}
+  #dropOverlay b{font-size:20px;font-weight:800;letter-spacing:-.02em;color:#fff;}
+  #dropCount{font-size:14px;font-weight:600;color:rgba(255,255,255,.72);min-height:1em;}
+  #dropOverlay.invalid .drop-icon{background:#3a3c3a;color:#d9d9d4;animation:none;}
+  #dropOverlay.invalid .drop-icon svg{animation:none;}
+  #dropOverlay.leaving{opacity:0;}
+  #dropOverlay.leaving .drop-card{transform:scale(1.06);}
+  .dropzone.drag{border-color:var(--accent);box-shadow:var(--shadow),0 0 0 4px color-mix(in srgb,var(--accent) 30%,transparent);}
+  @keyframes dropPulse{
+    0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent);}
+    100%{box-shadow:0 0 0 22px color-mix(in srgb,var(--accent) 0%,transparent);}
+  }
+  @keyframes dropBob{0%,100%{transform:translateY(2px);}50%{transform:translateY(-3px);}}
+  @media (prefers-reduced-motion:reduce){
+    #dropOverlay .drop-icon,#dropOverlay .drop-icon svg{animation:none;}
+    #dropOverlay .drop-card{transition:none;}
+  }
+  /* 추천: 필터 목록 맨 위 — 배지+문구 한 줄, 아래에 프리셋 칩 */
+  .filter-dock .rec-bar{margin:0 0 18px;gap:8px 10px;}
+  .filter-dock .rec-text{flex:1 1 0;font-size:13.5px;color:var(--ink);}
+  .filter-dock .rec-chips{flex-basis:100%;}
+  /* 첫 화면 드롭존: 버튼 없이 상자 전체가 누르는 곳, 배경에 필름 톤 예시 사진 */
+  .dropzone{position:relative;overflow:hidden;isolation:isolate;}
+  .drop-bg{
+    position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;
+    opacity:0;transform:scale(1.04);transition:opacity .6s ease,transform 1.2s ease;
+  }
+  .drop-bg.ready{opacity:1;transform:scale(1);}
+  .drop-bg::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse at center,rgba(8,9,8,.66) 0%,rgba(8,9,8,.74) 60%,rgba(8,9,8,.86) 100%);
+    transition:background .2s;
+  }
+  .dropzone:hover .drop-bg::after,.dropzone.drag .drop-bg::after{
+    background:radial-gradient(ellipse at center,rgba(8,9,8,.54) 0%,rgba(8,9,8,.64) 60%,rgba(8,9,8,.8) 100%);
+  }
+  .dropzone .big{text-shadow:0 2px 18px rgba(0,0,0,.45);}
+  .dropzone .small{color:rgba(242,242,237,.82);text-shadow:0 1px 10px rgba(0,0,0,.5);}
+  .dropzone .drop-sample{color:rgba(242,242,237,.78);}
+  .drop-actions[hidden]{display:none!important;}
+  /* 외곽선은 점선 — '여기에 놓는 곳'임을 알린다. 마우스를 올리거나 끌어오면 강조색으로 */
+  .dropzone{border:2px dashed rgba(242,242,237,.42);transition:border-color .15s,box-shadow .15s;}
+  .dropzone:hover{border-color:rgba(242,242,237,.6);}
+  .dropzone.drag{border-color:var(--accent);}
+  .drop-credit{
+    position:absolute;right:14px;bottom:12px;font-size:11px;font-weight:500;letter-spacing:.01em;
+    color:rgba(242,242,237,.6);pointer-events:none;
+  }
+  /* 설치 안내: 감지한 OS의 다운로드만 */
+  html.os-mac #installWinWrap,html.os-win #installMacWrap{display:none;}
+  html.os-mac .install-downloads,html.os-win .install-downloads{grid-template-columns:minmax(0,1fr);}
+  html.os-ios #installAndroidItem,html.os-android #installIosItem{display:none;}
+  /* 폰에서는 PC 설치 안내(맥·윈도우 다운로드)를 숨긴다 */
+  /* 모바일에서는 데스크톱 앱 안내를 숨긴다 — 기기 정보(UA)로 못 알아봐도 터치 기기·좁은 화면이면 숨긴다 */
+  html.os-ios #installDesktopBlock,html.os-android #installDesktopBlock,
+  html.touch #installDesktopBlock{display:none;}
+  @media (max-width:640px){ #installDesktopBlock{display:none;} }
 </style>
 <script data-goatcounter="https://pilgam.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-<div id="dropOverlay">여기에 놓으면 바로 변환돼요</div>
+<div id="dropOverlay" aria-hidden="true">
+  <div class="drop-card">
+    <span class="drop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+    <b id="dropTitle">놓으면 바로 필름 톤으로 바꿔드려요</b>
+    <span id="dropCount"></span>
+  </div>
+</div>
 
 <div class="app">
   <header>
     <h1 id="appTitle" class="logo" aria-label="필갬"><span id="logoText" aria-hidden="true">필갬</span><span class="logo-dot" aria-hidden="true"></span></h1>
     <div class="header-actions">
-      <div class="seg lang-seg" id="langSeg" role="group" aria-label="언어 선택">
-        <button type="button" data-lang="ko" title="한국어">한</button>
-        <button type="button" data-lang="en" title="English">EN</button>
-        <button type="button" data-lang="ja" title="日本語">日</button>
+      <div class="lang-wrap">
+        <button class="icon-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langSeg" aria-label="언어 선택">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9s1.3-6.5 3.9-9Z"/></svg>
+        </button>
+        <div class="lang-menu" id="langSeg" role="group" aria-label="언어 선택" hidden>
+          <button type="button" data-lang="ko" lang="ko">한국어</button>
+          <button type="button" data-lang="en" lang="en">English</button>
+          <button type="button" data-lang="ja" lang="ja">日本語</button>
+        </div>
       </div>
-      <button class="btn-help" id="helpBtn" type="button" aria-label="사용법 보기" title="사용법">?</button>
+      <button class="about-btn" id="helpBtn" type="button" aria-label="필갬 소개">About</button>
     </div>
   </header>
 
@@ -1269,10 +1425,13 @@
       <!-- 메인 박스: 초기 버전의 드롭존. 스타일 메뉴(필터·강도·더 조절·저장)는
            사진이 들어온 뒤에야 나타난다. -->
       <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="사진 업로드">
+        <!-- 배경: 샘플 사진에 필름 톤(클래식 크롬)을 입힌 예시 — buildDropBg가 채운다 -->
+        <div class="drop-bg" id="dropBg" aria-hidden="true"></div>
+        <span class="drop-credit" aria-hidden="true">Photo by Guus Baggermans / Unsplash</span>
         <div class="drop-main">
         <div class="big" id="dropBig">사진을 끌어다 놓으세요</div>
-        <div class="small" id="dropSmall">바로 필름 톤으로 바꿔드려요. 클릭해서 고르거나 복사한 이미지를 붙여넣어도 돼요. 여러 장도 한 번에 돼요. 처리는 이 기기 안에서만 이뤄져요.</div>
-        <div class="drop-actions">
+        <div class="small" id="dropSmall">바로 필름 톤으로 바꿔드려요.</div>
+        <div class="drop-actions" hidden>
           <button class="btn choice-btn" id="pickBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 17 4.5-4.5 3 3L16 12l3 3"/></svg>
             <span id="pickBtnLab">사진 선택</span>
@@ -1316,7 +1475,7 @@
             </div>
             <div class="rtb-group">
               <button class="rtb-btn" id="rtbCompare" type="button" aria-pressed="true"><span id="rtbCompareLab">전후</span></button>
-              <button class="rtb-btn" id="rtbHold" type="button" aria-pressed="false"><span id="rtbHoldLab">원본</span></button>
+              <button class="rtb-btn merged-away" id="rtbHold" type="button" aria-pressed="false" hidden><span id="rtbHoldLab">원본</span></button>
               <button class="rtb-btn" id="rtbAdjust" type="button" aria-expanded="false">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>
                 <span class="rtb-lab" id="rtbAdjustLab">조절</span>
@@ -1324,7 +1483,7 @@
             </div>
           </div>
           <!-- 스타일을 고른 뒤에야 저장 버튼이 이 자리에 나타난다(placeFilterDock이 버튼을 옮긴다) -->
-          <div id="saveFloat"><a id="saveDonate" href="https://donate.stripe.com/fZufZha6n4pTfKu45w6Zy02" target="_blank" rel="noopener noreferrer">커피 한 잔 후원하기 ☕</a><span id="saveFloatHint">스타일을 고르면 저장할 수 있어요</span></div>
+          <div id="saveFloat"><a id="saveDonate" href="https://donate.stripe.com/fZufZha6n4pTfKu45w6Zy02" target="_blank" rel="noopener noreferrer">커피 한 잔 후원하기 ☕</a></div>
         </div>
       </div>
       <!-- 보기 토글·저장은 사진 결과 바로 아래 — 모바일·데스크톱 모두 사진 쪽에 둔다 -->
@@ -1333,15 +1492,12 @@
           <button class="btn btn-toggle on" id="compareBtn" type="button" aria-pressed="true">
             <span id="compareLab">전후 비교</span>
             <span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>
-            <span class="toggle-state" aria-hidden="true">ON</span>
           </button>
-          <button class="btn btn-toggle" id="holdBtn" type="button" aria-pressed="false">
+          <button class="btn btn-toggle merged-away" id="holdBtn" type="button" aria-pressed="false" hidden>
             <span id="holdLab">원본 보기</span>
             <span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>
-            <span class="toggle-state" aria-hidden="true">OFF</span>
           </button>
         </div>
-        <span id="saveHint">스타일을 고르면 저장할 수 있어요</span>
         <button class="btn btn-primary" id="downloadBtn" type="button" disabled>저장</button>
       </div>
 
@@ -1399,11 +1555,6 @@
         </div>
       </div>
       <div id="thumbs"></div>
-      <div class="rec-bar" id="recBar" hidden>
-        <span class="rec-badge" id="recBadge">추천</span>
-        <p class="rec-text" id="recText"></p>
-        <div class="rec-chips" id="recChips"></div>
-      </div>
     </section>
 
     <aside class="control-panel" id="controlPanel">
@@ -1413,6 +1564,12 @@
          모바일은 탭을 숨기고 세 그룹을 한 줄로 이어, 아래 표시줄이
          슬라이드 위치에 맞춰 지금 그룹을 알려준다(태블릿·데스크톱은 탭 유지). -->
     <div class="filter-dock" id="filterDock">
+    <!-- 추천은 필터 목록 맨 위에 — 고를 곳 바로 위에서 보이게 -->
+    <div class="rec-bar" id="recBar" hidden>
+        <span class="rec-badge" id="recBadge">추천</span>
+        <p class="rec-text" id="recText"></p>
+        <div class="rec-chips" id="recChips"></div>
+      </div>
     <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="필터 그룹">
       <button type="button" role="tab" id="tabCamera" aria-selected="true"><span id="tabCameraLab">카메라 스타일</span><span class="tab-count" id="tabCameraCount"></span></button>
       <button type="button" role="tab" id="tabCountry" aria-selected="false"><span id="tabCountryLab">국가별</span><span class="tab-count" id="tabCountryCount"></span></button>
@@ -1466,9 +1623,9 @@
             <span><span id="letterboxLab">레터박스 바</span><span class="hint" id="letterboxHint">위아래 검은 바를 넣어 영화 화면처럼</span></span>
             <label class="switch"><input type="checkbox" id="letterbox" checked /><span class="tr"></span></label>
           </div>
-          <div class="seg" id="fmtSeg" role="group" aria-label="파일 형식">
-            <button type="button" id="fmtJpg" class="on">JPG</button>
-            <button type="button" id="fmtPng">PNG</button>
+          <div class="fmt-pick" id="fmtSeg" role="group" aria-label="파일 형식">
+            <button type="button" id="fmtJpg" class="on" aria-pressed="true">JPG</button>
+            <button type="button" id="fmtPng" aria-pressed="false">PNG</button>
           </div>
           <span class="spacer"></span>
           <button class="btn btn-ghost" id="downloadAllBtn" type="button" hidden>전부 저장</button>
@@ -1484,11 +1641,11 @@
     <div class="install-block">
       <h2 id="installPhoneTitle">폰에서도 직접 필갬을 즐기는 방법</h2>
       <ul class="install-steps">
-        <li>
+        <li id="installIosItem">
           <span class="install-plat" id="installIosLab">아이폰</span>
           <p id="installIosText">사파리에서 공유 버튼을 누르고 ‘홈 화면에 추가’를 선택하세요.</p>
         </li>
-        <li>
+        <li id="installAndroidItem">
           <span class="install-plat" id="installAndroidLab">안드로이드</span>
           <p id="installAndroidText">크롬 메뉴(⋮)에서 ‘홈 화면에 추가’ 또는 ‘앱 설치’를 선택하세요.</p>
         </li>
@@ -1498,17 +1655,17 @@
         <span id="installAppBtnLab">앱 설치하기</span>
       </button>
     </div>
-    <div class="install-block">
+    <div class="install-block" id="installDesktopBlock">
       <h2 id="installDesktopTitle">맥·윈도우에서도 설치해서 쓰기</h2>
       <div class="install-downloads">
-        <div class="install-dl-wrap">
+        <div class="install-dl-wrap" id="installMacWrap">
           <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.1.1/Pilgam-1.1.1-universal.dmg" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
             <span class="dl-text"><span class="dl-lab" id="installMacLab">맥용 다운로드</span><span class="dl-sub" id="installMacSub">유니버설 DMG</span></span>
           </a>
           <p class="install-dl-note" id="installMacNote">맥에서 처음 열 때 경고가 뜨면 시스템 설정 → 개인정보 보호 및 보안 → ‘그래도 열기’를 눌러주세요.</p>
         </div>
-        <div class="install-dl-wrap">
+        <div class="install-dl-wrap" id="installWinWrap">
           <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.1.1/Pilgam.Setup.1.1.1.exe" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
             <span class="dl-text"><span class="dl-lab" id="installWinLab">윈도우용 다운로드</span><span class="dl-sub" id="installWinSub">설치 EXE</span></span>
@@ -1547,7 +1704,7 @@
         <span class="no" aria-hidden="true">3</span>
         <div>
           <b id="ob3t">다듬고 비교하기</b>
-          <p id="ob3p">강도 슬라이더로 세기를 조절하고, ‘더 조절’에서 그레인·밝기·비네트를 만질 수 있어요. ‘전후 비교’ 토글을 켜고 사진을 좌우로 끌면 원본과 비교할 수 있고, ‘원본 보기’ 토글로 원본만 볼 수도 있어요. 초기화 버튼으로 기본값으로 되돌립니다.</p>
+          <p id="ob3p">강도 슬라이더로 세기를 조절하고, ‘더 조절’에서 그레인·밝기·비네트를 만질 수 있어요. ‘전후 비교’를 켜고 사진을 좌우로 끌면 원본과 비교할 수 있고, 끈 상태에서 사진을 누르고 있으면 원본이 보여요. 초기화 버튼으로 기본값으로 되돌립니다.</p>
         </div>
       </li>
       <li>
@@ -1834,12 +1991,38 @@ var $ = function(id){ return document.getElementById(id); };
 var view = $("view"), vctx = view.getContext("2d", { willReadFrequently:true });
 
 /* ================= 언어 (한국어 / English / 日本語) ================= */
+/* 터치 기기(폰·태블릿) 여부 — 끌어다 놓기 안내 대신 고르기·찍기 문구를 쓴다 */
+var IS_TOUCH = (function(){
+  try { return window.matchMedia("(hover:none) and (pointer:coarse)").matches; } catch (e) { return false; }
+})();
+/* 데스크톱 설치 안내는 OS를 감지해 맞는 다운로드만 보여 준다(맥/윈도우).
+   폰·리눅스 등 그 밖의 기기는 둘 다 보여 준다. 맥 UA를 쓰는 아이패드는 터치 지점으로 걸러낸다. */
+var DESKTOP_OS = (function(){
+  var ua = navigator.userAgent || "", plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+  if (/Win/i.test(plat) || /Windows/i.test(ua)) return "win";
+  if ((/Mac/i.test(plat) || /Macintosh/i.test(ua)) && !(navigator.maxTouchPoints > 1)) return "mac";
+  return "";
+})();
+if (DESKTOP_OS) document.documentElement.classList.add("os-" + DESKTOP_OS);
+/* 폰 설치 안내도 같은 방식: 아이폰·아이패드면 사파리 안내만, 안드로이드면 크롬 안내만. 그 밖에는 둘 다 */
+var MOBILE_OS = (function(){
+  var ua = navigator.userAgent || "", plat = navigator.platform || "";
+  if (/Android/i.test(ua)) return "android";
+  if (/iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(plat) && navigator.maxTouchPoints > 1)) return "ios";
+  return "";
+})();
+if (MOBILE_OS) document.documentElement.classList.add("os-" + MOBILE_OS);
+/* PC에서는 사진 찍기(웹캠)를 빼고, 폰·태블릿에서만 보여 준다 */
+document.documentElement.classList.toggle("touch", IS_TOUCH);
 var STRINGS = {
   ko: {
-    title:"필갬", save:"저장", donate:"커피 한 잔 후원하기 ☕", helpLabel:"사용법 보기", helpTitle:"사용법", langLabel:"언어 선택",
-    dropOverlay:"여기에 놓으면 바로 변환돼요", photoSection:"사진", uploadLabel:"사진 업로드",
+    title:"필갬", save:"저장", donate:"커피 한 잔 후원하기 ☕", helpLabel:"사용법 보기", helpTitle:"사용법", aboutLabel:"필갬 소개", langLabel:"언어 선택",
+    dropOverlay:"놓으면 바로 필름 톤으로 바꿔드려요", dropAdd:"놓으면 사진이 추가돼요", dropCount:function(n){ return "사진 " + n + "장"; }, dropInvalid:"이미지 파일만 놓을 수 있어요", photoSection:"사진", uploadLabel:"사진 업로드",
     dropBig:"사진을 끌어다 놓으세요",
-    dropSmall:"바로 필름 톤으로 바꿔드려요. 클릭해서 고르거나 복사한 이미지를 붙여넣어도 돼요. 여러 장도 한 번에 돼요. 처리는 이 기기 안에서만 이뤄져요.",
+    dropBigTouch:"사진 한 장, 필름 감성으로",
+    dropSmallTouch:"여기를 눌러 사진을 고르면 바로 필름 톤으로 바꿔드려요.",
+    ob1pTouch:"사진을 고르거나 '사진 찍기'로 바로 찍으면 즉시 변환돼요. 여러 장도 한꺼번에 고를 수 있어요.",
+    dropSmall:"바로 필름 톤으로 바꿔드려요.",
     pick:"사진 선택", sampleTry:"사진 없이 샘플로 체험하기", origAlt:"원본 사진", original:"원본",
     compare:"전후 비교", hold:"원본 보기", addPhoto:"사진 추가", addShort:"추가", camShort:"카메라", back:"뒤로가기", compareShort:"전후", holdShort:"원본", adjust:"조절", pickStyleHint:"스타일을 고르면 저장할 수 있어요", presetRowLabel:"필름 프리셋", tabCamera:"카메라", tabCountry:"국가별", tabFood:"음식", tabPro:"프로", filterTabsLabel:"필터 그룹",
     viewGroup:"보기", inputGroup:"사진 가져오기",
@@ -1851,11 +2034,11 @@ var STRINGS = {
     onboardTitle:"사진 한 장이면,<br/>필름 톤으로 바꿔드려요",
     onboardLead:"필갬은 올린 사진을 후지필름 같은 필름 카메라 색감으로 보정하는 앱이에요.",
     ob1t:"사진 올리기",
-    ob1p:"사진을 끌어다 놓거나 클릭해서 고르면 바로 변환돼요. 복사한 이미지 붙여넣기, 여러 장 한꺼번에, '카메라로 찍기'로 웹캠·내장 카메라 촬영도 됩니다.",
+    ob1p:"사진을 끌어다 놓거나 클릭해서 고르면 바로 변환돼요. 복사한 이미지 붙여넣기, 여러 장 한꺼번에도 됩니다.",
     ob2t:"프리셋 고르기",
     ob2p:"샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지·니콘·라이카 같은 <span class=\"presets\">카메라 스타일 14종</span>과, 관광 랭킹 탑10에 한국을 더한 <span class=\"presets\">국가별 11종</span>, 음식 사진에 맞춘 <span class=\"presets\">음식 6종</span>, 그리고 미리보기로 써볼 수 있는 <span class=\"presets\">프로 10종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.",
     ob3t:"다듬고 비교하기",
-    ob3p:"강도 슬라이더로 세기를 조절하고, ‘더 조절’에서 그레인·밝기·비네트를 만질 수 있어요. ‘전후 비교’ 토글을 켜고 사진을 좌우로 끌면 원본과 비교할 수 있고, ‘원본 보기’ 토글로 원본만 볼 수도 있어요. 초기화 버튼으로 기본값으로 되돌립니다.",
+    ob3p:"강도 슬라이더로 세기를 조절하고, ‘더 조절’에서 그레인·밝기·비네트를 만질 수 있어요. ‘전후 비교’를 켜고 사진을 좌우로 끌면 원본과 비교할 수 있고, 끈 상태에서 사진을 누르고 있으면 원본이 보여요. 초기화 버튼으로 기본값으로 되돌립니다.",
     ob4t:"저장하기",
     ob4p:"사진 아래 ‘저장’을 누르면 원본 해상도 그대로 내려받아요. 사진은 서버로 올라가지 않고 이 기기 안에서만 처리됩니다.",
     onboardSample:"샘플로 체험", onboardStart:"시작하기",
@@ -1869,19 +2052,19 @@ var STRINGS = {
     allSaved:function(n){ return n + "장 전부 저장했어요"; },
     savingProgress:function(i, total){ return "저장 중… " + i + " / " + total; },
     recBadge:"추천",
-    recSky:function(n){ return "푸른 하늘이 많은 사진이라 " + n + " 쪽이 잘 어울려요"; },
-    recGreen:function(n){ return "녹음이 짙은 사진이라 " + n + " 쪽이 잘 어울려요"; },
-    recWarm:function(n){ return "따뜻한 실내 빛이 느껴지는 사진이라 " + n + " 쪽이 잘 어울려요"; },
-    recNight:function(n){ return "어두운 밤 분위기의 사진이라 " + n + " 쪽이 잘 어울려요"; },
-    recPortrait:function(n){ return "인물이 돋보이는 사진이라 " + n + " 쪽이 잘 어울려요"; },
-    recVivid:function(n){ return "색이 선명한 사진이라 " + n + " 쪽이 잘 어울려요"; },
-    recMuted:function(n){ return "차분하고 부드러운 톤의 사진이라 " + n + " 쪽이 잘 어울려요"; },
-    recMono:function(n){ return "명암이 또렷하고 색이 절제된 사진이라 " + n + " 쪽이 잘 어울려요"; },
-    recBright:function(n){ return "밝고 화사한 사진이라 " + n + " 쪽이 잘 어울려요"; },
-    recSunset:function(n){ return "노을빛이 도는 따뜻한 사진이라 " + n + " 쪽이 잘 어울려요"; },
-    recCool:function(n){ return "차갑고 푸른 기운이 도는 사진이라 " + n + " 쪽이 잘 어울려요"; },
-    recGeneral:function(n){ return "이 사진의 무드에는 " + n + " 쪽이 잘 어울려요"; },
-    recFood:function(n){ return "먹음직스러운 색감이 도는 사진이라 " + n + " 쪽이 잘 어울려요"; },
+    recSky:function(n){ return "푸른 하늘이 넓은 사진엔 " + n + " 톤이 잘 맞아요"; },
+    recGreen:function(n){ return "초록이 짙은 사진엔 " + n + " 톤이 잘 맞아요"; },
+    recWarm:function(n){ return "따뜻한 빛이 도는 사진엔 " + n + " 톤이 잘 맞아요"; },
+    recNight:function(n){ return "어둡고 밤 분위기인 사진엔 " + n + " 톤이 잘 맞아요"; },
+    recPortrait:function(n){ return "베이지·살구빛 중간톤이 많은 사진엔 " + n + " 톤이 잘 맞아요"; },
+    recVivid:function(n){ return "색이 선명한 사진엔 " + n + " 톤이 잘 맞아요"; },
+    recMuted:function(n){ return "차분하고 흐린 톤의 사진엔 " + n + " 톤이 잘 맞아요"; },
+    recMono:function(n){ return "명암이 또렷하고 색이 적은 사진엔 " + n + " 톤이 잘 맞아요"; },
+    recBright:function(n){ return "밝고 화사한 사진엔 " + n + " 톤이 잘 맞아요"; },
+    recSunset:function(n){ return "노을처럼 따뜻한 빛이 도는 사진엔 " + n + " 톤이 잘 맞아요"; },
+    recCool:function(n){ return "푸르고 차가운 기운이 도는 사진엔 " + n + " 톤이 잘 맞아요"; },
+    recGeneral:function(n){ return "이 사진엔 " + n + " 톤이 잘 맞아요"; },
+    recFood:function(n){ return "음식 색이 먹음직스러운 사진엔 " + n + " 톤이 잘 맞아요"; },
     camera:"사진 찍기", camClose:"닫기", camSwitch:"카메라 전환", camShoot:"촬영",
     camRetry:"다시 시도", camStarting:"카메라 켜는 중…",
     camHint:"프리셋을 눌러 실시간으로 색감을 바꿔보세요",
@@ -1903,7 +2086,7 @@ var STRINGS = {
     installIosLab:"아이폰", installIos:"사파리에서 공유 버튼을 누르고 ‘홈 화면에 추가’를 선택하세요.",
     installAndroidLab:"안드로이드", installAndroid:"크롬 메뉴(⋮)에서 ‘홈 화면에 추가’ 또는 ‘앱 설치’를 선택하세요.",
     installApp:"앱 설치하기",
-    installDesktopTitle:"맥·윈도우에서도 설치해서 쓰기",
+    installDesktopTitle:"맥·윈도우에서도 설치해서 쓰기", installDesktopTitleMac:"맥에서도 설치해서 쓰기", installDesktopTitleWin:"윈도우에서도 설치해서 쓰기",
     installMac:"맥용 다운로드", installMacSub:"유니버설 DMG",
     installMacNote:"맥에서 처음 열 때 경고가 뜨면 시스템 설정 → 개인정보 보호 및 보안 → ‘그래도 열기’를 눌러주세요.",
     installWin:"윈도우용 다운로드", installWinSub:"설치 EXE",
@@ -1912,10 +2095,13 @@ var STRINGS = {
     updateDownload:"새 버전이 나왔어요 — 다운로드", updateClose:"알림 닫기"
   },
   en: {
-    title:"Pilgam", save:"Save", donate:"Buy me a coffee ☕", helpLabel:"How to use", helpTitle:"How to use", langLabel:"Language",
-    dropOverlay:"Drop here to convert instantly", photoSection:"Photo", uploadLabel:"Upload photo",
+    title:"Pilgam", save:"Save", donate:"Buy me a coffee ☕", helpLabel:"How to use", helpTitle:"How to use", aboutLabel:"About Pilgam", langLabel:"Language",
+    dropOverlay:"Drop to give it a film look", dropAdd:"Drop to add photos", dropCount:function(n){ return n === 1 ? "1 photo" : n + " photos"; }, dropInvalid:"Only image files can be dropped", photoSection:"Photo", uploadLabel:"Upload photo",
     dropBig:"Drop your photo here",
-    dropSmall:"We will give it a film look right away. Click to choose, or paste a copied image. Multiple photos work too. Everything is processed on this device.",
+    dropBigTouch:"One photo, a film look",
+    dropSmallTouch:"Tap here to choose a photo and we will give it a film look right away.",
+    ob1pTouch:"Choose a photo or shoot one with 'Take a photo' and it is converted right away. You can pick several at once.",
+    dropSmall:"We will give it a film look right away.",
     pick:"Choose photo", sampleTry:"Try the sample without a photo", origAlt:"Original photo", original:"Original",
     compare:"Before / after", hold:"Original", addPhoto:"Add photo", addShort:"Add", camShort:"Camera", back:"Back", compareShort:"Compare", holdShort:"Original", adjust:"Adjust", pickStyleHint:"Pick a style to save", presetRowLabel:"Film presets", tabCamera:"Camera", tabCountry:"Countries", tabFood:"Food", tabPro:"Pro", filterTabsLabel:"Filter group",
     viewGroup:"View", inputGroup:"Add photos",
@@ -1927,11 +2113,11 @@ var STRINGS = {
     onboardTitle:"One photo,<br/>turned into film tones",
     onboardLead:"Pilgam grades your photos with the colors of film cameras like Fujifilm.",
     ob1t:"Add a photo",
-    ob1p:"Drop a photo or click to choose and it is converted right away. Pasting copied images, adding several at once, and shooting with your webcam or built-in camera via 'Take a photo' also work.",
+    ob1p:"Drop a photo or click to choose and it is converted right away. Pasting copied images, and adding several at once also work.",
     ob2t:"Pick a preset",
     ob2p:"Compare colors on thumbnails of a sample photo with each filter applied. There are <span class=\"presets\">14 camera styles</span> like Fuji, Nikon, and Leica, plus <span class=\"presets\">11 country filters</span> — the top 10 most-visited countries and Korea — and <span class=\"presets\">6 food filters</span> tuned for dishes, plus <span class=\"presets\">10 Pro presets</span> you can preview freely. The country filters each translate that country's climate and light into color. When you add a photo, three presets that fit its mood are marked as recommendations.",
     ob3t:"Fine-tune and compare",
-    ob3p:"Use the intensity slider for strength, and ‘More adjustments’ for grain, brightness, and vignette. Turn on the ‘Before / after’ toggle and drag across the photo to compare with the original, or use the ‘Show original’ toggle to see only the original. Reset to defaults anytime.",
+    ob3p:"Use the intensity slider for strength, and ‘More adjustments’ for grain, brightness, and vignette. Turn on ‘Before / after’ and drag across the photo to compare with the original. With it off, press and hold the photo to see the original. Reset to defaults anytime.",
     ob4t:"Save",
     ob4p:"Tap ‘Save’ below the photo to download at full original resolution. Your photos never leave this device — everything is processed locally.",
     onboardSample:"Try sample", onboardStart:"Get started",
@@ -1947,9 +2133,9 @@ var STRINGS = {
     recBadge:"Pick",
     recSky:function(n){ return "Lots of blue sky in this one — " + n + " suits it well"; },
     recGreen:function(n){ return "Rich greenery here — " + n + " suits it well"; },
-    recWarm:function(n){ return "Warm indoor light in this shot — " + n + " suits it well"; },
+    recWarm:function(n){ return "Warm light in this shot — " + n + " suits it well"; },
     recNight:function(n){ return "A dark, nighttime mood — " + n + " suits it well"; },
-    recPortrait:function(n){ return "A person stands out in this photo — " + n + " suits it well"; },
+    recPortrait:function(n){ return "Lots of warm beige midtones — " + n + " suits it well"; },
     recVivid:function(n){ return "Bold, vivid colors here — " + n + " suits it well"; },
     recMuted:function(n){ return "Calm, soft tones in this photo — " + n + " suits it well"; },
     recMono:function(n){ return "Strong contrast with restrained color — " + n + " suits it well"; },
@@ -1979,7 +2165,7 @@ var STRINGS = {
     installIosLab:"iPhone", installIos:"In Safari, tap the Share button and choose ‘Add to Home Screen’.",
     installAndroidLab:"Android", installAndroid:"In Chrome, open the ⋮ menu and choose ‘Add to Home screen’ or ‘Install app’.",
     installApp:"Install the app",
-    installDesktopTitle:"Install on Mac & Windows",
+    installDesktopTitle:"Install on Mac & Windows", installDesktopTitleMac:"Install on your Mac", installDesktopTitleWin:"Install on Windows",
     installMac:"Download for Mac", installMacSub:"Universal DMG",
     installMacNote:"If you see a warning when opening it on Mac for the first time, go to System Settings → Privacy & Security and click ‘Open Anyway’.",
     installWin:"Download for Windows", installWinSub:"Installer EXE",
@@ -1988,10 +2174,13 @@ var STRINGS = {
     updateDownload:"A new version is available — Download", updateClose:"Dismiss"
   },
   ja: {
-    title:"Pilgam", save:"保存", donate:"コーヒー一杯で応援 ☕", helpLabel:"使い方を見る", helpTitle:"使い方", langLabel:"言語",
-    dropOverlay:"ここにドロップするとすぐ変換されます", photoSection:"写真", uploadLabel:"写真をアップロード",
+    title:"Pilgam", save:"保存", donate:"コーヒー一杯で応援 ☕", helpLabel:"使い方を見る", helpTitle:"使い方", aboutLabel:"Pilgamについて", langLabel:"言語",
+    dropOverlay:"ドロップするとすぐフィルム調に", dropAdd:"ドロップで写真を追加", dropCount:function(n){ return "写真" + n + "枚"; }, dropInvalid:"画像ファイルのみドロップできます", photoSection:"写真", uploadLabel:"写真をアップロード",
     dropBig:"写真をここにドロップ",
-    dropSmall:"すぐにフィルム調に変換します。クリックして選んだり、コピーした画像を貼り付けたりもできます。複数枚まとめてもOKです。処理はこの端末の中だけで行われます。",
+    dropBigTouch:"写真一枚を、フィルムの雰囲気に",
+    dropSmallTouch:"ここをタップして写真を選ぶと、すぐにフィルム調に変換します。",
+    ob1pTouch:"写真を選ぶか「写真を撮る」で撮影すると、すぐに変換されます。複数枚まとめて選べます。",
+    dropSmall:"すぐにフィルム調に変換します。",
     pick:"写真を選ぶ", sampleTry:"写真なしでサンプルを試す", origAlt:"元の写真", original:"元画像",
     compare:"前後比較", hold:"元画像を見る", addPhoto:"写真を追加", addShort:"追加", camShort:"カメラ", back:"戻る", compareShort:"前後", holdShort:"元画像", adjust:"調整", pickStyleHint:"スタイルを選ぶと保存できます", presetRowLabel:"フィルムプリセット", tabCamera:"カメラ", tabCountry:"国別", tabFood:"フード", tabPro:"プロ", filterTabsLabel:"フィルターグループ",
     viewGroup:"表示", inputGroup:"写真を追加",
@@ -2003,11 +2192,11 @@ var STRINGS = {
     onboardTitle:"写真1枚で、<br/>フィルム調に変換",
     onboardLead:"Pilgamは、アップした写真を富士フイルムのようなフィルムカメラの色味に補正するアプリです。",
     ob1t:"写真をアップ",
-    ob1p:"写真をドラッグ＆ドロップするかクリックして選ぶと、すぐに変換されます。コピーした画像の貼り付け、複数枚まとめて、「カメラで撮る」でのウェブカメラ・内蔵カメラ撮影もOKです。",
+    ob1p:"写真をドラッグ＆ドロップするかクリックして選ぶと、すぐに変換されます。コピーした画像の貼り付け、複数枚まとめてもOKです。",
     ob2t:"プリセットを選ぶ",
     ob2p:"サンプル写真にフィルターを適用したサムネイルで色味を比べて選べます。富士・ニコン・ライカなどの<span class=\"presets\">カメラスタイル14種類</span>と、観光ランキング上位10か国に韓国を加えた<span class=\"presets\">国別11種類</span>、料理写真に合わせた<span class=\"presets\">フード6種類</span>、そして自由にプレビューできる<span class=\"presets\">プロ10種類</span>があります。国別は各国の気温・天気・光を色味に移したものです。写真をアップすると、ムードに合う3種類をおすすめとして表示します。",
     ob3t:"調整と比較",
-    ob3p:"強さスライダーで効き具合を、「詳細調整」でグレイン・明るさ・ビネットを調整できます。「前後比較」トグルをオンにして写真を左右にドラッグすると元画像と比較でき、「元画像を見る」トグルで元画像だけも表示できます。リセットで初期値に戻ります。",
+    ob3p:"強さスライダーで効き具合を、「詳細調整」でグレイン・明るさ・ビネットを調整できます。「前後比較」をオンにして写真を左右にドラッグすると元画像と比較でき、オフのときは写真を長押しすると元画像が見られます。リセットで初期値に戻ります。",
     ob4t:"保存する",
     ob4p:"写真の下の「保存」を押すと、元の解像度のままダウンロードできます。写真はサーバーに送られず、この端末の中だけで処理されます。",
     onboardSample:"サンプルを試す", onboardStart:"はじめる",
@@ -2023,9 +2212,9 @@ var STRINGS = {
     recBadge:"おすすめ",
     recSky:function(n){ return "青空が多い写真なので、" + n + "がよく合います"; },
     recGreen:function(n){ return "緑が濃い写真なので、" + n + "がよく合います"; },
-    recWarm:function(n){ return "温かい室内光を感じる写真なので、" + n + "がよく合います"; },
+    recWarm:function(n){ return "温かい光を感じる写真なので、" + n + "がよく合います"; },
     recNight:function(n){ return "暗い夜の雰囲気の写真なので、" + n + "がよく合います"; },
-    recPortrait:function(n){ return "人物が際立つ写真なので、" + n + "がよく合います"; },
+    recPortrait:function(n){ return "ベージュ系の暖かい中間調が多い写真なので、" + n + "がよく合います"; },
     recVivid:function(n){ return "色が鮮やかな写真なので、" + n + "がよく合います"; },
     recMuted:function(n){ return "落ち着いた柔らかいトーンの写真なので、" + n + "がよく合います"; },
     recMono:function(n){ return "明暗がはっきりして色が抑えられた写真なので、" + n + "がよく合います"; },
@@ -2055,7 +2244,7 @@ var STRINGS = {
     installIosLab:"iPhone", installIos:"Safariで共有ボタンをタップし、「ホーム画面に追加」を選んでください。",
     installAndroidLab:"Android", installAndroid:"Chromeのメニュー（⋮）から「ホーム画面に追加」または「アプリをインストール」を選んでください。",
     installApp:"アプリをインストール",
-    installDesktopTitle:"Mac・Windowsでもインストールして使う",
+    installDesktopTitle:"Mac・Windowsでもインストールして使う", installDesktopTitleMac:"Macでもインストールして使う", installDesktopTitleWin:"Windowsでもインストールして使う",
     installMac:"Mac版をダウンロード", installMacSub:"ユニバーサルDMG",
     installMacNote:"Macで初めて開くときに警告が出たら、システム設定 → プライバシーとセキュリティ →「このまま開く」を押してください。",
     installWin:"Windows版をダウンロード", installWinSub:"インストーラーEXE",
@@ -2149,10 +2338,12 @@ var PRESET_I18N = {
              ja:{name:"パステル", group:"プロ", desc:"柔らかく明るいパステルトーン"} }
 };
 var LANG_KEY = "pilgam:lang";
-/* 헤더에서 직접 고른 언어만 저장된다. 저장값이 없으면 매 방문 브라우저 설정을 따른다. */
+/* 언어는 브라우저 언어로 정한다. 지구본 메뉴에서 직접 고른 언어는 이번 방문(탭)에서만 유지되고,
+   다음 방문은 다시 브라우저 언어를 따른다. 예전 버전이 영구 저장한 값은 지운다. */
+try { localStorage.removeItem(LANG_KEY); } catch (e) {}
 function manualLang(){
   try {
-    var saved = localStorage.getItem(LANG_KEY);
+    var saved = sessionStorage.getItem(LANG_KEY);
     if (saved === "ko" || saved === "en" || saved === "ja") return saved;
   } catch (e) {}
   return null;
@@ -2173,6 +2364,10 @@ function detectLang(){
   return manualLang() || browserLang();
 }
 var lang = detectLang();
+try { if (document.fonts && document.fonts.load){
+  document.fonts.load('27px "Black Han Sans"', "필갬");
+  document.fonts.load('27px "Black Han Sans"', "PILGAM");
+} } catch (e) {}
 function t(key){
   var v = STRINGS[lang][key];
   if (typeof v === "function") return v.apply(null, Array.prototype.slice.call(arguments, 1));
@@ -2194,7 +2389,7 @@ function pGroup(p){ return lang === "ko" ? p.group : PRESET_I18N[p.id][lang].gro
 function pDesc(p){ return lang === "ko" ? p.desc : PRESET_I18N[p.id][lang].desc; }
 function applyLanguage(next, save){
   lang = next;
-  if (save){ try { localStorage.setItem(LANG_KEY, lang); } catch (e) {} }
+  if (save){ try { sessionStorage.setItem(LANG_KEY, lang); } catch (e) {} }
   document.documentElement.lang = lang;
   document.title = t("title");
   var logoWord = lang === "ko" ? "필갬" : "PILGAM";
@@ -2203,8 +2398,8 @@ function applyLanguage(next, save){
   $("appTitle").setAttribute("aria-label", t("title"));
   $("appTitle").classList.toggle("latin", lang !== "ko");
   $("onboardLogo").classList.toggle("latin", lang !== "ko");
-  $("dropOverlay").textContent = t("dropOverlay");
   $("langSeg").setAttribute("aria-label", t("langLabel"));
+  $("langBtn").setAttribute("aria-label", t("langLabel"));
   Array.prototype.forEach.call($("langSeg").querySelectorAll("button"), function(b){
     var on = b.dataset.lang === lang;
     b.classList.toggle("on", on);
@@ -2212,8 +2407,7 @@ function applyLanguage(next, save){
   });
   $("updateText").textContent = t("updateDownload");
   $("updateClose").setAttribute("aria-label", t("updateClose"));
-  $("helpBtn").setAttribute("aria-label", t("helpLabel"));
-  $("helpBtn").title = t("helpTitle");
+  $("helpBtn").setAttribute("aria-label", t("aboutLabel"));
   if (!state.busy) $("downloadBtn").textContent = t("save");
   $("donateBtn").textContent = t("donate");
   $("saveDonate").textContent = t("donate");
@@ -2224,7 +2418,7 @@ function applyLanguage(next, save){
   $("installAndroidLab").textContent = t("installAndroidLab");
   $("installAndroidText").textContent = t("installAndroid");
   $("installAppBtnLab").textContent = t("installApp");
-  $("installDesktopTitle").textContent = t("installDesktopTitle");
+  $("installDesktopTitle").textContent = t(DESKTOP_OS === "mac" ? "installDesktopTitleMac" : DESKTOP_OS === "win" ? "installDesktopTitleWin" : "installDesktopTitle");
   $("installMacLab").textContent = t("installMac");
   $("installMacSub").textContent = t("installMacSub");
   $("installMacNote").textContent = t("installMacNote");
@@ -2233,8 +2427,9 @@ function applyLanguage(next, save){
   $("installWinNote").textContent = t("installWinNote");
   $("photoSection").setAttribute("aria-label", t("photoSection"));
   $("dropzone").setAttribute("aria-label", t("uploadLabel"));
-  $("dropBig").textContent = t("dropBig");
-  $("dropSmall").innerHTML = t("dropSmall");
+  /* 터치 기기에는 끌어다 놓기·클릭·붙여넣기 안내가 맞지 않아 고르기·찍기 문구로 바꾼다 */
+  $("dropBig").textContent = t(IS_TOUCH ? "dropBigTouch" : "dropBig");
+  $("dropSmall").innerHTML = t(IS_TOUCH ? "dropSmallTouch" : "dropSmall");
   $("pickBtnLab").textContent = t("pick");
   $("sampleBtn").textContent = t("sampleTry");
   $("origImg").alt = t("origAlt");
@@ -2254,8 +2449,6 @@ function applyLanguage(next, save){
   $("rtbAdjustLab").textContent = t("adjust");
   $("rtbAdjust").setAttribute("aria-label", t("more"));
   $("adjustClose").setAttribute("aria-label", t("camClose"));
-  $("saveHint").textContent = t("pickStyleHint");
-  $("saveFloatHint").textContent = t("pickStyleHint");
   $("viewGroup").setAttribute("aria-label", t("viewGroup"));
   $("inputGroup").setAttribute("aria-label", t("inputGroup"));
   $("addBtnLab").textContent = t("addPhoto");
@@ -2296,7 +2489,7 @@ function applyLanguage(next, save){
   $("onboardClose").setAttribute("aria-label", t("onboardClose"));
   $("onboardTitle").innerHTML = t("onboardTitle");
   $("onboardLead").textContent = t("onboardLead");
-  $("ob1t").textContent = t("ob1t"); $("ob1p").textContent = t("ob1p");
+  $("ob1t").textContent = t("ob1t"); $("ob1p").textContent = t(IS_TOUCH ? "ob1pTouch" : "ob1p");
   $("ob2t").textContent = t("ob2t"); $("ob2p").innerHTML = t("ob2p");
   $("ob3t").textContent = t("ob3t"); $("ob3p").textContent = t("ob3p");
   $("ob4t").textContent = t("ob4t"); $("ob4p").textContent = t("ob4p");
@@ -2317,8 +2510,23 @@ function applyLanguage(next, save){
   renderRecommendations();
   updateCompare();
 }
+/* 지구본 메뉴: 누르면 열리고, 고르거나 바깥을 누르거나 Esc면 닫힌다 */
+function setLangMenu(open){
+  $("langSeg").hidden = !open;
+  $("langBtn").setAttribute("aria-expanded", open ? "true" : "false");
+}
+$("langBtn").addEventListener("click", function(e){
+  e.stopPropagation();
+  setLangMenu($("langSeg").hidden);
+});
+document.addEventListener("click", function(e){
+  if (!$("langSeg").hidden && !e.target.closest(".lang-wrap")) setLangMenu(false);
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && !$("langSeg").hidden){ setLangMenu(false); $("langBtn").focus(); }
+});
 Array.prototype.forEach.call($("langSeg").querySelectorAll("button"), function(b){
-  b.addEventListener("click", function(){ applyLanguage(b.dataset.lang, true); });
+  b.addEventListener("click", function(){ applyLanguage(b.dataset.lang, true); setLangMenu(false); });
 });
 /* 방문 중 브라우저 언어 설정이 바뀌어도, 직접 고른 적 없으면 따라간다 */
 window.addEventListener("languagechange", function(){
@@ -2332,7 +2540,17 @@ for (var ni = 0; ni < NOISE.length; ni++)
   NOISE[ni] = (Math.random() + Math.random() + Math.random()) / 1.5 - 1;
 
 function toast(msg){
-  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  var t = $("toast"); t.textContent = msg;
+  /* 모바일 결과 화면에서는 하단 스타일 스트립·저장 버튼보다 위에 띄워 가리지 않는다 */
+  var top = Infinity;
+  if (filterDockInOverlay()){
+    ["dockBar", "saveFloat"].forEach(function(id){
+      var r = $(id) && $(id).getBoundingClientRect();
+      if (r && r.height) top = Math.min(top, r.top);
+    });
+  }
+  t.style.bottom = top < Infinity ? (window.innerHeight - top + 12) + "px" : "";
+  t.classList.add("show");
   clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2600);
 }
 function clamp01(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
@@ -2699,7 +2917,7 @@ function placeFilterDock(){
   if (full){
     if (thumbs.parentElement !== $("stage")) $("stage").appendChild(thumbs);
   } else if (thumbs.parentElement !== $("photoSection")){
-    $("photoSection").insertBefore(thumbs, $("recBar"));
+    $("photoSection").appendChild(thumbs);
   }
 }
 if (filterOverlayMq.addEventListener) filterOverlayMq.addEventListener("change", function(){
@@ -2819,8 +3037,7 @@ function layoutStage(){
      전체 UI가 화면 정중앙에 앉도록 제한한다(넓은 화면 기준 여백 합 ≈ 232px) */
   var extra = 0;
   if (window.innerWidth >= 1024){
-    /* 추천 바·썸네일이 사진 아래에 붙으면 그만큼 박스를 낮춰 전체가 중앙에 앉게 한다 */
-    if (!$("recBar").hidden) extra += $("recBar").offsetHeight + 18;
+    /* 썸네일이 사진 아래에 붙으면 그만큼 박스를 낮춰 전체가 중앙에 앉게 한다(추천은 필터 위로 옮겼다) */
     if ($("thumbs").children.length) extra += $("thumbs").offsetHeight + 14;
   }
   var ar = item.w / item.h;
@@ -2846,7 +3063,7 @@ function layoutStage(){
   stage.style.height = boxH + "px";
   /* 사진 아래 요소(보기 토글·썸네일·추천)도 박스와 같은 그리드 폭으로 좌우 라인을 맞춘다.
      stage-bar(입력 그룹)가 오른쪽 패널로 옮겨진 넓은 화면에서는 패널 폭을 그대로 쓴다. */
-  ["viewBar", "recBar"].forEach(function(id){
+  ["viewBar"].forEach(function(id){
     var el = $(id);
     el.style.width = w + "px";
     el.style.marginLeft = "0";
@@ -2881,7 +3098,6 @@ window.addEventListener("resize", layoutStage);
 function syncViewToggle(btn, on){
   btn.classList.toggle("on", on);
   btn.setAttribute("aria-pressed", on ? "true" : "false");
-  btn.querySelector(".toggle-state").textContent = on ? "ON" : "OFF";
 }
 function updateCompare(){
   var pos = state.original ? 100 : (state.compare ? state.comparePos : 0);
@@ -2949,8 +3165,10 @@ function selectItem(idx){
   /* 샘플 사진을 보고 있을 때만 저작자 표기 칩을 사진 위에 띄운다 */
   $("sampleCredit").hidden = !item.isSample;
   $("downloadBtn").disabled = false;
-  /* 저장 버튼은 이 사진에서 스타일을 고른 뒤에야 나타난다 */
-  document.body.classList.toggle("style-chosen", !!item.styleChosen);
+  /* 사진을 열면 기본 스타일이 이미 적용·체크돼 있으므로 저장 버튼을 바로 보여 준다
+     (전에는 다시 눌러야 나타나서 '스타일을 고르면 저장' 안내와 체크 표시가 엇갈렸다) */
+  item.styleChosen = true;
+  document.body.classList.add("style-chosen");
   $("controlPanel").classList.remove("adjust-open");
   $("rtbAdjust").setAttribute("aria-expanded", "false");
   $("camAdjustBtn").setAttribute("aria-expanded", "false");
@@ -3101,11 +3319,12 @@ function analyzePhoto(item){
       add("vhs", neonR * 8 + darkR * 1.5, "recNight");
       add("y2k", coolR * 3 + darkR * 1.5, "recCool");
     }
-    /* 인물 (피부톤 비중) */
-    if (skinR > .07){
-      add("olympus", Math.min(3, skinR * 14), "recPortrait");
-      add("cozy", Math.min(2.6, skinR * 11), "recPortrait");
-      add("instant", Math.min(2, skinR * 8), "recPortrait");
+    /* 베이지·살구빛 중간톤 비중 — 색만으로는 인물인지 알 수 없어(아스팔트·나무·모래도 걸린다)
+       문턱을 높이고 점수를 낮췄다. 안내 문구도 '인물'이라고 단정하지 않는다. */
+    if (skinR > .12){
+      add("olympus", Math.min(1.6, skinR * 8), "recPortrait");
+      add("cozy", Math.min(1.4, skinR * 7), "recPortrait");
+      add("instant", Math.min(1.2, skinR * 6), "recPortrait");
     }
     /* 선명한 색 / 차분한 톤 / 강한 명암 */
     if (avgS > .34 && avgL > .35){
@@ -3150,10 +3369,10 @@ function analyzePhoto(item){
       add("uk", darkR * 2 + coolR * 2, "recCool");
       add("france", darkR * 1.5, "recNight");
     }
-    if (skinR > .07){
-      add("france", Math.min(2.4, skinR * 10), "recPortrait");
-      add("japan", Math.min(2.2, skinR * 9), "recPortrait");
-      add("korea", Math.min(2, skinR * 8), "recPortrait");
+    if (skinR > .12){
+      add("france", Math.min(1.3, skinR * 6), "recPortrait");
+      add("japan", Math.min(1.2, skinR * 5.5), "recPortrait");
+      add("korea", Math.min(1.1, skinR * 5), "recPortrait");
     }
     if (avgS > .34 && avgL > .35){
       add("mexico", (avgS - .3) * 8, "recVivid");
@@ -3351,6 +3570,26 @@ function renderPresets(){
   if (grouped) updateStripGroup(presetCat(state.preset));
   /* 오버레이 스트립은 다시 그릴 때마다 스크롤이 초기화되므로 선택 위치로 되돌린다 */
   scrollActivePreset();
+}
+/* 첫 화면 배경: 샘플 사진에 클래식 크롬을 입혀 '이렇게 바뀐다'를 미리 보여 준다 */
+function buildDropBg(){
+  var p = presetById("chrome");
+  if (!p) return;
+  loadImage(SAMPLE_SRC).then(function(img){
+    var W = Math.min(1400, img.naturalWidth), H = Math.round(W * img.naturalHeight / img.naturalWidth);
+    var c = document.createElement("canvas"); c.width = W; c.height = H;
+    var ctx = c.getContext("2d", { willReadFrequently:true });
+    ctx.drawImage(img, 0, 0, W, H);
+    var data = ctx.getImageData(0, 0, W, H);
+    var opts = { intensity:85, grain:p.grain, bright:0, vignette:p.vignette, letterbox:false };
+    return grade(data, p, opts).then(function(){
+      ctx.putImageData(data, 0, 0);
+      finish(c, p, opts);
+      var bg = $("dropBg");
+      bg.style.backgroundImage = "url(" + c.toDataURL("image/jpeg", .85) + ")";
+      bg.classList.add("ready");
+    });
+  }).catch(function(){ /* 실패하면 원래의 어두운 배경 그대로 */ });
 }
 function buildPresetThumbs(){
   loadImage(SAMPLE_SRC).then(function(img){
@@ -3800,20 +4039,55 @@ fileInput.addEventListener("change", function(){
   fileInput.value = "";
 });
 
+/* 파일 끌어오기: 파일일 때만 화면 전체에 안내를 띄우고, 장수·이미지 여부를 미리 보여 준다.
+   페이지 안 글자·링크를 끄는 건 무시한다. */
 var dragDepth = 0;
-window.addEventListener("dragenter", function(e){
-  e.preventDefault(); dragDepth++;
-  $("dropOverlay").classList.add("show");
+function dragHasFiles(e){
+  var types = e.dataTransfer && e.dataTransfer.types;
+  return !!types && Array.prototype.indexOf.call(types, "Files") !== -1;
+}
+function showDropOverlay(e){
+  var items = Array.prototype.filter.call((e.dataTransfer && e.dataTransfer.items) || [], function(it){ return it.kind === "file"; });
+  var images = items.filter(function(it){ return !it.type || it.type.indexOf("image/") === 0; }).length;
+  var invalid = items.length > 0 && images === 0;
+  var ov = $("dropOverlay");
+  ov.classList.toggle("invalid", invalid);
+  $("dropTitle").textContent = invalid ? t("dropInvalid") : t(state.items.length ? "dropAdd" : "dropOverlay");
+  $("dropCount").textContent = !invalid && images > 1 ? t("dropCount", images) : "";
+  ov.classList.remove("leaving");
+  ov.classList.add("show");
   $("dropzone").classList.add("drag");
+}
+function hideDropOverlay(dropped){
+  var ov = $("dropOverlay");
+  $("dropzone").classList.remove("drag");
+  if (!ov.classList.contains("show")) return;
+  if (dropped && !ov.classList.contains("invalid")){
+    ov.classList.add("leaving");
+    setTimeout(function(){ ov.classList.remove("show", "leaving"); }, 220);
+  } else {
+    ov.classList.remove("show");
+  }
+}
+window.addEventListener("dragenter", function(e){
+  if (!dragHasFiles(e)) return;
+  e.preventDefault(); dragDepth++;
+  showDropOverlay(e);
 });
 window.addEventListener("dragleave", function(e){
+  if (!dragHasFiles(e)) return;
   dragDepth--;
-  if (dragDepth <= 0){ dragDepth = 0; $("dropOverlay").classList.remove("show"); $("dropzone").classList.remove("drag"); }
+  if (dragDepth <= 0){ dragDepth = 0; hideDropOverlay(false); }
 });
-window.addEventListener("dragover", function(e){ e.preventDefault(); });
+window.addEventListener("dragover", function(e){
+  if (!dragHasFiles(e)) return;
+  e.preventDefault();
+  e.dataTransfer.dropEffect = $("dropOverlay").classList.contains("invalid") ? "none" : "copy";
+});
 window.addEventListener("drop", function(e){
+  if (!dragHasFiles(e)) return;
   e.preventDefault(); dragDepth = 0;
-  $("dropOverlay").classList.remove("show"); $("dropzone").classList.remove("drag");
+  hideDropOverlay(true);
   if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
 });
 document.addEventListener("paste", function(e){
@@ -3831,8 +4105,14 @@ function stagePos(e){
   var r = $("stageFrame").getBoundingClientRect();
   return Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100));
 }
+/* 전후 비교가 꺼져 있을 때는 사진을 누르고 있는 동안 원본을 보여 준다(원본 보기 토글을 대신한다) */
+var peeking = false;
+function endPeek(){ if (peeking){ peeking = false; state.original = false; updateCompare(); } }
 stage.addEventListener("pointerdown", function(e){
-  if (!state.compare) return;
+  if (!state.compare){
+    if (e.button === 0 && state.items[state.current]){ peeking = true; state.original = true; updateCompare(); }
+    return;
+  }
   dragging = true; stage.setPointerCapture(e.pointerId);
   state.comparePos = stagePos(e); updateCompare();
 });
@@ -3840,8 +4120,9 @@ stage.addEventListener("pointermove", function(e){
   if (!dragging) return;
   state.comparePos = stagePos(e); updateCompare();
 });
-stage.addEventListener("pointerup", function(){ dragging = false; });
-stage.addEventListener("pointercancel", function(){ dragging = false; });
+stage.addEventListener("pointerup", function(){ dragging = false; endPeek(); });
+stage.addEventListener("pointerleave", endPeek);
+stage.addEventListener("pointercancel", function(){ dragging = false; endPeek(); });
 
 /* 보기 토글: 전후 비교와 원본 보기는 서로 배타적 (둘 다 꺼지면 보정 결과만) */
 $("compareBtn").addEventListener("click", function(){
@@ -3926,9 +4207,11 @@ $("letterbox").addEventListener("change", function(){
 /* 형식 + 저장 */
 $("fmtJpg").addEventListener("click", function(){
   state.format = "jpg"; this.classList.add("on"); $("fmtPng").classList.remove("on");
+  this.setAttribute("aria-pressed", "true"); $("fmtPng").setAttribute("aria-pressed", "false");
 });
 $("fmtPng").addEventListener("click", function(){
   state.format = "png"; this.classList.add("on"); $("fmtJpg").classList.remove("on");
+  this.setAttribute("aria-pressed", "true"); $("fmtJpg").setAttribute("aria-pressed", "false");
 });
 $("downloadBtn").addEventListener("click", function(){
   var item = state.items[state.current];
@@ -4011,7 +4294,7 @@ document.addEventListener("keydown", function(e){
       bar.style.width = ""; bar.style.marginLeft = ""; bar.style.marginRight = "";
     } else {
       /* 썸네일은 결과 화면에서 사진 위로 옮겨져 있을 수 있어 기준점으로 쓰지 않는다 */
-      section.insertBefore(bar, $("recBar"));
+      section.insertBefore(bar, $("thumbs").parentElement === section ? $("thumbs") : null);
     }
     layoutStage();   /* 옮긴 자리에 맞춰 사진·아래 요소 폭을 다시 맞춘다 */
   }
@@ -4144,6 +4427,7 @@ $("updateClose").addEventListener("click", function(){
 
 applyLanguage(lang);
 buildPresetThumbs();
+buildDropBg();
 checkForUpdate();
 /* 첫 화면은 선택 박스만 — 안내는 도움말(?)에서 연다 */
 </script>
