@@ -11,6 +11,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="필갬" />
+<script>
+/* 설치된 앱(PWA standalone·Electron)으로 실행 중이면 하단 설치 안내를 처음부터 숨긴다.
+   일반 브라우저로 열었을 때만 설치 안내가 보인다. */
+(function(){
+  var standalone = false;
+  try { standalone = window.matchMedia("(display-mode: standalone)").matches; } catch (e) {}
+  var electron = false;
+  try { electron = !!(window.process && window.process.versions && window.process.versions.electron); } catch (e) {}
+  if (standalone || window.navigator.standalone === true || electron || /Electron\//i.test(window.navigator.userAgent || ""))
+    document.documentElement.classList.add("installed-app");
+})();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c0b'/%3E%3Cg fill='%23f7f1e3'%3E%3Crect x='12' y='16' width='30' height='7'/%3E%3Crect x='14' y='16' width='7' height='33'/%3E%3Crect x='33' y='16' width='7' height='33'/%3E%3Crect x='14' y='31' width='26' height='6'/%3E%3C/g%3E%3Ccircle cx='51' cy='15' r='7' fill='%23e60023'/%3E%3C/svg%3E" />
 <title>필갬 Pilgam — 사진 한 장, 필름 감성으로</title>
 <meta name="description" content="사진을 올리면 필름 카메라·국가별 빛·음식 감성으로 자동 변환. 모든 처리는 기기 안에서만.">
@@ -1106,6 +1118,65 @@
   .site-credit a.donate-btn:hover{opacity:1;border-color:var(--accent);color:#fff;}
   .site-credit a.donate-btn:active{transform:scale(.97);}
   .site-credit a.donate-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  /* ---------- 하단 설치 안내 ----------
+     메인 박스 밖, 카피라이트 위에 둔다. 일반 브라우저에서만 보이고
+     설치된 앱(PWA standalone·Electron)에서는 html.installed-app로 숨긴다.
+     PC는 폰 안내 / 맥·윈도우 다운로드 두 열, 모바일은 가운데 정렬 한 열. */
+  .install-section{
+    margin-top:36px;padding-top:28px;border-top:1px solid var(--line);
+    display:grid;grid-template-columns:1fr 1fr;gap:20px 44px;
+  }
+  html.installed-app .install-section{display:none;}
+  .install-block h2{margin:0 0 14px;font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4;}
+  .install-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;}
+  .install-steps li{display:flex;gap:12px;align-items:flex-start;}
+  .install-plat{
+    flex:none;min-width:64px;text-align:center;padding:4px 10px;border-radius:999px;
+    background:var(--chip);border:1px solid var(--chip-line);
+    font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.4;
+  }
+  .install-steps p{margin:2px 0 0;font-size:13.5px;line-height:1.65;color:var(--sub);}
+  html[lang="ko"] .install-steps p{word-break:keep-all;}
+  /* 브라우저가 설치 프롬프트를 줄 때만 나타나는 실제 설치 버튼 */
+  .install-app-btn{
+    appearance:none;border:0;cursor:pointer;margin-top:16px;
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--accent);color:var(--accent-ink);
+    padding:11px 22px;border-radius:999px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;
+    box-shadow:0 8px 22px rgba(52,196,126,.25);
+    transition:transform .08s,filter .15s;
+  }
+  .install-app-btn:hover{filter:brightness(1.06);}
+  .install-app-btn:active{transform:scale(.97);}
+  .install-app-btn svg{width:17px;height:17px;flex:none;}
+  .install-downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;}
+  .install-dl{
+    display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;
+    background:var(--chip);border:1px solid var(--chip-line);color:var(--ink);
+    text-decoration:none;transition:border-color .15s,transform .08s;
+  }
+  .install-dl:hover{border-color:var(--accent);}
+  .install-dl:active{transform:scale(.97);}
+  .install-dl:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .install-dl svg{width:18px;height:18px;color:var(--accent);flex:none;}
+  .install-dl .dl-text{display:flex;flex-direction:column;gap:1px;text-align:left;}
+  .install-dl .dl-lab{font-size:14.5px;font-weight:700;letter-spacing:-.01em;line-height:1.25;}
+  .install-dl .dl-sub{font-size:11.5px;color:var(--sub);line-height:1.25;}
+  /* 결과·카메라 화면(모바일·태블릿)에서는 카피라이트와 함께 숨긴다 */
+  @media (max-width:1023px){
+    body.result-mode .install-section,body.camera-mode .install-section{display:none!important;}
+  }
+  @media (max-width:640px){
+    .install-section{grid-template-columns:1fr;gap:28px;margin-top:30px;padding-top:24px;text-align:center;}
+    .install-steps li{flex-direction:column;align-items:center;gap:7px;}
+    .install-plat{font-size:14px;padding:5px 12px;}
+    .install-steps p{font-size:14px;max-width:340px;}
+    .install-downloads{grid-template-columns:1fr;justify-items:center;}
+    .install-dl{width:min(300px,100%);justify-content:center;padding:14px 12px;}
+    .install-dl .dl-sub{display:none;}
+    /* 설치 안내가 아래에 붙어도 첫 화면은 선택 박스가 채우고, 안내는 스크롤해서 본다 */
+    body:not(.has-media) main{min-height:calc(100dvh - 150px);}
+  }
   /* 저장한 뒤 결과 화면(모바일·태블릿)에서는 카피라이트 줄이 숨으므로,
      저장 버튼 위에 같은 후원 칩을 띄워 그 자리에서 바로 후원할 수 있게 한다. */
   #saveDonate{
@@ -1399,6 +1470,40 @@
     </div>
     </aside>
   </main>
+
+  <!-- 설치 안내: 일반 브라우저에서만 보인다. 설치된 앱(PWA·Electron)에서는 숨김 -->
+  <section class="install-section" id="installSection" aria-label="필갬 설치 안내">
+    <div class="install-block">
+      <h2 id="installPhoneTitle">폰에서도 직접 필갬을 즐기는 방법</h2>
+      <ul class="install-steps">
+        <li>
+          <span class="install-plat" id="installIosLab">아이폰</span>
+          <p id="installIosText">사파리에서 공유 버튼을 누르고 ‘홈 화면에 추가’를 선택하세요.</p>
+        </li>
+        <li>
+          <span class="install-plat" id="installAndroidLab">안드로이드</span>
+          <p id="installAndroidText">크롬 메뉴(⋮)에서 ‘홈 화면에 추가’ 또는 ‘앱 설치’를 선택하세요.</p>
+        </li>
+      </ul>
+      <button class="install-app-btn" id="installAppBtn" type="button" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+        <span id="installAppBtnLab">앱 설치하기</span>
+      </button>
+    </div>
+    <div class="install-block">
+      <h2 id="installDesktopTitle">맥·윈도우에서도 설치해서 쓰기</h2>
+      <div class="install-downloads">
+        <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.0.0/Pilgam-1.0.0-universal.dmg" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+          <span class="dl-text"><span class="dl-lab" id="installMacLab">맥용 다운로드</span><span class="dl-sub" id="installMacSub">유니버설 DMG</span></span>
+        </a>
+        <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.0.0/Pilgam.Setup.1.0.0.exe" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+          <span class="dl-text"><span class="dl-lab" id="installWinLab">윈도우용 다운로드</span><span class="dl-sub" id="installWinSub">설치 EXE</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
 
   <p class="site-credit"><a href="https://www.aftworks.com" target="_blank" rel="noopener noreferrer">© Jeong Jinho · aftworks</a><a class="donate-btn" id="donateBtn" href="https://donate.stripe.com/fZufZha6n4pTfKu45w6Zy02" target="_blank" rel="noopener noreferrer">커피 한 잔 후원하기 ☕</a></p>
 </div>
@@ -1779,6 +1884,14 @@ var STRINGS = {
     proCodePh:"잠금 해제 코드", proUnlock:"해제",
     proWrong:"코드가 맞지 않아요. 다시 확인해주세요.",
     proUnlocked:"프로 프리셋이 해제됐어요", proClose:"닫기",
+    installLabel:"필갬 설치 안내",
+    installPhoneTitle:"폰에서도 직접 필갬을 즐기는 방법",
+    installIosLab:"아이폰", installIos:"사파리에서 공유 버튼을 누르고 ‘홈 화면에 추가’를 선택하세요.",
+    installAndroidLab:"안드로이드", installAndroid:"크롬 메뉴(⋮)에서 ‘홈 화면에 추가’ 또는 ‘앱 설치’를 선택하세요.",
+    installApp:"앱 설치하기",
+    installDesktopTitle:"맥·윈도우에서도 설치해서 쓰기",
+    installMac:"맥용 다운로드", installMacSub:"유니버설 DMG",
+    installWin:"윈도우용 다운로드", installWinSub:"설치 EXE",
     installed:"홈 화면에 추가됐어요",
     updateAvailable:"새 버전이 나왔어요 — 새로고침", updateClose:"알림 닫기"
   },
@@ -1845,6 +1958,14 @@ var STRINGS = {
     proCodePh:"Unlock code", proUnlock:"Unlock",
     proWrong:"That code doesn't match. Please check and try again.",
     proUnlocked:"Pro presets unlocked", proClose:"Close",
+    installLabel:"Install Pilgam",
+    installPhoneTitle:"Use Pilgam on your phone",
+    installIosLab:"iPhone", installIos:"In Safari, tap the Share button and choose ‘Add to Home Screen’.",
+    installAndroidLab:"Android", installAndroid:"In Chrome, open the ⋮ menu and choose ‘Add to Home screen’ or ‘Install app’.",
+    installApp:"Install the app",
+    installDesktopTitle:"Install on Mac & Windows",
+    installMac:"Download for Mac", installMacSub:"Universal DMG",
+    installWin:"Download for Windows", installWinSub:"Installer EXE",
     installed:"Added to your home screen",
     updateAvailable:"A new version is available — Refresh", updateClose:"Dismiss"
   },
@@ -1911,6 +2032,14 @@ var STRINGS = {
     proCodePh:"解除コード", proUnlock:"解除",
     proWrong:"コードが一致しません。確認してもう一度お試しください。",
     proUnlocked:"プロプリセットを解除しました", proClose:"閉じる",
+    installLabel:"Pilgamのインストール案内",
+    installPhoneTitle:"スマホでもPilgamを楽しむ方法",
+    installIosLab:"iPhone", installIos:"Safariで共有ボタンをタップし、「ホーム画面に追加」を選んでください。",
+    installAndroidLab:"Android", installAndroid:"Chromeのメニュー（⋮）から「ホーム画面に追加」または「アプリをインストール」を選んでください。",
+    installApp:"アプリをインストール",
+    installDesktopTitle:"Mac・Windowsでもインストールして使う",
+    installMac:"Mac版をダウンロード", installMacSub:"ユニバーサルDMG",
+    installWin:"Windows版をダウンロード", installWinSub:"インストーラーEXE",
     installed:"ホーム画面に追加しました",
     updateAvailable:"新しいバージョンがあります — 再読み込み", updateClose:"通知を閉じる"
   }
@@ -2057,6 +2186,18 @@ function applyLanguage(next, save){
   if (!state.busy) $("downloadBtn").textContent = t("save");
   $("donateBtn").textContent = t("donate");
   $("saveDonate").textContent = t("donate");
+  $("installSection").setAttribute("aria-label", t("installLabel"));
+  $("installPhoneTitle").textContent = t("installPhoneTitle");
+  $("installIosLab").textContent = t("installIosLab");
+  $("installIosText").textContent = t("installIos");
+  $("installAndroidLab").textContent = t("installAndroidLab");
+  $("installAndroidText").textContent = t("installAndroid");
+  $("installAppBtnLab").textContent = t("installApp");
+  $("installDesktopTitle").textContent = t("installDesktopTitle");
+  $("installMacLab").textContent = t("installMac");
+  $("installMacSub").textContent = t("installMacSub");
+  $("installWinLab").textContent = t("installWin");
+  $("installWinSub").textContent = t("installWinSub");
   $("photoSection").setAttribute("aria-label", t("photoSection"));
   $("dropzone").setAttribute("aria-label", t("uploadLabel"));
   $("dropBig").textContent = t("dropBig");
@@ -3853,13 +3994,51 @@ if (window.ResizeObserver){
   ["dropzone", "stage", "cameraStage"].forEach(function(id){ filterBoxRO.observe($(id)); });
 }
 
-/* ================= PWA =================
-   서비스워커 등록만 유지한다(오프라인 캐시). 설치 버튼·배너는 두지 않으며,
-   브라우저 기본 설치 프롬프트도 띄우지 않는다.
+/* ================= PWA / 설치 안내 =================
+   하단 설치 안내는 일반 브라우저에서만 보인다. 설치된 앱(PWA standalone·
+   Electron)으로 실행 중이면 head의 감지 스크립트가 html.installed-app를
+   붙여 숨기고, 설치가 끝나면(appinstalled) 그 자리에서도 숨긴다.
+   브라우저가 설치 프롬프트를 주면 '앱 설치하기' 버튼을 띄워 바로 설치하게 한다.
    GitHub Pages처럼 sw.js가 index.html과 같은 폴더(루트)에 있으면
    페이지 전체를 제어한다. 루트에 없으면 assets/sw.js로 폴백한다. */
-window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); });
-window.addEventListener("appinstalled", function(){ toast(t("installed")); });
+var deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault();
+  if (document.documentElement.classList.contains("installed-app")) return;
+  deferredInstallPrompt = e;
+  $("installAppBtn").hidden = false;
+});
+$("installAppBtn").addEventListener("click", function(){
+  if (!deferredInstallPrompt) return;
+  var promptEvent = deferredInstallPrompt;
+  deferredInstallPrompt = null;
+  $("installAppBtn").hidden = true;
+  promptEvent.prompt();
+});
+window.addEventListener("appinstalled", function(){
+  deferredInstallPrompt = null;
+  $("installAppBtn").hidden = true;
+  document.documentElement.classList.add("installed-app");
+  toast(t("installed"));
+});
+/* 실행 중에 표시 모드가 바뀌어도(설치 직후 standalone 전환 등) 따라간다 */
+try {
+  var standaloneMq = window.matchMedia("(display-mode: standalone)");
+  var onStandaloneChange = function(e){
+    document.documentElement.classList.toggle("installed-app", !!e.matches);
+    /* 설치된 앱으로 전환되면 그때 버전 업데이트도 확인하고,
+       일반 브라우저로 돌아가면 떠 있던 업데이트 알림을 거둔다 */
+    if (e.matches){
+      if (typeof checkForUpdate === "function") checkForUpdate();
+    } else {
+      var bar = $("updateBar");
+      bar.classList.remove("show");
+      bar.hidden = true;
+    }
+  };
+  if (standaloneMq.addEventListener) standaloneMq.addEventListener("change", onStandaloneChange);
+  else if (standaloneMq.addListener) standaloneMq.addListener(onStandaloneChange);
+} catch (e) {}
 if ("serviceWorker" in navigator
     && (window.location.protocol === "https:" || window.location.hostname === "localhost")){
   window.addEventListener("load", function(){
@@ -3871,6 +4050,8 @@ if ("serviceWorker" in navigator
 }
 
 /* ================= 버전 업데이트 알림 =================
+   설치된 앱(PWA standalone·Electron)에서만 표시한다 — 설치 안내와 정확히 반대 조건.
+   일반 브라우저는 열 때마다 최신본을 받으므로 알림이 필요 없다.
    배포본(version.json)의 버전이 현재보다 높으면 상단 알림 바를 띄운다.
    version.json 형식: { "version": "1.2.0" } — fetch 실패·형식 오류는 조용히 무시한다. */
 var APP_VERSION = "1.1.0";
@@ -3884,6 +4065,7 @@ function isNewerVersion(latest, current){
   return false;
 }
 function checkForUpdate(){
+  if (!document.documentElement.classList.contains("installed-app")) return;
   if (!window.fetch) return;
   fetch("https://75jeong.github.io/pilgam/version.json", { cache: "no-store" })
     .then(function(res){ if (!res.ok) throw new Error(res.status); return res.json(); })
