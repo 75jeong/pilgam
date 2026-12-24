@@ -1,0 +1,85 @@
+{
+  "author": "Jeong Jinho · aftworks",
+  "build": {
+    "appId": "com.aftworks.pilgam",
+    "directories": {
+      "output": "dist"
+    },
+    "dmg": {
+      "title": "필갬 Pilgam"
+    },
+    "files": [
+      "desktop/**",
+      "index.html",
+      "assets/**",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.photography",
+      "gatekeeperAssess": false,
+      "hardenedRuntime": false,
+      "icon": "build/icon.png",
+      "identity": null,
+      "target": [
+        {
+          "arch": [
+            "universal"
+          ],
+          "target": "dmg"
+        },
+        {
+          "arch": [
+            "universal"
+          ],
+          "target": "zip"
+        }
+      ]
+    },
+    "productName": "Pilgam",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "75jeong",
+        "repo": "pilgam",
+        "releaseType": "release"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "필갬 Pilgam"
+    }
+  },
+  "description": "필갬 Pilgam — 사진 한 장, 필름 감성으로",
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "license": "UNLICENSED",
+  "main": "desktop/main.js",
+  "name": "pilgam",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:mac": "electron-builder --mac dmg zip --universal",
+    "build:win": "electron-builder --win nsis --x64"
+  },
+  "version": "1.0.0",
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  }
+}
