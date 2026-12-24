@@ -150,16 +150,16 @@
     box-shadow:var(--shadow),var(--ring);
     /* 박스 폭은 그리드(.app 안쪽) 폭과 정확히 같게 — 헤더·카피라이트와 좌우 정렬선 공유 */
     width:100%;margin:0;
-    min-height:min(58dvh,600px);display:flex;flex-direction:column;align-items:center;
-    text-align:center;padding:40px 28px 22px;cursor:pointer;
+    min-height:min(46dvh,480px);display:flex;flex-direction:column;align-items:center;
+    text-align:center;padding:40px 28px;cursor:pointer;
     border:1px solid var(--line);transition:border-color .15s;
   }
   .dropzone:hover,.dropzone.drag{border-color:var(--accent);}
-  /* 본문은 설치 안내를 뺀 영역의 정중앙에 두고, 설치 안내는 박스 하단에 따로 정리한다 */
+  /* 본문은 박스 정중앙에 둔다 — 설치·다운로드 안내는 박스 밖에 따로 정리한다 */
   .drop-main{
     flex:1 1 auto;width:100%;min-height:0;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:14px;padding:8px 0 28px;
+    gap:14px;
   }
   .dropzone .big{font-size:clamp(24px,3.4vw,32px);font-weight:800;letter-spacing:-.025em;line-height:1.35;}
   .dropzone .small{font-size:14.5px;color:var(--sub);line-height:1.65;max-width:520px;}
@@ -185,13 +185,19 @@
   #cameraBtn svg{color:var(--accent);}
   #cameraBtn:hover{border-color:var(--accent);color:#fff;}
   .drop-sample{margin-top:2px;}
-  /* 폰 설치 안내: 본문과 구분선으로 나눈 박스 하단 푸터. 좌우 끝은 박스 안쪽 그리드에 맞춘다 */
+  /* 폰 설치·맥/윈도우 다운로드 안내: 박스 밖 아래에 둔다.
+     좌우 끝은 박스·헤더·카피라이트와 같은 정렬선을 공유하고,
+     사진/카메라 화면에서는 박스와 함께 사라진다. */
   .drop-install{
-    flex:none;width:100%;margin:0;padding-top:18px;
-    border-top:1px solid var(--line);
+    flex:none;width:100%;margin:20px 0 0;
     display:flex;flex-direction:column;align-items:center;gap:7px;
     color:var(--sub);font-size:12.5px;font-weight:400;line-height:1.55;
     text-align:center;
+  }
+  body.has-media .drop-install{display:none!important;}
+  /* 앱으로 설치해 연 경우 폰 안내가 숨겨지므로, 다운로드 위 구분선도 함께 없앤다 */
+  .drop-install:has(> .drop-install-title[hidden]) .drop-download{
+    margin-top:0;padding-top:0;border-top:0;
   }
   .drop-install-title{color:var(--ink);font-weight:800;letter-spacing:-.01em;}
   /* 아이폰/안드로이드를 한 줄씩 — 라벨 열과 단계 열의 시작점을 두 줄 모두 맞춘다 */
@@ -639,9 +645,8 @@
        (안전 영역은 body 하단 패딩 + .app min-height 차감이 담당) */
     .app{padding:16px max(12px,env(safe-area-inset-right,0px)) 16px max(12px,env(safe-area-inset-left,0px));}
     header{padding-bottom:16px;}
-    .dropzone{min-height:58dvh;border-radius:20px;padding:28px 18px 18px;}
-    .drop-main{padding-bottom:22px;}
-    .drop-install{padding-top:16px;}
+    .dropzone{min-height:46dvh;border-radius:20px;padding:28px 18px;}
+    .drop-install{margin-top:18px;}
     /* 사진 선택·사진 찍기는 위아래로 쌓아 각각 전체 폭을 쓴다 */
     .drop-actions{display:grid;grid-template-columns:1fr;gap:10px;width:100%;}
     .choice-btn{min-height:56px;font-size:15px;padding:14px 10px;}
@@ -754,7 +759,7 @@
     header h1.logo.latin{font-size:25px;}
     .lang-seg button{padding:9px 14px;font-size:13.5px;}
     .btn-help{width:40px;height:40px;font-size:16px;}
-    .dropzone{min-height:60dvh;padding:44px 32px 24px;}
+    .dropzone{min-height:48dvh;padding:44px 32px;}
     .btn{padding:12px 24px;font-size:15px;}
     .btn-toggle{padding:10px 14px 10px 17px;font-size:14px;}
     .btn-input{padding:10px 18px;font-size:14px;}
@@ -777,7 +782,7 @@
   }
   /* 가로 태블릿(높이가 짧음)은 사진 박스를 낮춰 컨트롤이 더 보이게 한다 */
   @media (min-width:768px) and (max-width:1023px) and (orientation:landscape){
-    .dropzone{min-height:54dvh;}
+    .dropzone{min-height:42dvh;}
   }
 
   /* ---------- 넓은 화면: 필터를 오른쪽 패널로 ----------
@@ -794,7 +799,7 @@
        패널 윗변은 사진 박스 윗변과, 아랫변은 사진 박스 아랫변과 맞춘다(start 정렬 + 높이 동기화). */
     main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:start;}
     #photoSection{min-width:0;}
-    .dropzone{min-height:min(64dvh,680px);}
+    .dropzone{min-height:min(52dvh,560px);}
     .control-panel{
       /* 높이는 syncFilterBox()가 메인 박스와 같게 설정한다.
          내용이 넘치면 패널 내부 스크롤, 남는 공간은 '더 조절'을 아래에 붙여 채운다. */
@@ -1200,26 +1205,27 @@
         </div>
         <button class="btn-text drop-sample" id="sampleBtn" type="button">사진 없이 샘플로 체험하기</button>
         </div>
-        <div class="drop-install" id="dropInstall">
-          <span class="drop-install-title" id="dropInstallTitleLab">폰에서도 직접 필갬을 즐기는 방법</span>
-          <span class="drop-install-rows" id="dropInstallRows">
-            <span class="drop-install-row"><b id="dropInstallIosLab">아이폰</b><span id="dropInstallIosStepLab">사파리: 공유 → 홈 화면에 추가</span></span>
-            <span class="drop-install-row"><b id="dropInstallAndroidLab">안드로이드</b><span id="dropInstallAndroidStepLab">크롬: 메뉴 → 홈 화면에 추가</span></span>
+      </div>
+
+      <div class="drop-install" id="dropInstall">
+        <span class="drop-install-title" id="dropInstallTitleLab">폰에서도 직접 필갬을 즐기는 방법</span>
+        <span class="drop-install-rows" id="dropInstallRows">
+          <span class="drop-install-row"><b id="dropInstallIosLab">아이폰</b><span id="dropInstallIosStepLab">사파리: 공유 → 홈 화면에 추가</span></span>
+          <span class="drop-install-row"><b id="dropInstallAndroidLab">안드로이드</b><span id="dropInstallAndroidStepLab">크롬: 메뉴 → 홈 화면에 추가</span></span>
+        </span>
+        <span class="drop-download">
+          <span class="drop-download-title" id="dropDownloadTitleLab">맥·윈도우에서도 설치해서 쓰기</span>
+          <span class="drop-download-btns">
+            <a class="download-btn" href="https://github.com/75jeong/pilgam/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg>
+              <span id="dropDownloadMacLab">맥용 다운로드</span>
+            </a>
+            <a class="download-btn" href="https://github.com/75jeong/pilgam/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg>
+              <span id="dropDownloadWinLab">윈도우용 다운로드</span>
+            </a>
           </span>
-          <span class="drop-download">
-            <span class="drop-download-title" id="dropDownloadTitleLab">맥·윈도우에서도 설치해서 쓰기</span>
-            <span class="drop-download-btns">
-              <a class="download-btn" href="https://github.com/75jeong/pilgam/releases/latest" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg>
-                <span id="dropDownloadMacLab">맥용 다운로드</span>
-              </a>
-              <a class="download-btn" href="https://github.com/75jeong/pilgam/releases/latest" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg>
-                <span id="dropDownloadWinLab">윈도우용 다운로드</span>
-              </a>
-            </span>
-          </span>
-        </div>
+        </span>
       </div>
 
       <div id="stageWrap" hidden>
