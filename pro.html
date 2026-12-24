@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>필갬 프로 — 잠금 해제</title>
+<style>
+  body{margin:0;background:#101012;color:#f3ead9;font-family:-apple-system,"Hiragino Sans","Noto Sans KR",sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+  .card{max-width:420px;width:100%;text-align:center}
+  .logo{font-size:44px;font-weight:900;letter-spacing:.02em}
+  .logo i{color:#e5484d;font-style:normal}
+  h1{font-size:20px;margin:28px 0 8px}
+  p{color:#b8b2a6;line-height:1.6;font-size:15px}
+  .code{margin:24px 0;padding:20px;border:1px dashed #4a463f;border-radius:16px;font-size:26px;font-weight:800;letter-spacing:.12em;background:#17171a}
+  button{background:#f3ead9;color:#101012;border:0;border-radius:999px;padding:14px 28px;font-size:16px;font-weight:700;cursor:pointer}
+  a{color:#f3ead9}
+  .small{font-size:13px;color:#8a857a;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">필갬<i>·</i></div>
+  <h1>결제 감사합니다 🎉</h1>
+  <p>아래 코드를 필갬 앱의 프로 프리셋 잠금 해제 화면에 입력하면<br>10종 프리셋이 영구 해제돼요.</p>
+  <div class="code" id="code">PILGAM-PRO-7K2X</div>
+  <button onclick="navigator.clipboard.writeText(document.getElementById('code').textContent.trim()).then(()=>this.textContent='복사됐어요 ✓')">코드 복사하기</button>
+  <p class="small">기기를 바꿔도 같은 코드를 다시 입력하면 돼요.<br><a href="https://75jeong.github.io/pilgam/">필갬으로 돌아가기</a></p>
+</div>
+</body>
+</html>
