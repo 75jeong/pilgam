@@ -185,6 +185,13 @@
     text-align:center;
   }
   html[lang="ko"] .drop-privacy{word-break:keep-all;}
+  /* 폰 설치 안내: 첫 화면에 작게, 개인정보 문구와 같은 보조 위계로 */
+  .drop-install{
+    margin:-8px 0 0;max-width:min(560px,100%);
+    color:var(--sub);font-size:12.5px;font-weight:400;line-height:1.55;
+    text-align:center;
+  }
+  html[lang="ko"] .drop-install{word-break:keep-all;}
   /* 사진이 들어오기 전에는 스타일 메뉴 전체를 숨긴다(단계형 흐름) */
   body:not(.has-media) .control-panel{display:none!important;}
   /* 첫 화면도 전체 UI(헤더+박스+카피라이트)를 화면 정중앙에 둔다 — .app의 justify-content:center 유지 */
@@ -1129,6 +1136,7 @@
         </div>
         <button class="btn-text drop-sample" id="sampleBtn" type="button">사진 없이 샘플로 체험하기</button>
         <p class="drop-privacy"><span id="dropPrivacyLab">처리는 이 기기 안에서만 이뤄져요.</span></p>
+        <p class="drop-install" id="dropInstall"><span id="dropInstallLab">폰에 설치 — 아이폰 사파리: 공유 → 홈 화면에 추가 · 안드로이드 크롬: 메뉴 → 앱 설치</span></p>
       </div>
 
       <div id="stageWrap" hidden>
@@ -1575,6 +1583,7 @@ var STRINGS = {
     dropBig:"사진을 끌어다 놓으세요",
     dropSmall:"바로 필름 톤으로 바꿔드려요. 클릭해서 고르거나 복사한 이미지를 붙여넣어도 돼요. 여러 장도 한 번에 돼요.",
     dropPrivacy:"처리는 이 기기 안에서만 이뤄져요.",
+    dropInstall:"폰에 설치 — 아이폰 사파리: 공유 → 홈 화면에 추가 · 안드로이드 크롬: 메뉴 → 앱 설치",
     pick:"사진 선택", sampleTry:"사진 없이 샘플로 체험하기", origAlt:"원본 사진", original:"원본",
     compare:"전후 비교", hold:"원본 보기", addPhoto:"사진 추가", addShort:"추가", camShort:"카메라", back:"뒤로가기", compareShort:"전후", holdShort:"원본", adjust:"조절", pickStyleHint:"스타일을 고르면 저장할 수 있어요", presetRowLabel:"필름 프리셋", tabCamera:"카메라", tabCountry:"국가별", tabFood:"음식", filterTabsLabel:"필터 그룹",
     viewGroup:"보기", inputGroup:"사진 가져오기",
@@ -1638,6 +1647,7 @@ var STRINGS = {
     dropBig:"Drop your photo here",
     dropSmall:"We will give it a film look right away. Click to choose, or paste a copied image. Multiple photos work too.",
     dropPrivacy:"Everything is processed on this device.",
+    dropInstall:"Install on your phone — iPhone Safari: Share → Add to Home Screen · Android Chrome: menu → Install app",
     pick:"Choose photo", sampleTry:"Try the sample without a photo", origAlt:"Original photo", original:"Original",
     compare:"Before / after", hold:"Original", addPhoto:"Add photo", addShort:"Add", camShort:"Camera", back:"Back", compareShort:"Compare", holdShort:"Original", adjust:"Adjust", pickStyleHint:"Pick a style to save", presetRowLabel:"Film presets", tabCamera:"Camera", tabCountry:"Countries", tabFood:"Food", filterTabsLabel:"Filter group",
     viewGroup:"View", inputGroup:"Add photos",
@@ -1701,6 +1711,7 @@ var STRINGS = {
     dropBig:"写真をここにドロップ",
     dropSmall:"すぐにフィルム調に変換します。クリックして選んだり、コピーした画像を貼り付けたりもできます。複数枚まとめてもOKです。",
     dropPrivacy:"処理はこの端末の中だけで行われます。",
+    dropInstall:"スマホにインストール — iPhone Safari: 共有 → ホーム画面に追加 · Android Chrome: メニュー → アプリをインストール",
     pick:"写真を選ぶ", sampleTry:"写真なしでサンプルを試す", origAlt:"元の写真", original:"元画像",
     compare:"前後比較", hold:"元画像を見る", addPhoto:"写真を追加", addShort:"追加", camShort:"カメラ", back:"戻る", compareShort:"前後", holdShort:"元画像", adjust:"調整", pickStyleHint:"スタイルを選ぶと保存できます", presetRowLabel:"フィルムプリセット", tabCamera:"カメラ", tabCountry:"国別", tabFood:"フード", filterTabsLabel:"フィルターグループ",
     viewGroup:"表示", inputGroup:"写真を追加",
@@ -1883,6 +1894,7 @@ function applyLanguage(next, save){
   $("dropBig").textContent = t("dropBig");
   $("dropSmall").innerHTML = t("dropSmall");
   $("dropPrivacyLab").textContent = t("dropPrivacy");
+  $("dropInstallLab").textContent = t("dropInstall");
   $("pickBtnLab").textContent = t("pick");
   $("sampleBtn").textContent = t("sampleTry");
   $("origImg").alt = t("origAlt");
@@ -3547,8 +3559,11 @@ window.addEventListener("beforeinstallprompt", function(e){
   installIosMode = false;
   showInstallBar();
 });
+/* 이미 설치해 앱으로 연 경우엔 첫 화면 설치 안내를 숨긴다 */
+if (isStandalone()) $("dropInstall").hidden = true;
 window.addEventListener("appinstalled", function(){
   deferredInstallPrompt = null;
+  $("dropInstall").hidden = true;
   hideInstallBar();
   toast(t("installed"));
 });
