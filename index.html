@@ -1482,8 +1482,8 @@
           <button type="button" data-lang="ja" lang="ja">日本語</button>
         </div>
       </div>
-      <button class="about-btn" id="helpBtn" type="button" aria-label="필갬 소개">About</button>
-      <a class="header-donate" id="headerDonateBtn" href="https://donate.stripe.com/fZufZha6n4pTfKu45w6Zy02" target="_blank" rel="noopener noreferrer">커피 한 잔 후원하기 ☕</a>
+      <button class="about-btn" id="helpBtn" type="button" aria-label="필갬 소개">소개</button>
+      <a class="header-donate" id="headerDonateBtn" href="https://buy.stripe.com/5kQ8wP3HZ4pTgOy7hI6Zy04" target="_blank" rel="noopener noreferrer">커피 한 잔 후원하기 · 5,000원 ☕</a>
     </div>
   </header>
 
@@ -1550,7 +1550,7 @@
             </div>
           </div>
           <!-- 저장·후원 줄 — 모바일에서는 placeFilterDock이 독바 안으로 옮긴다(사진 위에 겹치지 않게) -->
-          <div id="saveFloat"><a id="saveDonate" href="https://donate.stripe.com/fZufZha6n4pTfKu45w6Zy02" target="_blank" rel="noopener noreferrer">커피 후원하기 ☕</a></div>
+          <div id="saveFloat"><a id="saveDonate" href="https://buy.stripe.com/5kQ8wP3HZ4pTgOy7hI6Zy04" target="_blank" rel="noopener noreferrer">커피 후원하기 · 5,000원 ☕</a></div>
         </div>
       </div>
       <!-- 보기 토글·저장은 사진 결과 바로 아래 — 모바일·데스크톱 모두 사진 쪽에 둔다 -->
@@ -1739,7 +1739,7 @@
     </div>
   </section>
 
-  <p class="site-credit"><a href="https://www.aftworks.com" target="_blank" rel="noopener noreferrer">© Jeong Jinho · aftworks</a><a class="donate-btn" id="donateBtn" href="https://donate.stripe.com/fZufZha6n4pTfKu45w6Zy02" target="_blank" rel="noopener noreferrer">커피 한 잔 후원하기 ☕</a></p>
+  <p class="site-credit"><a href="https://www.aftworks.com" target="_blank" rel="noopener noreferrer">© Jeong Jinho · aftworks</a><a class="donate-btn" id="donateBtn" href="https://buy.stripe.com/5kQ8wP3HZ4pTgOy7hI6Zy04" target="_blank" rel="noopener noreferrer">커피 한 잔 후원하기 · 5,000원 ☕</a></p>
 </div>
 
 <div class="onboard" id="onboard" hidden>
@@ -2106,7 +2106,7 @@ if (MOBILE_OS) document.documentElement.classList.add("os-" + MOBILE_OS);
 document.documentElement.classList.toggle("touch", IS_TOUCH);
 var STRINGS = {
   ko: {
-    title:"필갬", logoReload:"필갬, 새로고침", reload:"새로고침", save:"저장", donate:"커피 한 잔 후원하기 ☕", donateShort:"커피 후원하기 ☕", helpLabel:"사용법 보기", helpTitle:"사용법", aboutLabel:"필갬 소개", langLabel:"언어 선택",
+    title:"필갬", logoReload:"필갬, 새로고침", reload:"새로고침", save:"저장", donate:"커피 한 잔 후원하기 · 5,000원 ☕", donateShort:"커피 후원하기 · 5,000원 ☕", donateUrl:"https://buy.stripe.com/5kQ8wP3HZ4pTgOy7hI6Zy04", helpLabel:"사용법 보기", helpTitle:"사용법", about:"소개", aboutLabel:"필갬 소개", langLabel:"언어 선택",
     dropOverlay:"놓으면 바로 필름 톤으로 바꿔드려요", dropAdd:"놓으면 사진이 추가돼요", dropCount:function(n){ return "사진 " + n + "장"; }, dropInvalid:"이미지 파일만 놓을 수 있어요", photoSection:"사진", uploadLabel:"사진 업로드",
     dropBig:"사진을 끌어다 놓으세요",
     dropBigTouch:"사진 한 장, 필름 감성으로",
@@ -2185,7 +2185,7 @@ var STRINGS = {
     updateDownload:"새 버전이 나왔어요 — 다운로드", updateClose:"알림 닫기"
   },
   en: {
-    title:"Pilgam", logoReload:"Pilgam, reload", reload:"Reload", save:"Save", donate:"Buy me a coffee ☕", donateShort:"Buy me a coffee ☕", helpLabel:"How to use", helpTitle:"How to use", aboutLabel:"About Pilgam", langLabel:"Language",
+    title:"Pilgam", logoReload:"Pilgam, reload", reload:"Reload", save:"Save", donate:"Buy me a coffee · $5 ☕", donateShort:"Buy me a coffee · $5 ☕", donateUrl:"https://buy.stripe.com/00w4gzguL1dHgOybxY6Zy05", helpLabel:"How to use", helpTitle:"How to use", about:"About", aboutLabel:"About Pilgam", langLabel:"Language",
     dropOverlay:"Drop to give it a film look", dropAdd:"Drop to add photos", dropCount:function(n){ return n === 1 ? "1 photo" : n + " photos"; }, dropInvalid:"Only image files can be dropped", photoSection:"Photo", uploadLabel:"Upload photo",
     dropBig:"Drop your photo here",
     dropBigTouch:"One photo, a film look",
@@ -2264,7 +2264,7 @@ var STRINGS = {
     updateDownload:"A new version is available — Download", updateClose:"Dismiss"
   },
   ja: {
-    title:"Pilgam", logoReload:"Pilgam、再読み込み", reload:"再読み込み", save:"保存", donate:"コーヒー一杯で応援 ☕", donateShort:"コーヒーで応援 ☕", helpLabel:"使い方を見る", helpTitle:"使い方", aboutLabel:"Pilgamについて", langLabel:"言語",
+    title:"Pilgam", logoReload:"Pilgam、再読み込み", reload:"再読み込み", save:"保存", donate:"コーヒー一杯で応援 · 500円 ☕", donateShort:"コーヒーで応援 · 500円 ☕", donateUrl:"https://donate.stripe.com/fZufZha6n4pTfKu45w6Zy02", helpLabel:"使い方を見る", helpTitle:"使い方", about:"概要", aboutLabel:"Pilgamについて", langLabel:"言語",
     dropOverlay:"ドロップするとすぐフィルム調に", dropAdd:"ドロップで写真を追加", dropCount:function(n){ return "写真" + n + "枚"; }, dropInvalid:"画像ファイルのみドロップできます", photoSection:"写真", uploadLabel:"写真をアップロード",
     dropBig:"写真をここにドロップ",
     dropBigTouch:"写真一枚を、フィルムの雰囲気に",
@@ -2508,11 +2508,15 @@ function applyLanguage(next, save){
   });
   $("updateText").textContent = t("updateDownload");
   $("updateClose").setAttribute("aria-label", t("updateClose"));
+  $("helpBtn").textContent = t("about");
   $("helpBtn").setAttribute("aria-label", t("aboutLabel"));
   if (!state.busy) $("downloadBtn").textContent = t("save");
   $("donateBtn").textContent = t("donate");
+  $("donateBtn").href = t("donateUrl");
   $("headerDonateBtn").textContent = t("donate");
+  $("headerDonateBtn").href = t("donateUrl");
   $("saveDonate").textContent = t("donateShort");
+  $("saveDonate").href = t("donateUrl");
   $("installSection").setAttribute("aria-label", t("installLabel"));
   $("installPhoneTitle").textContent = t("installPhoneTitle");
   $("installIosLab").textContent = t("installIosLab");
@@ -4580,7 +4584,7 @@ if ("serviceWorker" in navigator
    (같거나 낮으면 숨긴 채로 둔다), 본문 링크는 GitHub 페이지가 아니라
    OS에 맞는 최신 설치 파일을 바로 다운로드한다.
    version.json 형식: { "version": "1.2.0" } — fetch 실패·형식 오류는 조용히 무시한다. */
-var APP_VERSION = "1.1.9";
+var APP_VERSION = "1.2.0";
 function normalizeVersion(v){
   return String(v == null ? "" : v).trim().replace(/^v/i, "");
 }
