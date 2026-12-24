@@ -1383,7 +1383,10 @@
   html.os-mac .install-downloads,html.os-win .install-downloads{grid-template-columns:minmax(0,1fr);}
   html.os-ios #installAndroidItem,html.os-android #installIosItem{display:none;}
   /* 폰에서는 PC 설치 안내(맥·윈도우 다운로드)를 숨긴다 */
-  html.os-ios #installDesktopBlock,html.os-android #installDesktopBlock{display:none;}
+  /* 모바일에서는 데스크톱 앱 안내를 숨긴다 — 기기 정보(UA)로 못 알아봐도 터치 기기·좁은 화면이면 숨긴다 */
+  html.os-ios #installDesktopBlock,html.os-android #installDesktopBlock,
+  html.touch #installDesktopBlock{display:none;}
+  @media (max-width:640px){ #installDesktopBlock{display:none;} }
 </style>
 <script data-goatcounter="https://pilgam.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
