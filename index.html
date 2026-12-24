@@ -1347,6 +1347,10 @@
     #dropOverlay .drop-icon,#dropOverlay .drop-icon svg{animation:none;}
     #dropOverlay .drop-card{transition:none;}
   }
+  /* 추천: 필터 목록 맨 위 — 배지+문구 한 줄, 아래에 프리셋 칩 */
+  .filter-dock .rec-bar{margin:0 0 18px;gap:8px 10px;}
+  .filter-dock .rec-text{flex:1 1 0;font-size:13.5px;color:var(--ink);}
+  .filter-dock .rec-chips{flex-basis:100%;}
 </style>
 <script data-goatcounter="https://pilgam.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -1446,12 +1450,10 @@
           <button class="btn btn-toggle on" id="compareBtn" type="button" aria-pressed="true">
             <span id="compareLab">전후 비교</span>
             <span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>
-            <span class="toggle-state" aria-hidden="true">ON</span>
           </button>
           <button class="btn btn-toggle merged-away" id="holdBtn" type="button" aria-pressed="false" hidden>
             <span id="holdLab">원본 보기</span>
             <span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>
-            <span class="toggle-state" aria-hidden="true">OFF</span>
           </button>
         </div>
         <button class="btn btn-primary" id="downloadBtn" type="button" disabled>저장</button>
@@ -1511,11 +1513,6 @@
         </div>
       </div>
       <div id="thumbs"></div>
-      <div class="rec-bar" id="recBar" hidden>
-        <span class="rec-badge" id="recBadge">추천</span>
-        <p class="rec-text" id="recText"></p>
-        <div class="rec-chips" id="recChips"></div>
-      </div>
     </section>
 
     <aside class="control-panel" id="controlPanel">
@@ -1525,6 +1522,12 @@
          모바일은 탭을 숨기고 세 그룹을 한 줄로 이어, 아래 표시줄이
          슬라이드 위치에 맞춰 지금 그룹을 알려준다(태블릿·데스크톱은 탭 유지). -->
     <div class="filter-dock" id="filterDock">
+    <!-- 추천은 필터 목록 맨 위에 — 고를 곳 바로 위에서 보이게 -->
+    <div class="rec-bar" id="recBar" hidden>
+        <span class="rec-badge" id="recBadge">추천</span>
+        <p class="rec-text" id="recText"></p>
+        <div class="rec-chips" id="recChips"></div>
+      </div>
     <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="필터 그룹">
       <button type="button" role="tab" id="tabCamera" aria-selected="true"><span id="tabCameraLab">카메라 스타일</span><span class="tab-count" id="tabCameraCount"></span></button>
       <button type="button" role="tab" id="tabCountry" aria-selected="false"><span id="tabCountryLab">국가별</span><span class="tab-count" id="tabCountryCount"></span></button>
@@ -2844,7 +2847,7 @@ function placeFilterDock(){
   if (full){
     if (thumbs.parentElement !== $("stage")) $("stage").appendChild(thumbs);
   } else if (thumbs.parentElement !== $("photoSection")){
-    $("photoSection").insertBefore(thumbs, $("recBar"));
+    $("photoSection").appendChild(thumbs);
   }
 }
 if (filterOverlayMq.addEventListener) filterOverlayMq.addEventListener("change", function(){
@@ -2964,8 +2967,7 @@ function layoutStage(){
      전체 UI가 화면 정중앙에 앉도록 제한한다(넓은 화면 기준 여백 합 ≈ 232px) */
   var extra = 0;
   if (window.innerWidth >= 1024){
-    /* 추천 바·썸네일이 사진 아래에 붙으면 그만큼 박스를 낮춰 전체가 중앙에 앉게 한다 */
-    if (!$("recBar").hidden) extra += $("recBar").offsetHeight + 18;
+    /* 썸네일이 사진 아래에 붙으면 그만큼 박스를 낮춰 전체가 중앙에 앉게 한다(추천은 필터 위로 옮겼다) */
     if ($("thumbs").children.length) extra += $("thumbs").offsetHeight + 14;
   }
   var ar = item.w / item.h;
@@ -2991,7 +2993,7 @@ function layoutStage(){
   stage.style.height = boxH + "px";
   /* 사진 아래 요소(보기 토글·썸네일·추천)도 박스와 같은 그리드 폭으로 좌우 라인을 맞춘다.
      stage-bar(입력 그룹)가 오른쪽 패널로 옮겨진 넓은 화면에서는 패널 폭을 그대로 쓴다. */
-  ["viewBar", "recBar"].forEach(function(id){
+  ["viewBar"].forEach(function(id){
     var el = $(id);
     el.style.width = w + "px";
     el.style.marginLeft = "0";
@@ -3026,7 +3028,6 @@ window.addEventListener("resize", layoutStage);
 function syncViewToggle(btn, on){
   btn.classList.toggle("on", on);
   btn.setAttribute("aria-pressed", on ? "true" : "false");
-  btn.querySelector(".toggle-state").textContent = on ? "ON" : "OFF";
 }
 function updateCompare(){
   var pos = state.original ? 100 : (state.compare ? state.comparePos : 0);
@@ -4203,7 +4204,7 @@ document.addEventListener("keydown", function(e){
       bar.style.width = ""; bar.style.marginLeft = ""; bar.style.marginRight = "";
     } else {
       /* 썸네일은 결과 화면에서 사진 위로 옮겨져 있을 수 있어 기준점으로 쓰지 않는다 */
-      section.insertBefore(bar, $("recBar"));
+      section.insertBefore(bar, $("thumbs").parentElement === section ? $("thumbs") : null);
     }
     layoutStage();   /* 옮긴 자리에 맞춰 사진·아래 요소 폭을 다시 맞춘다 */
   }
