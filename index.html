@@ -1374,6 +1374,9 @@
     position:absolute;right:14px;bottom:12px;font-size:11px;font-weight:500;letter-spacing:.01em;
     color:rgba(242,242,237,.6);pointer-events:none;
   }
+  /* 설치 안내: 감지한 OS의 다운로드만 */
+  html.os-mac #installWinWrap,html.os-win #installMacWrap{display:none;}
+  html.os-mac .install-downloads,html.os-win .install-downloads{grid-template-columns:minmax(0,1fr);}
 </style>
 <script data-goatcounter="https://pilgam.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -1642,14 +1645,14 @@
     <div class="install-block">
       <h2 id="installDesktopTitle">맥·윈도우에서도 설치해서 쓰기</h2>
       <div class="install-downloads">
-        <div class="install-dl-wrap">
+        <div class="install-dl-wrap" id="installMacWrap">
           <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.1.1/Pilgam-1.1.1-universal.dmg" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
             <span class="dl-text"><span class="dl-lab" id="installMacLab">맥용 다운로드</span><span class="dl-sub" id="installMacSub">유니버설 DMG</span></span>
           </a>
           <p class="install-dl-note" id="installMacNote">맥에서 처음 열 때 경고가 뜨면 시스템 설정 → 개인정보 보호 및 보안 → ‘그래도 열기’를 눌러주세요.</p>
         </div>
-        <div class="install-dl-wrap">
+        <div class="install-dl-wrap" id="installWinWrap">
           <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.1.1/Pilgam.Setup.1.1.1.exe" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
             <span class="dl-text"><span class="dl-lab" id="installWinLab">윈도우용 다운로드</span><span class="dl-sub" id="installWinSub">설치 EXE</span></span>
@@ -1979,6 +1982,15 @@ var view = $("view"), vctx = view.getContext("2d", { willReadFrequently:true });
 var IS_TOUCH = (function(){
   try { return window.matchMedia("(hover:none) and (pointer:coarse)").matches; } catch (e) { return false; }
 })();
+/* 데스크톱 설치 안내는 OS를 감지해 맞는 다운로드만 보여 준다(맥/윈도우).
+   폰·리눅스 등 그 밖의 기기는 둘 다 보여 준다. 맥 UA를 쓰는 아이패드는 터치 지점으로 걸러낸다. */
+var DESKTOP_OS = (function(){
+  var ua = navigator.userAgent || "", plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+  if (/Win/i.test(plat) || /Windows/i.test(ua)) return "win";
+  if ((/Mac/i.test(plat) || /Macintosh/i.test(ua)) && !(navigator.maxTouchPoints > 1)) return "mac";
+  return "";
+})();
+if (DESKTOP_OS) document.documentElement.classList.add("os-" + DESKTOP_OS);
 /* PC에서는 사진 찍기(웹캠)를 빼고, 폰·태블릿에서만 보여 준다 */
 document.documentElement.classList.toggle("touch", IS_TOUCH);
 var STRINGS = {
@@ -2053,7 +2065,7 @@ var STRINGS = {
     installIosLab:"아이폰", installIos:"사파리에서 공유 버튼을 누르고 ‘홈 화면에 추가’를 선택하세요.",
     installAndroidLab:"안드로이드", installAndroid:"크롬 메뉴(⋮)에서 ‘홈 화면에 추가’ 또는 ‘앱 설치’를 선택하세요.",
     installApp:"앱 설치하기",
-    installDesktopTitle:"맥·윈도우에서도 설치해서 쓰기",
+    installDesktopTitle:"맥·윈도우에서도 설치해서 쓰기", installDesktopTitleMac:"맥에서도 설치해서 쓰기", installDesktopTitleWin:"윈도우에서도 설치해서 쓰기",
     installMac:"맥용 다운로드", installMacSub:"유니버설 DMG",
     installMacNote:"맥에서 처음 열 때 경고가 뜨면 시스템 설정 → 개인정보 보호 및 보안 → ‘그래도 열기’를 눌러주세요.",
     installWin:"윈도우용 다운로드", installWinSub:"설치 EXE",
@@ -2132,7 +2144,7 @@ var STRINGS = {
     installIosLab:"iPhone", installIos:"In Safari, tap the Share button and choose ‘Add to Home Screen’.",
     installAndroidLab:"Android", installAndroid:"In Chrome, open the ⋮ menu and choose ‘Add to Home screen’ or ‘Install app’.",
     installApp:"Install the app",
-    installDesktopTitle:"Install on Mac & Windows",
+    installDesktopTitle:"Install on Mac & Windows", installDesktopTitleMac:"Install on your Mac", installDesktopTitleWin:"Install on Windows",
     installMac:"Download for Mac", installMacSub:"Universal DMG",
     installMacNote:"If you see a warning when opening it on Mac for the first time, go to System Settings → Privacy & Security and click ‘Open Anyway’.",
     installWin:"Download for Windows", installWinSub:"Installer EXE",
@@ -2211,7 +2223,7 @@ var STRINGS = {
     installIosLab:"iPhone", installIos:"Safariで共有ボタンをタップし、「ホーム画面に追加」を選んでください。",
     installAndroidLab:"Android", installAndroid:"Chromeのメニュー（⋮）から「ホーム画面に追加」または「アプリをインストール」を選んでください。",
     installApp:"アプリをインストール",
-    installDesktopTitle:"Mac・Windowsでもインストールして使う",
+    installDesktopTitle:"Mac・Windowsでもインストールして使う", installDesktopTitleMac:"Macでもインストールして使う", installDesktopTitleWin:"Windowsでもインストールして使う",
     installMac:"Mac版をダウンロード", installMacSub:"ユニバーサルDMG",
     installMacNote:"Macで初めて開くときに警告が出たら、システム設定 → プライバシーとセキュリティ →「このまま開く」を押してください。",
     installWin:"Windows版をダウンロード", installWinSub:"インストーラーEXE",
@@ -2374,7 +2386,7 @@ function applyLanguage(next, save){
   $("installAndroidLab").textContent = t("installAndroidLab");
   $("installAndroidText").textContent = t("installAndroid");
   $("installAppBtnLab").textContent = t("installApp");
-  $("installDesktopTitle").textContent = t("installDesktopTitle");
+  $("installDesktopTitle").textContent = t(DESKTOP_OS === "mac" ? "installDesktopTitleMac" : DESKTOP_OS === "win" ? "installDesktopTitleWin" : "installDesktopTitle");
   $("installMacLab").textContent = t("installMac");
   $("installMacSub").textContent = t("installMacSub");
   $("installMacNote").textContent = t("installMacNote");
