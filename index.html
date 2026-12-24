@@ -155,7 +155,7 @@
     border:1px solid var(--line);transition:border-color .15s;
   }
   .dropzone:hover,.dropzone.drag{border-color:var(--accent);}
-  /* 본문은 박스 정중앙에 둔다 — 설치·다운로드 안내는 박스 밖에 따로 정리한다 */
+  /* 본문은 박스 정중앙에 둔다 */
   .drop-main{
     flex:1 1 auto;width:100%;min-height:0;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -185,68 +185,6 @@
   #cameraBtn svg{color:var(--accent);}
   #cameraBtn:hover{border-color:var(--accent);color:#fff;}
   .drop-sample{margin-top:2px;}
-  /* 폰 설치·맥/윈도우 다운로드 안내: 박스 밖 아래에 둔다.
-     좌우 끝은 박스·헤더·카피라이트와 같은 정렬선을 공유하고,
-     사진/카메라 화면에서는 박스와 함께 사라진다. */
-  .drop-install{
-    flex:none;width:100%;margin:20px 0 0;
-    display:flex;flex-direction:column;align-items:center;gap:7px;
-    color:var(--sub);font-size:12.5px;font-weight:400;line-height:1.55;
-    text-align:center;
-  }
-  body.has-media .drop-install{display:none!important;}
-  /* 앱으로 설치해 연 경우 폰 안내가 숨겨지므로, 다운로드 위 구분선도 함께 없앤다 */
-  .drop-install:has(> .drop-install-title[hidden]) .drop-download{
-    margin-top:0;padding-top:0;border-top:0;
-  }
-  .drop-install-title{color:var(--ink);font-weight:800;letter-spacing:-.01em;}
-  /* 아이폰/안드로이드를 한 줄씩 — 라벨 열과 단계 열의 시작점을 두 줄 모두 맞춘다 */
-  .drop-install-rows{display:grid;gap:3px;}
-  .drop-install-row{
-    display:grid;grid-template-columns:76px auto;column-gap:10px;
-    align-items:baseline;text-align:left;
-  }
-  .drop-install-row b{color:var(--ink);font-weight:700;text-align:right;white-space:nowrap;}
-  html[lang="ko"] .drop-install{word-break:keep-all;}
-  /* 넓은 화면(PC·태블릿): 제목은 왼쪽 끝, 아이폰/안드로이드 안내는 오른쪽 끝에 두고
-     양쪽 모두 왼쪽 정렬 — 제목·라벨·단계의 시작점이 각 열 안에서 일치한다.
-     모바일(640px 이하)은 기존 가운데 정렬 스택 그대로 둔다. */
-  @media (min-width:641px){
-    .drop-install{
-      display:grid;grid-template-columns:minmax(0,1fr) auto;
-      column-gap:40px;align-items:start;text-align:left;
-    }
-    .drop-install-title{justify-self:start;}
-    .drop-install-rows{justify-self:end;min-width:0;}
-    .drop-install-row b{text-align:left;}
-  }
-  /* 맥·윈도우 설치파일 다운로드: 폰 안내 아래 한 줄로 작게.
-     PC에서는 제목 왼쪽 끝·버튼 오른쪽 끝으로 위 안내와 정렬선을 공유하고,
-     모바일에서는 가운데 정렬로 쌓인다. */
-  .drop-download{
-    grid-column:1/-1;width:100%;
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
-    gap:8px 14px;margin-top:9px;padding-top:14px;
-    border-top:1px solid var(--line);
-  }
-  .drop-download-title{color:var(--ink);font-weight:800;letter-spacing:-.01em;}
-  .drop-download-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
-  .download-btn{
-    display:inline-flex;align-items:center;gap:6px;min-height:36px;
-    padding:8px 14px;border-radius:999px;
-    border:1px solid var(--chip-line);background:var(--chip);
-    color:var(--ink);font-size:12.5px;font-weight:700;line-height:1;
-    text-decoration:none;white-space:nowrap;cursor:pointer;
-    transition:border-color .15s,color .15s,transform .08s;
-  }
-  .download-btn svg{width:14px;height:14px;flex:none;color:var(--accent);}
-  .download-btn:hover{border-color:var(--accent);color:#fff;}
-  .download-btn:active{transform:scale(.97);}
-  .download-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-  @media (min-width:641px){
-    .drop-download{justify-content:space-between;text-align:left;}
-    .drop-download-btns{justify-content:flex-end;}
-  }
   /* 사진이 들어오기 전에는 스타일 메뉴 전체를 숨긴다(단계형 흐름) */
   body:not(.has-media) .control-panel{display:none!important;}
   /* 첫 화면도 전체 UI(헤더+박스+카피라이트)를 화면 정중앙에 둔다 — .app의 justify-content:center 유지 */
@@ -579,6 +517,35 @@
     box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:90vw;text-align:center;
   }
   #toast.show{opacity:1;transform:translate(-50%,0);}
+  /* 버전 업데이트 알림: 레이아웃을 밀지 않게 상단에 떠 있는 작은 알약 바.
+     본문 클릭 시 새로고침, 오른쪽 ✕로 닫는다. */
+  .update-bar{
+    position:fixed;left:50%;z-index:55;
+    top:calc(12px + env(safe-area-inset-top,0px));
+    transform:translate(-50%,-16px);opacity:0;pointer-events:none;
+    transition:opacity .25s ease,transform .25s ease;
+    display:flex;align-items:center;gap:2px;
+    max-width:calc(100vw - 24px);padding:5px 5px 5px 16px;
+    background:rgba(18,20,19,.92);
+    -webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);
+    border:1px solid color-mix(in srgb,var(--accent) 38%,var(--chip-line));
+    border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);
+  }
+  .update-bar.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
+  .update-main{
+    appearance:none;border:0;background:transparent;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;min-width:0;
+    color:var(--ink);font-size:13.5px;font-weight:700;letter-spacing:-.01em;
+    padding:8px 4px;text-align:left;
+  }
+  .update-main svg{width:15px;height:15px;flex:none;color:var(--accent);}
+  .update-main:hover{color:#fff;}
+  .update-close{
+    appearance:none;border:0;background:transparent;color:var(--sub);cursor:pointer;flex:none;
+    width:32px;height:32px;border-radius:50%;font-size:14px;line-height:1;padding:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .update-close:hover{color:var(--ink);}
   #dropOverlay{
     position:fixed;inset:0;background:rgba(10,10,11,.72);z-index:40;display:none;
     align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:700;letter-spacing:-.01em;
@@ -679,7 +646,6 @@
     .app{padding:16px max(12px,env(safe-area-inset-right,0px)) 16px max(12px,env(safe-area-inset-left,0px));}
     header{padding-bottom:16px;}
     .dropzone{min-height:46dvh;border-radius:20px;padding:28px 18px;}
-    .drop-install{margin-top:18px;}
     /* 사진 선택·사진 찍기는 위아래로 쌓아 각각 전체 폭을 쓴다 */
     .drop-actions{display:grid;grid-template-columns:1fr;gap:10px;width:100%;}
     .choice-btn{min-height:56px;font-size:15px;padding:14px 10px;}
@@ -1199,40 +1165,6 @@
     .rec-chip{padding:10px 6px;min-height:44px;}
     .filter-tabs button{padding:10px 6px;min-height:44px;}
   }
-  /* ---------- PWA 설치 안내 ----------
-     설치 가능할 때(beforeinstallprompt)나 iOS 사파리에서만 하단에 떠오른다.
-     결과·카메라 화면(하단 스트립 사용 중)에서는 숨겨 스트립과 겹치지 않는다. */
-  .install-bar{
-    position:fixed;left:50%;z-index:55;
-    bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    transform:translate(-50%,16px);opacity:0;pointer-events:none;
-    transition:opacity .25s ease,transform .25s ease;
-    display:flex;align-items:center;gap:14px;
-    width:min(520px,calc(100vw - 24px));padding:14px 14px 14px 16px;
-    background:rgba(18,20,19,.92);
-    -webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);
-    border:1px solid color-mix(in srgb,var(--accent) 38%,var(--chip-line));
-    border-radius:18px;box-shadow:0 20px 48px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07);
-  }
-  .install-bar.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
-  body.result-mode .install-bar,body.camera-mode .install-bar{display:none!important;}
-  .install-bar img{width:44px;height:44px;border-radius:11px;flex:none;}
-  .install-text{flex:1;min-width:0;}
-  .install-text b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35;}
-  .install-text p{margin:2px 0 0;font-size:13px;line-height:1.5;color:var(--sub);}
-  .install-bar .btn-primary{min-width:0;min-height:46px;padding:11px 18px;font-size:14px;flex:none;}
-  .install-close{
-    appearance:none;border:0;background:transparent;color:var(--sub);cursor:pointer;flex:none;
-    width:32px;height:32px;border-radius:50%;font-size:15px;line-height:1;padding:0;
-    display:flex;align-items:center;justify-content:center;
-  }
-  .install-close:hover{color:var(--ink);}
-  @media (max-width:640px){
-    .install-text b,.install-text p{font-size:14px;}
-    .install-bar{gap:11px;padding:12px;}
-    .install-bar img{width:40px;height:40px;}
-    .install-bar .btn-primary{padding:11px 14px;}
-  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
 </style>
 <script data-goatcounter="https://pilgam.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -1275,26 +1207,6 @@
         </div>
       </div>
 
-      <div class="drop-install" id="dropInstall">
-        <span class="drop-install-title" id="dropInstallTitleLab">폰에서도 직접 필갬을 즐기는 방법</span>
-        <span class="drop-install-rows" id="dropInstallRows">
-          <span class="drop-install-row"><b id="dropInstallIosLab">아이폰</b><span id="dropInstallIosStepLab">사파리: 공유 → 홈 화면에 추가</span></span>
-          <span class="drop-install-row"><b id="dropInstallAndroidLab">안드로이드</b><span id="dropInstallAndroidStepLab">크롬: 메뉴 → 홈 화면에 추가</span></span>
-        </span>
-        <span class="drop-download">
-          <span class="drop-download-title" id="dropDownloadTitleLab">맥·윈도우에서도 설치해서 쓰기</span>
-          <span class="drop-download-btns">
-            <a class="download-btn" href="https://github.com/75jeong/pilgam/releases/download/v1.0.0/Pilgam-1.0.0-universal.dmg" download>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg>
-              <span id="dropDownloadMacLab">맥용 다운로드</span>
-            </a>
-            <a class="download-btn" href="https://github.com/75jeong/pilgam/releases/download/v1.0.0/Pilgam.Setup.1.0.0.exe" download>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg>
-              <span id="dropDownloadWinLab">윈도우용 다운로드</span>
-            </a>
-          </span>
-        </span>
-      </div>
 
       <div id="stageWrap" hidden>
         <div id="stage">
@@ -1551,14 +1463,13 @@
   </div>
 </div>
 
-<div class="install-bar" id="installBar" hidden>
-  <img src="data:image/png;base64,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" alt="" />
-  <div class="install-text">
-    <b id="installTitle">폰에서도 필갬을 바로 즐겨보세요</b>
-    <p id="installBody">홈 화면에 두면 앱처럼 바로 열고, 오프라인에서도 쓸 수 있어요.</p>
-  </div>
-  <button class="btn btn-primary" id="installBtn" type="button">홈 화면에 추가</button>
-  <button class="install-close" id="installClose" type="button" aria-label="안내 닫기">✕</button>
+
+<div class="update-bar" id="updateBar" role="status" hidden>
+  <button class="update-main" id="updateBtn" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+    <span id="updateText">새 버전이 나왔어요 — 새로고침</span>
+  </button>
+  <button class="update-close" id="updateClose" type="button" aria-label="알림 닫기">✕</button>
 </div>
 
 <div id="toast" role="status"></div>
@@ -1810,11 +1721,6 @@ var STRINGS = {
     dropOverlay:"여기에 놓으면 바로 변환돼요", photoSection:"사진", uploadLabel:"사진 업로드",
     dropBig:"사진을 끌어다 놓으세요",
     dropSmall:"바로 필름 톤으로 바꿔드려요. 클릭해서 고르거나 복사한 이미지를 붙여넣어도 돼요. 여러 장도 한 번에 돼요. 처리는 이 기기 안에서만 이뤄져요.",
-    dropInstallTitle:"폰에서도 직접 필갬을 즐기는 방법",
-    dropInstallIos:"아이폰", dropInstallIosStep:"사파리: 공유 → 홈 화면에 추가",
-    dropInstallAndroid:"안드로이드", dropInstallAndroidStep:"크롬: 메뉴 → 홈 화면에 추가",
-    dropDownloadTitle:"맥·윈도우에서도 설치해서 쓰기",
-    dropDownloadMac:"맥용 다운로드", dropDownloadWin:"윈도우용 다운로드",
     pick:"사진 선택", sampleTry:"사진 없이 샘플로 체험하기", origAlt:"원본 사진", original:"원본",
     compare:"전후 비교", hold:"원본 보기", addPhoto:"사진 추가", addShort:"추가", camShort:"카메라", back:"뒤로가기", compareShort:"전후", holdShort:"원본", adjust:"조절", pickStyleHint:"스타일을 고르면 저장할 수 있어요", presetRowLabel:"필름 프리셋", tabCamera:"카메라", tabCountry:"국가별", tabFood:"음식", tabPro:"프로", filterTabsLabel:"필터 그룹",
     viewGroup:"보기", inputGroup:"사진 가져오기",
@@ -1873,22 +1779,14 @@ var STRINGS = {
     proCodePh:"잠금 해제 코드", proUnlock:"해제",
     proWrong:"코드가 맞지 않아요. 다시 확인해주세요.",
     proUnlocked:"프로 프리셋이 해제됐어요", proClose:"닫기",
-    installTitle:"폰에서도 필갬을 바로 즐겨보세요",
-    installBody:"홈 화면에 두면 앱처럼 바로 열고, 오프라인에서도 쓸 수 있어요.",
-    installBtn:"홈 화면에 추가",
-    installIos:"공유 버튼을 누른 뒤 ‘홈 화면에 추가’를 선택하세요.",
-    installClose:"안내 닫기", installed:"홈 화면에 추가됐어요"
+    installed:"홈 화면에 추가됐어요",
+    updateAvailable:"새 버전이 나왔어요 — 새로고침", updateClose:"알림 닫기"
   },
   en: {
     title:"Pilgam", save:"Save", donate:"Buy me a coffee ☕", helpLabel:"How to use", helpTitle:"How to use", langLabel:"Language",
     dropOverlay:"Drop here to convert instantly", photoSection:"Photo", uploadLabel:"Upload photo",
     dropBig:"Drop your photo here",
     dropSmall:"We will give it a film look right away. Click to choose, or paste a copied image. Multiple photos work too. Everything is processed on this device.",
-    dropInstallTitle:"Enjoy Pilgam right on your phone",
-    dropInstallIos:"iPhone", dropInstallIosStep:"Safari: Share → Add to Home Screen",
-    dropInstallAndroid:"Android", dropInstallAndroidStep:"Chrome: menu → Add to Home Screen",
-    dropDownloadTitle:"Install it on Mac & Windows too",
-    dropDownloadMac:"Download for Mac", dropDownloadWin:"Download for Windows",
     pick:"Choose photo", sampleTry:"Try the sample without a photo", origAlt:"Original photo", original:"Original",
     compare:"Before / after", hold:"Original", addPhoto:"Add photo", addShort:"Add", camShort:"Camera", back:"Back", compareShort:"Compare", holdShort:"Original", adjust:"Adjust", pickStyleHint:"Pick a style to save", presetRowLabel:"Film presets", tabCamera:"Camera", tabCountry:"Countries", tabFood:"Food", tabPro:"Pro", filterTabsLabel:"Filter group",
     viewGroup:"View", inputGroup:"Add photos",
@@ -1947,22 +1845,14 @@ var STRINGS = {
     proCodePh:"Unlock code", proUnlock:"Unlock",
     proWrong:"That code doesn't match. Please check and try again.",
     proUnlocked:"Pro presets unlocked", proClose:"Close",
-    installTitle:"Enjoy Pilgam right on your phone",
-    installBody:"Keep it on your home screen to open it instantly, even offline.",
-    installBtn:"Add to Home Screen",
-    installIos:"Tap the Share button, then choose ‘Add to Home Screen’.",
-    installClose:"Dismiss guide", installed:"Added to your home screen"
+    installed:"Added to your home screen",
+    updateAvailable:"A new version is available — Refresh", updateClose:"Dismiss"
   },
   ja: {
     title:"Pilgam", save:"保存", donate:"コーヒー一杯で応援 ☕", helpLabel:"使い方を見る", helpTitle:"使い方", langLabel:"言語",
     dropOverlay:"ここにドロップするとすぐ変換されます", photoSection:"写真", uploadLabel:"写真をアップロード",
     dropBig:"写真をここにドロップ",
     dropSmall:"すぐにフィルム調に変換します。クリックして選んだり、コピーした画像を貼り付けたりもできます。複数枚まとめてもOKです。処理はこの端末の中だけで行われます。",
-    dropInstallTitle:"スマホでもPilgamをそのまま楽しむ方法",
-    dropInstallIos:"iPhone", dropInstallIosStep:"Safari：共有 → ホーム画面に追加",
-    dropInstallAndroid:"Android", dropInstallAndroidStep:"Chrome：メニュー → ホーム画面に追加",
-    dropDownloadTitle:"Mac・Windowsでもインストールして使えます",
-    dropDownloadMac:"Mac版をダウンロード", dropDownloadWin:"Windows版をダウンロード",
     pick:"写真を選ぶ", sampleTry:"写真なしでサンプルを試す", origAlt:"元の写真", original:"元画像",
     compare:"前後比較", hold:"元画像を見る", addPhoto:"写真を追加", addShort:"追加", camShort:"カメラ", back:"戻る", compareShort:"前後", holdShort:"元画像", adjust:"調整", pickStyleHint:"スタイルを選ぶと保存できます", presetRowLabel:"フィルムプリセット", tabCamera:"カメラ", tabCountry:"国別", tabFood:"フード", tabPro:"プロ", filterTabsLabel:"フィルターグループ",
     viewGroup:"表示", inputGroup:"写真を追加",
@@ -2021,11 +1911,8 @@ var STRINGS = {
     proCodePh:"解除コード", proUnlock:"解除",
     proWrong:"コードが一致しません。確認してもう一度お試しください。",
     proUnlocked:"プロプリセットを解除しました", proClose:"閉じる",
-    installTitle:"スマホでもPilgamをそのまま楽しめます",
-    installBody:"ホーム画面に追加すると、オフラインでもすぐ開けます。",
-    installBtn:"ホーム画面に追加",
-    installIos:"共有ボタンをタップして「ホーム画面に追加」を選んでください。",
-    installClose:"案内を閉じる", installed:"ホーム画面に追加しました"
+    installed:"ホーム画面に追加しました",
+    updateAvailable:"新しいバージョンがあります — 再読み込み", updateClose:"通知を閉じる"
   }
 };
 var PRESET_I18N = {
@@ -2163,9 +2050,10 @@ function applyLanguage(next, save){
     b.classList.toggle("on", on);
     b.setAttribute("aria-pressed", on ? "true" : "false");
   });
+  $("updateText").textContent = t("updateAvailable");
+  $("updateClose").setAttribute("aria-label", t("updateClose"));
   $("helpBtn").setAttribute("aria-label", t("helpLabel"));
   $("helpBtn").title = t("helpTitle");
-  if (typeof updateInstallText === "function") updateInstallText();
   if (!state.busy) $("downloadBtn").textContent = t("save");
   $("donateBtn").textContent = t("donate");
   $("saveDonate").textContent = t("donate");
@@ -2173,14 +2061,6 @@ function applyLanguage(next, save){
   $("dropzone").setAttribute("aria-label", t("uploadLabel"));
   $("dropBig").textContent = t("dropBig");
   $("dropSmall").innerHTML = t("dropSmall");
-  $("dropInstallTitleLab").textContent = t("dropInstallTitle");
-  $("dropInstallIosLab").textContent = t("dropInstallIos");
-  $("dropInstallIosStepLab").textContent = t("dropInstallIosStep");
-  $("dropInstallAndroidLab").textContent = t("dropInstallAndroid");
-  $("dropInstallAndroidStepLab").textContent = t("dropInstallAndroidStep");
-  $("dropDownloadTitleLab").textContent = t("dropDownloadTitle");
-  $("dropDownloadMacLab").textContent = t("dropDownloadMac");
-  $("dropDownloadWinLab").textContent = t("dropDownloadWin");
   $("pickBtnLab").textContent = t("pick");
   $("sampleBtn").textContent = t("sampleTry");
   $("origImg").alt = t("origAlt");
@@ -3736,11 +3616,6 @@ window.addEventListener("pagehide", function(){ if (cam.stream) stopCamera(); })
 var fileInput = $("fileInput");
 $("pickBtn").addEventListener("click", function(e){ e.stopPropagation(); fileInput.click(); });
 $("sampleBtn").addEventListener("click", function(e){ e.stopPropagation(); makeSample(); });
-/* 다운로드 링크는 드롭존 클릭(사진 선택)으로 번지지 않게 막는다 */
-Array.prototype.forEach.call(document.querySelectorAll(".download-btn"), function(a){
-  a.addEventListener("click", function(e){ e.stopPropagation(); });
-  a.addEventListener("keydown", function(e){ e.stopPropagation(); });
-});
 $("addBtn").addEventListener("click", function(){ fileInput.click(); });
 $("dropzone").addEventListener("click", function(){ fileInput.click(); });
 $("dropzone").addEventListener("keydown", function(e){
@@ -3979,80 +3854,12 @@ if (window.ResizeObserver){
 }
 
 /* ================= PWA =================
-   서비스워커 등록 + 설치 안내(홈 화면에 추가).
+   서비스워커 등록만 유지한다(오프라인 캐시). 설치 버튼·배너는 두지 않으며,
+   브라우저 기본 설치 프롬프트도 띄우지 않는다.
    GitHub Pages처럼 sw.js가 index.html과 같은 폴더(루트)에 있으면
-   페이지 전체를 제어해 오프라인 캐시와 설치 조건이 동작한다.
-   루트에 없으면 assets/sw.js로 폴백한다(제어 범위는 assets/로 제한). */
-var deferredInstallPrompt = null;
-var installIosMode = false;
-function isStandalone(){
-  return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
-    || window.navigator.standalone === true;
-}
-function installDismissed(){
-  try { return localStorage.getItem("pilgam:install-dismissed") === "1"; } catch (e) { return false; }
-}
-function updateInstallText(){
-  $("installTitle").textContent = t("installTitle");
-  $("installBody").textContent = installIosMode ? t("installIos") : t("installBody");
-  $("installBtn").textContent = t("installBtn");
-  $("installBtn").hidden = installIosMode;
-  $("installClose").setAttribute("aria-label", t("installClose"));
-}
-function showInstallBar(){
-  if (isStandalone() || installDismissed()) return;
-  updateInstallText();
-  var bar = $("installBar");
-  bar.hidden = false;
-  requestAnimationFrame(function(){ bar.classList.add("show"); });
-}
-function hideInstallBar(){
-  var bar = $("installBar");
-  bar.classList.remove("show");
-  setTimeout(function(){ bar.hidden = true; }, 260);
-}
-window.addEventListener("beforeinstallprompt", function(e){
-  e.preventDefault();
-  deferredInstallPrompt = e;
-  installIosMode = false;
-  showInstallBar();
-});
-/* 이미 설치해 앱으로 연 경우엔 폰 안내만 숨기고 맥·윈도우 다운로드는 남긴다 */
-function hidePhoneGuide(){
-  $("dropInstallTitleLab").hidden = true;
-  $("dropInstallRows").hidden = true;
-}
-if (isStandalone()) hidePhoneGuide();
-window.addEventListener("appinstalled", function(){
-  deferredInstallPrompt = null;
-  hidePhoneGuide();
-  hideInstallBar();
-  toast(t("installed"));
-});
-$("installBtn").addEventListener("click", function(){
-  if (!deferredInstallPrompt) return;
-  var promptEvent = deferredInstallPrompt;
-  deferredInstallPrompt = null;
-  promptEvent["prompt"](); /* 설치 프롬프트 표시 (window.prompt 아님) */
-  if (promptEvent.userChoice) promptEvent.userChoice.then(function(choice){
-    if (choice && choice.outcome === "accepted") hideInstallBar();
-  });
-});
-$("installClose").addEventListener("click", function(){
-  try { localStorage.setItem("pilgam:install-dismissed", "1"); } catch (e) {}
-  hideInstallBar();
-});
-/* iOS 사파리는 설치 프롬프트가 없어 공유 메뉴 안내를 띄운다 */
-(function(){
-  var ua = window.navigator.userAgent || "";
-  var isIos = /iPhone|iPad|iPod/.test(ua)
-    || (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
-  var isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
-  if (isIos && isSafari && !isStandalone() && !installDismissed()){
-    installIosMode = true;
-    setTimeout(showInstallBar, 1200);
-  }
-})();
+   페이지 전체를 제어한다. 루트에 없으면 assets/sw.js로 폴백한다. */
+window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); });
+window.addEventListener("appinstalled", function(){ toast(t("installed")); });
 if ("serviceWorker" in navigator
     && (window.location.protocol === "https:" || window.location.hostname === "localhost")){
   window.addEventListener("load", function(){
@@ -4063,8 +3870,42 @@ if ("serviceWorker" in navigator
   });
 }
 
+/* ================= 버전 업데이트 알림 =================
+   배포본(version.json)의 버전이 현재보다 높으면 상단 알림 바를 띄운다.
+   version.json 형식: { "version": "1.2.0" } — fetch 실패·형식 오류는 조용히 무시한다. */
+var APP_VERSION = "1.1.0";
+function isNewerVersion(latest, current){
+  var a = String(latest).split("."), b = String(current).split(".");
+  for (var i = 0; i < Math.max(a.length, b.length); i++){
+    var x = parseInt(a[i], 10), y = parseInt(b[i], 10);
+    if (isNaN(x) || isNaN(y)) return false;
+    if (x !== y) return x > y;
+  }
+  return false;
+}
+function checkForUpdate(){
+  if (!window.fetch) return;
+  fetch("https://75jeong.github.io/pilgam/version.json", { cache: "no-store" })
+    .then(function(res){ if (!res.ok) throw new Error(res.status); return res.json(); })
+    .then(function(data){
+      var latest = data && (data.version || data.latest || data.latestVersion);
+      if (!latest || !isNewerVersion(latest, APP_VERSION)) return;
+      var bar = $("updateBar");
+      bar.hidden = false;
+      requestAnimationFrame(function(){ bar.classList.add("show"); });
+    })
+    .catch(function(){});
+}
+$("updateBtn").addEventListener("click", function(){ window.location.reload(); });
+$("updateClose").addEventListener("click", function(){
+  var bar = $("updateBar");
+  bar.classList.remove("show");
+  setTimeout(function(){ bar.hidden = true; }, 260);
+});
+
 applyLanguage(lang);
 buildPresetThumbs();
+checkForUpdate();
 /* 첫 화면은 선택 박스만 — 안내는 도움말(?)에서 연다 */
 </script>
 </body>
