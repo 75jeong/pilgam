@@ -89,7 +89,7 @@
     display:flex;flex-direction:column;justify-content:center;
   }
 
-  /* ---------- header: 제목 + 언어·도움말 (저장은 사진 결과 쪽) ---------- */
+  /* ---------- header: 제목 + 소개·후원 (언어는 카피라이트 줄 오른쪽 끝, 저장은 사진 결과 쪽) ---------- */
   header{
     display:flex;align-items:center;justify-content:space-between;gap:16px;
     padding:6px 0 20px;
@@ -1058,7 +1058,7 @@
     text-decoration:none;transition:opacity .15s,color .15s;
   }
   .site-credit a:hover{opacity:1;color:var(--ink);}
-  /* 후원 버튼: 카피라이트와 같은 줄 오른쪽 끝(그리드 정렬선)에 작게.
+  /* 후원 버튼: 카피라이트와 같은 줄, 오른쪽 끝 언어 아이콘 왼쪽에 작게.
      저장이 주 액션이므로 채우지 않은 알약 칩으로 위계를 낮춘다. */
   .site-credit a.donate-btn{
     margin-left:auto;flex:none;white-space:nowrap;
@@ -1222,8 +1222,19 @@
   html:not(.touch) #cameraBtn,html:not(.touch) #cameraBtn2,html:not(.touch) #rtbCam{display:none!important;}
   html:not(.touch) .drop-actions{width:min(300px,100%);}
 
-  /* 헤더: 지구본 언어 메뉴 + About */
+  /* 지구본 언어 메뉴: 카피라이트 줄의 오른쪽 끝(그리드 정렬선)에 둔다.
+     후원 칩(모바일·태블릿)은 그 왼쪽에 붙고, PC에서는 후원 칩이 헤더에 있어
+     언어 아이콘만 오른쪽 끝에 남는다 — 그래서 auto 마진은 후원 칩이 아니라
+     언어 아이콘이 가져간다. */
   .lang-wrap{position:relative;}
+  .site-credit .lang-wrap{margin-left:auto;flex:none;display:flex;}
+  .site-credit a.donate-btn{margin-left:0;}
+  /* 좁은 화면에서도 카피라이트·후원·언어가 한 줄에 들어가게 간격만 조인다 */
+  @media (max-width:640px){
+    .site-credit{flex-wrap:nowrap;gap:6px 8px;}
+    .site-credit a{white-space:nowrap;}
+    .site-credit a.donate-btn{padding:7px 10px;}
+  }
   .icon-btn{
     appearance:none;border:0;background:transparent;color:var(--sub);cursor:pointer;
     width:38px;height:38px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;
@@ -1231,8 +1242,9 @@
   }
   .icon-btn svg{width:21px;height:21px;}
   .icon-btn:hover,.icon-btn[aria-expanded="true"]{color:var(--ink);background:rgba(255,255,255,.07);}
+  /* 카피라이트 줄이 화면 아래쪽이라 메뉴는 아이콘 위로 펼친다 */
   .lang-menu{
-    position:absolute;top:calc(100% + 8px);right:0;z-index:60;min-width:150px;
+    position:absolute;bottom:calc(100% + 8px);right:0;z-index:60;min-width:150px;
     display:flex;flex-direction:column;padding:6px;border-radius:14px;
     background:#171917;box-shadow:0 18px 44px rgba(0,0,0,.55);
   }
@@ -1605,16 +1617,6 @@
     <div class="header-actions">
       <button class="about-btn" id="helpBtn" type="button" aria-label="필갬 소개">소개</button>
       <a class="header-donate" id="headerDonateBtn" href="https://buy.stripe.com/5kQ8wP3HZ4pTgOy7hI6Zy04" target="_blank" rel="noopener noreferrer">커피 한 잔 후원하기 ☕</a>
-      <div class="lang-wrap">
-        <button class="icon-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langSeg" aria-label="언어 선택">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9s1.3-6.5 3.9-9Z"/></svg>
-        </button>
-        <div class="lang-menu" id="langSeg" role="group" aria-label="언어 선택" hidden>
-          <button type="button" data-lang="ko" lang="ko">한국어</button>
-          <button type="button" data-lang="en" lang="en">English</button>
-          <button type="button" data-lang="ja" lang="ja">日本語</button>
-        </div>
-      </div>
     </div>
   </header>
 
@@ -1904,7 +1906,16 @@
     </div>
   </section>
 
-  <p class="site-credit"><a href="https://www.aftworks.com" target="_blank" rel="noopener noreferrer">© Jeong Jinho · aftworks</a><a class="donate-btn" id="donateBtn" href="https://buy.stripe.com/5kQ8wP3HZ4pTgOy7hI6Zy04" target="_blank" rel="noopener noreferrer">커피 한 잔 후원하기 ☕</a></p>
+  <p class="site-credit"><a href="https://www.aftworks.com" target="_blank" rel="noopener noreferrer">© Jeong Jinho · aftworks</a><a class="donate-btn" id="donateBtn" href="https://buy.stripe.com/5kQ8wP3HZ4pTgOy7hI6Zy04" target="_blank" rel="noopener noreferrer">커피 한 잔 후원하기 ☕</a><span class="lang-wrap">
+        <button class="icon-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langSeg" aria-label="언어 선택">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9s1.3-6.5 3.9-9Z"/></svg>
+        </button>
+        <span class="lang-menu" id="langSeg" role="group" aria-label="언어 선택" hidden>
+          <button type="button" data-lang="ko" lang="ko">한국어</button>
+          <button type="button" data-lang="en" lang="en">English</button>
+          <button type="button" data-lang="ja" lang="ja">日本語</button>
+        </span>
+      </span></p>
 </div>
 
 <div class="onboard" id="onboard" hidden>
