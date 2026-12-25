@@ -3064,10 +3064,12 @@ function finish(canvas, p, opts){
     ctx.fillStyle = fg; ctx.fillRect(0, 0, W, H);
     ctx.restore();
   }
-  /* VHS: 채널 어긋남 + 스캔라인 + 날짜 표시 */
-  if (p.vhs && t > 0){
-    var shift = Math.max(1, Math.round(W / 320 * t));
-    try {
+  /* VHS: 채널 어긋남 + 스캔라인 + 날짜 표시.
+     날짜 글자는 구조 요소라 강도 0에서도 남는다 — 강도는 색번짐·스캔라인만
+     0으로 수렴시키고, 글자가 갑자기 사라지면 안 된다. */
+  if (p.vhs){
+    var shift = Math.round(W / 320 * t);
+    if (shift > 0) try {
       var vd = ctx.getImageData(0, 0, W, H), src = new Uint8ClampedArray(vd.data), dd = vd.data;
       for (var vy = 0; vy < H; vy++){
         var vo = vy * W * 4;
@@ -3081,12 +3083,14 @@ function finish(canvas, p, opts){
       ctx.putImageData(vd, 0, 0);
     } catch (e) {}
     ctx.save();
-    ctx.fillStyle = "rgba(0,0,0," + (.16 * t).toFixed(3) + ")";
-    var step = Math.max(3, Math.round(H / 240));
-    for (var sy = 0; sy < H; sy += step) ctx.fillRect(0, sy, W, 1);
-    /* 트래킹 노이즈 띠 */
-    ctx.fillStyle = "rgba(255,255,255," + (.10 * t).toFixed(3) + ")";
-    ctx.fillRect(0, H * .82, W, Math.max(2, H * .012));
+    if (t > 0){
+      ctx.fillStyle = "rgba(0,0,0," + (.16 * t).toFixed(3) + ")";
+      var step = Math.max(3, Math.round(H / 240));
+      for (var sy = 0; sy < H; sy += step) ctx.fillRect(0, sy, W, 1);
+      /* 트래킹 노이즈 띠 */
+      ctx.fillStyle = "rgba(255,255,255," + (.10 * t).toFixed(3) + ")";
+      ctx.fillRect(0, H * .82, W, Math.max(2, H * .012));
+    }
     /* 날짜 표시 */
     var now = new Date();
     var mon = ["JAN.","FEB.","MAR.","APR.","MAY","JUN.","JUL.","AUG.","SEP.","OCT.","NOV.","DEC."][now.getMonth()];
@@ -3095,8 +3099,7 @@ function finish(canvas, p, opts){
     var mm = ("0" + now.getMinutes()).slice(-2);
     var fs = Math.max(11, Math.round(W * .028));
     ctx.font = "700 " + fs + "px 'Courier New', monospace";
-    /* 글자는 강도와 무관하게 또렷하게 — 강도는 색번짐·스캔라인만 조절한다.
-       (강도 0이면 위 t > 0 조건으로 VHS 전체가 꺼진다) */
+    /* 글자는 강도와 무관하게 또렷하게 — 강도 0에서도 그대로 남는다. */
     ctx.globalAlpha = .92;
     ctx.shadowColor = "rgba(0,0,0,.65)"; ctx.shadowBlur = 2; ctx.shadowOffsetX = 2; ctx.shadowOffsetY = 2;
     ctx.fillStyle = "#f5f2e8"; ctx.textAlign = "left"; ctx.textBaseline = "top";
@@ -3126,10 +3129,10 @@ function finish(canvas, p, opts){
     ctx.fillRect(0, H - bar, W, bar);
   }
   /* 인스턴트·폴라로이드: 흰 테두리 (아래쪽이 넓다).
-     테두리는 강도와 무관하게 항상 불투명한 흰 여백이다 — 강도는 색감만 조절하고,
-     여백이 반투명해져 사진이 비쳐 보이면 안 된다.
-     (강도 0이면 위 t > 0 조건으로 테두리 전체가 꺼진다) */
-  if (p.instantFrame && t > 0){
+     테두리는 구조 요소라 강도와 무관하게 항상 불투명한 흰 여백이다 — 강도는
+     색감만 조절한다. 강도 0이어도 테두리는 남고 사진 색만 원본이 된다.
+     여백이 반투명해져 사진이 비쳐 보이거나, 0에서 갑자기 사라지면 안 된다. */
+  if (p.instantFrame){
     ctx.save();
     ctx.fillStyle = "#f7f4ec";
     var side = W * .045, top = H * .05, bot = H * .16;
@@ -3159,7 +3162,7 @@ function drawCopyright(ctx, W, H, p, opts){
     var bar = Math.round(H * .075);
     ctx.fillStyle = "rgba(255,255,255,.92)";
     ctx.fillText(text, W - pad, H - bar / 2);
-  } else if (p.instantFrame && opts.intensity > 0){
+  } else if (p.instantFrame){
     ctx.fillStyle = "rgba(40,38,34,.78)";
     ctx.fillText(text, W - W * .045 - pad / 2, H - H * .08);
   } else {
