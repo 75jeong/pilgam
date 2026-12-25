@@ -31,14 +31,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="필갬 Pilgam">
 <meta property="og:title" content="필갬 Pilgam — 사진 한 장, 필름 감성으로">
-<meta property="og:description" content="카메라 스타일 28종(프로 9종 포함) + 국가별 11종 + 음식 6종. 사진 올리면 자동 변환, 기기 안에서만 처리.">
+<meta property="og:description" content="카메라 스타일 29종(프로 9종 포함) + 국가별 11종 + 음식 6종. 사진 올리면 자동 변환, 기기 안에서만 처리.">
 <meta property="og:url" content="https://75jeong.github.io/pilgam/">
 <meta property="og:image" content="https://75jeong.github.io/pilgam/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="필갬 Pilgam — 사진 한 장, 필름 감성으로">
-<meta name="twitter:description" content="카메라 스타일 28종(프로 9종 포함) + 국가별 11종 + 음식 6종. 사진 올리면 자동 변환, 기기 안에서만 처리.">
+<meta name="twitter:description" content="카메라 스타일 29종(프로 9종 포함) + 국가별 11종 + 음식 6종. 사진 올리면 자동 변환, 기기 안에서만 처리.">
 <meta name="twitter:image" content="https://75jeong.github.io/pilgam/og.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -336,7 +336,7 @@
   }
   /* ---------- 프리셋 썸네일 그리드 ----------
      사진·슬라이더와 같은 컨테이너 폭을 정확히 채운다.
-     카메라 탭 28종이 데스크톱 7열×4행으로 빈칸 없이 맞고, 셀은 minmax(0,1fr)로 균일하다. */
+     셀은 minmax(0,1fr)로 균일하게 맞춘다. */
   .preset-row{
     display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:1fr;
     width:100%;min-width:0;
@@ -780,7 +780,7 @@
     .btn-input svg{width:17px;height:17px;}
     .filter-tabs{margin-top:28px;padding:5px;}
     .filter-tabs button{padding:12px 10px;font-size:14.5px;}
-    /* 7열 × 4행으로 카메라 탭 28종이 빈칸 없이 맞고, 썸네일이 터치하기 충분한 크기다 */
+    /* 7열 그리드 — 썸네일이 터치하기 충분한 크기다 */
     .preset-row{grid-template-columns:repeat(7,minmax(0,1fr));gap:16px 12px;margin-top:16px;}
     .preset .nm{font-size:13px;}
     .intensity-row{margin-top:16px;gap:20px;}
@@ -1950,7 +1950,7 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
         <span class="no" aria-hidden="true">2</span>
         <div>
           <b id="ob2t">프리셋 고르기</b>
-          <p id="ob2p">샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지·니콘·라이카부터 VHS·게임보이 같은 개성 필터까지 <span class="presets">카메라 스타일 28종</span>(PRO 배지 9종은 미리보기로 써볼 수 있어요)과, 관광 랭킹 탑10에 한국을 더한 <span class="presets">국가별 11종</span>, 음식 사진에 맞춘 <span class="presets">음식 6종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.</p>
+          <p id="ob2p">샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지·니콘·라이카·리코 GR IV부터 VHS·게임보이 같은 개성 필터까지 <span class="presets">카메라 스타일 29종</span>(PRO 배지 9종은 미리보기로 써볼 수 있어요)과, 관광 랭킹 탑10에 한국을 더한 <span class="presets">국가별 11종</span>, 음식 사진에 맞춘 <span class="presets">음식 6종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.</p>
         </div>
       </li>
       <li>
@@ -2025,7 +2025,7 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
    pixelate 저해상도 비율 / flash 플래시 중심광 / vhs 채널어긋남·스캔라인·날짜 / instantFrame 흰 테두리
    gameboy 초록 4계조 / infrared 적외선(초록→분홍) / halftone 망점 / filmstrip 스프로킷 프레임 / lightleak 빛샘 */
 var PRESETS = [
-  /* 카메라 스타일 28종 — 프로 9종(pro:true, PRO 배지·저장 잠금)은 별도 탭 없이
+  /* 카메라 스타일 29종 — 프로 9종(pro:true, PRO 배지·저장 잠금)은 별도 탭 없이
      무료 필터 사이에 섞어 둔다. 공개 필터와 겹치던 프로 6종(테알오렌지·소프트 글로우·
      폴라로이드·누아르·파스텔·클린 데이)은 중복이라 뺐다. */
   { id:"chrome", group:"후지필름", name:"클래식 크롬", desc:"차분한 다큐멘터리 톤",
@@ -2073,6 +2073,11 @@ var PRESETS = [
     sat:.80, vib:.06, contrast:.52, fade:.008, whiteDrop:.020, roll:.45, crush:.42,
     temp:.01, tint:0, shadowTint:[-.06,0,.12], shadowAmt:.04, highTint:[.14,.06,-.10], highAmt:.03,
     redBoost:.04, greenBoost:-.05, blueBoost:-.02, glow:0, sharpen:.65, grain:14, vignette:30 },
+  { id:"ricoh", group:"리코", name:"리코 GR IV", desc:"포지티브 필름, 진한 명암과 따뜻한 하이라이트",
+    sw:"linear-gradient(135deg,#0e2422,#1e5a4a 42%,#d8a04a 76%,#b83a26)",
+    sat:1.06, vib:.20, contrast:.50, fade:.012, whiteDrop:.018, roll:.38, crush:.34,
+    temp:.05, tint:-.01, shadowTint:[-.28,.18,.22], shadowAmt:.11, highTint:[.38,.12,-.30], highAmt:.09,
+    redBoost:.14, greenBoost:.08, blueBoost:-.04, glow:0, sharpen:.62, grain:20, vignette:30 },
   { id:"grittymono", pro:true, group:"스페셜", name:"거친 흑백", desc:"뭉개진 검정과 순백, 거친 그레인의 흑백",
     sw:"linear-gradient(135deg,#000000,#2e2e2e 42%,#8a8a8a 74%,#ffffff)",
     mono:true,
@@ -2335,7 +2340,7 @@ var STRINGS = {
     ob1t:"사진 올리기",
     ob1p:"사진이나 폴더를 끌어다 놓거나 클릭해서 고르면 바로 변환돼요. 복사한 이미지 붙여넣기, 여러 장 한꺼번에도 됩니다.",
     ob2t:"프리셋 고르기",
-    ob2p:"샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지·니콘·라이카부터 VHS·게임보이 같은 개성 필터까지 <span class=\"presets\">카메라 스타일 28종</span>(PRO 배지 9종은 미리보기로 써볼 수 있어요)과, 관광 랭킹 탑10에 한국을 더한 <span class=\"presets\">국가별 11종</span>, 음식 사진에 맞춘 <span class=\"presets\">음식 6종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.",
+    ob2p:"샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지·니콘·라이카·리코 GR IV부터 VHS·게임보이 같은 개성 필터까지 <span class=\"presets\">카메라 스타일 29종</span>(PRO 배지 9종은 미리보기로 써볼 수 있어요)과, 관광 랭킹 탑10에 한국을 더한 <span class=\"presets\">국가별 11종</span>, 음식 사진에 맞춘 <span class=\"presets\">음식 6종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.",
     ob3t:"다듬고 비교하기",
     ob3p:"강도 슬라이더로 세기를 조절하고, ‘사진 세부조절’에서 그레인·밝기·비네트를 만질 수 있어요. ‘전후 비교’를 켜고 사진을 좌우로 끌면 원본과 비교할 수 있고, 끈 상태에서 사진을 누르고 있으면 원본이 보여요. 초기화 버튼으로 기본값으로 되돌립니다.",
     ob4t:"저장하기",
@@ -2434,7 +2439,7 @@ var STRINGS = {
     ob1t:"Add a photo",
     ob1p:"Drop photos or a whole folder, or click to choose, and they are converted right away. Pasting copied images also works.",
     ob2t:"Pick a preset",
-    ob2p:"Compare colors on thumbnails of a sample photo with each filter applied. There are <span class=\"presets\">28 camera styles</span> — from Fuji, Nikon, and Leica to character filters like VHS and Game Boy (the 9 marked PRO can be previewed freely) — plus <span class=\"presets\">11 country filters</span>, the top 10 most-visited countries and Korea, and <span class=\"presets\">6 food filters</span> tuned for dishes. The country filters each translate that country's climate and light into color. When you add a photo, three presets that fit its mood are marked as recommendations.",
+    ob2p:"Compare colors on thumbnails of a sample photo with each filter applied. There are <span class=\"presets\">29 camera styles</span> — from Fuji, Nikon, Leica, and Ricoh GR IV to character filters like VHS and Game Boy (the 9 marked PRO can be previewed freely) — plus <span class=\"presets\">11 country filters</span>, the top 10 most-visited countries and Korea, and <span class=\"presets\">6 food filters</span> tuned for dishes. The country filters each translate that country's climate and light into color. When you add a photo, three presets that fit its mood are marked as recommendations.",
     ob3t:"Fine-tune and compare",
     ob3p:"Use the intensity slider for strength, and ‘Fine-tune photo’ for grain, brightness, and vignette. Turn on ‘Before / after’ and drag across the photo to compare with the original. With it off, press and hold the photo to see the original. Reset to defaults anytime.",
     ob4t:"Save",
@@ -2533,7 +2538,7 @@ var STRINGS = {
     ob1t:"写真をアップ",
     ob1p:"写真やフォルダをドラッグ＆ドロップするかクリックして選ぶと、すぐに変換されます。コピーした画像の貼り付けもOKです。",
     ob2t:"プリセットを選ぶ",
-    ob2p:"サンプル写真にフィルターを適用したサムネイルで色味を比べて選べます。富士・ニコン・ライカからVHS・ゲームボーイのような個性派フィルターまで<span class=\"presets\">カメラスタイル28種類</span>（PROバッジの9種類は自由にプレビューできます）と、観光ランキング上位10か国に韓国を加えた<span class=\"presets\">国別11種類</span>、料理写真に合わせた<span class=\"presets\">フード6種類</span>があります。国別は各国の気温・天気・光を色味に移したものです。写真をアップすると、ムードに合う3種類をおすすめとして表示します。",
+    ob2p:"サンプル写真にフィルターを適用したサムネイルで色味を比べて選べます。富士・ニコン・ライカ・リコーGR IVからVHS・ゲームボーイのような個性派フィルターまで<span class=\"presets\">カメラスタイル29種類</span>（PROバッジの9種類は自由にプレビューできます）と、観光ランキング上位10か国に韓国を加えた<span class=\"presets\">国別11種類</span>、料理写真に合わせた<span class=\"presets\">フード6種類</span>があります。国別は各国の気温・天気・光を色味に移したものです。写真をアップすると、ムードに合う3種類をおすすめとして表示します。",
     ob3t:"調整と比較",
     ob3p:"強さスライダーで効き具合を、「写真の詳細調整」でグレイン・明るさ・ビネットを調整できます。「前後比較」をオンにして写真を左右にドラッグすると元画像と比較でき、オフのときは写真を長押しすると元画像が見られます。リセットで初期値に戻ります。",
     ob4t:"保存する",
@@ -2612,6 +2617,8 @@ var PRESET_I18N = {
              ja:{name:"オリンパスブルー", group:"オリンパス", desc:"明るい空、やわらかい肌色"} },
   leica:   { en:{name:"Leica M", group:"Leica", desc:"Deep blacks, restrained saturation"},
              ja:{name:"ライカ M", group:"ライカ", desc:"深いブラック、抑えた彩度"} },
+  ricoh:   { en:{name:"Ricoh GR IV", group:"Ricoh", desc:"Positive Film — deep contrast, warm highlights, teal-green shadows"},
+             ja:{name:"リコー GR IV", group:"リコー", desc:"ポジフィルム、濃い明暗と温かいハイライト、青緑の影"} },
   mono:    { en:{name:"Monochrome", group:"Special", desc:"Black-and-white film with deep tonal range"},
              ja:{name:"モノクローム", group:"スペシャル", desc:"深い階調のモノクロフィルム"} },
   cine:    { en:{name:"Cinematic", group:"Special", desc:"Teal and orange, movie-like color"},
@@ -3969,7 +3976,8 @@ function analyzePhoto(item){
     }
     /* 기본값: 무난하게 어울리는 쪽 */
     add("chrome", .55, "recGeneral"); add("olympus", .45, "recGeneral");
-    add("cozy", .4, "recGeneral"); add("negative", .35, "recGeneral"); add("nikon", .3, "recGeneral");
+    add("ricoh", .5, "recGeneral"); add("cozy", .4, "recGeneral");
+    add("negative", .35, "recGeneral"); add("nikon", .3, "recGeneral");
     /* 하늘·녹음 (야외) */
     add("olympus", skyR * 6, "recSky"); add("nikon", skyR * 4, "recSky"); add("chrome", skyR * 2, "recSky");
     add("nikon", greenR * 7, "recGreen"); add("chrome", greenR * 3.5, "recGreen");
@@ -3986,6 +3994,7 @@ function analyzePhoto(item){
     if (avgL < .34){
       add("cine", (.34 - avgL) * 10 + darkR * 2, "recNight");
       add("leica", (.34 - avgL) * 8 + darkR * 1.5, "recNight");
+      add("ricoh", (.34 - avgL) * 6 + darkR * 1.5, "recNight");
       add("dispo", darkR * 2.5, "recNight");
       add("vhs", neonR * 8 + darkR * 1.5, "recNight");
       add("y2k", coolR * 3 + darkR * 1.5, "recCool");
@@ -4001,6 +4010,7 @@ function analyzePhoto(item){
     if (avgS > .34 && avgL > .35){
       add("nikon", (avgS - .3) * 9, "recVivid");
       add("dispo", (avgS - .3) * 7, "recVivid");
+      add("ricoh", (avgS - .3) * 6, "recVivid");
       add("olympus", (avgS - .3) * 5, "recVivid");
     }
     if (avgS < .22){
