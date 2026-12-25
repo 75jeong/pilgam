@@ -639,6 +639,11 @@
   .pro-code-row input::placeholder{color:var(--sub);font-weight:500;letter-spacing:0;text-transform:none;}
   .pro-code-row .btn{flex:none;padding:11px 22px;}
   .pro-error{color:#ff8a7a;font-size:13px;font-weight:600;margin:10px 2px 0;}
+  /* 이메일 복구: 코드 입력과 구분선으로 나눈 별도 그룹. 입력줄은 코드줄과 같은 그리드 */
+  .pro-recover{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);}
+  .pro-recover-hint{font-size:13px;color:var(--sub);line-height:1.6;margin:0 0 10px;}
+  .pro-recover-hint b{color:var(--ink);font-weight:700;}
+  .pro-code-row input[type="email"]{text-transform:none;letter-spacing:0;font-weight:500;}
 
   @media (max-width:640px){
     .onboard{align-items:flex-end;padding:0;}
@@ -1976,6 +1981,14 @@
       <button class="btn btn-ghost" id="proUnlockBtn" type="submit">해제</button>
     </form>
     <p class="pro-error" id="proError" role="alert" hidden></p>
+    <div class="pro-recover">
+      <p class="pro-recover-hint" id="proRecoverHint"><b>이미 결제했는데 해제가 풀렸나요?</b> 캐시를 지우거나 기기를 바꾸면 해제가 사라져요. 결제할 때 쓴 이메일로 복구를 요청하면, 결제 내역을 확인한 뒤 현재 코드를 보내드려요.</p>
+      <form class="pro-code-row" id="proRecoverForm" novalidate>
+        <input id="proEmail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="결제할 때 쓴 이메일" aria-label="결제할 때 쓴 이메일" />
+        <button class="btn btn-ghost" id="proRecoverBtn" type="submit">복구 요청</button>
+      </form>
+      <p class="pro-error" id="proRecoverError" role="alert" hidden></p>
+    </div>
   </div>
 </div>
 
@@ -2357,10 +2370,17 @@ var STRINGS = {
     proTitle:"프로 프리셋 15종",
     proDesc:"테알오렌지부터 거친 흑백까지, 프로 프리셋 15종은 미리보기로 자유롭게 써볼 수 있어요. 저장하려면 한 번만 결제하면 돼요.",
     proPay:"¥500 결제하고 잠금 해제",
-    proCodeHint:"결제 완료 화면에 표시되는 코드를 결제 후 바로 입력해 주세요. 코드는 2주마다 바뀌어요. 한 번 해제하면 이 기기에서는 계속 쓸 수 있어요.",
+    proCodeHint:"결제 완료 화면에 표시되는 코드를 결제 후 바로 입력해 주세요. 코드는 2주마다 바뀌어요. 한 번 해제하면 이 기기에서는 계속 쓸 수 있고, 해제가 풀리면 아래에서 결제 이메일로 복구할 수 있어요.",
     proCodePh:"잠금 해제 코드", proUnlock:"해제",
     proWrong:"코드가 맞지 않아요. 다시 확인해주세요.",
+    proExpired:"기간이 지난 코드예요. 아래에서 결제 이메일로 복구를 요청해주세요.",
     proUnlocked:"프로 프리셋이 해제됐어요", proClose:"닫기",
+    proRecoverHint:"<b>이미 결제했는데 해제가 풀렸나요?</b> 캐시를 지우거나 기기를 바꾸면 해제가 사라져요. 결제할 때 쓴 이메일로 복구를 요청하면, 결제 내역을 확인한 뒤 현재 코드를 보내드려요.",
+    proEmailPh:"결제할 때 쓴 이메일", proRecoverBtn:"복구 요청",
+    proEmailWrong:"이메일 주소를 다시 확인해주세요.",
+    proRecoverSent:"메일 앱에서 전송을 눌러주세요",
+    proRecoverSubject:"[필갬] 프로 프리셋 복구 요청",
+    proRecoverBody:function(email){ return "안녕하세요. 필갬 프로 프리셋을 결제했는데 해제가 풀려서 복구를 요청합니다.\n\n결제할 때 쓴 이메일: " + email + "\n\n결제 내역 확인 후 현재 해제 코드를 보내주세요."; },
     installLabel:"필갬 설치 안내",
     installPhoneTitle:"폰에서도 직접 필갬을 즐기는 방법",
     installIosLab:"아이폰", installIos:"사파리에서 공유 버튼을 누르고 ‘홈 화면에 추가’를 선택하세요.",
@@ -2447,10 +2467,17 @@ var STRINGS = {
     proTitle:"15 Pro presets",
     proDesc:"From Teal & Orange to Gritty B&W — preview all 15 Pro presets freely. One ¥500 payment unlocks saving with them, for good.",
     proPay:"Unlock for ¥500",
-    proCodeHint:"Enter the code shown after checkout right away — codes rotate every two weeks. Once unlocked, Pro stays unlocked on this device.",
+    proCodeHint:"Enter the code shown after checkout right away — codes rotate every two weeks. Once unlocked, Pro stays unlocked on this device, and if it ever locks again you can recover it below with your payment email.",
     proCodePh:"Unlock code", proUnlock:"Unlock",
     proWrong:"That code doesn't match. Please check and try again.",
+    proExpired:"That code has expired. Request recovery below with your payment email.",
     proUnlocked:"Pro presets unlocked", proClose:"Close",
+    proRecoverHint:"<b>Already paid, but Pro locked again?</b> Clearing your cache or switching devices removes the unlock. Request recovery with the email you paid with, and we'll check the payment and send you the current code.",
+    proEmailPh:"Email used at checkout", proRecoverBtn:"Recover",
+    proEmailWrong:"Please check that email address.",
+    proRecoverSent:"Tap Send in your mail app",
+    proRecoverSubject:"[Pilgam] Pro preset recovery request",
+    proRecoverBody:function(email){ return "Hi, I paid for the Pilgam Pro presets but the unlock is gone, so I'd like to recover it.\n\nEmail used at checkout: " + email + "\n\nPlease check the payment and send me the current unlock code."; },
     installLabel:"Install Pilgam",
     installPhoneTitle:"Use Pilgam on your phone",
     installIosLab:"iPhone", installIos:"In Safari, tap the Share button and choose ‘Add to Home Screen’.",
@@ -2537,10 +2564,17 @@ var STRINGS = {
     proTitle:"プロプリセット15種類",
     proDesc:"ティール＆オレンジからグリッティモノクロまで、プロプリセット15種類は自由にプレビューできます。保存するには¥500の一回払いで永久に解除できます。",
     proPay:"¥500で解除する",
-    proCodeHint:"決済完了画面に表示されるコードを、決済後すぐに入力してください。コードは2週間ごとに変わります。一度解除すれば、この端末ではずっと使えます。",
+    proCodeHint:"決済完了画面に表示されるコードを、決済後すぐに入力してください。コードは2週間ごとに変わります。一度解除すればこの端末ではずっと使え、解除が外れても下から決済メールで復旧できます。",
     proCodePh:"解除コード", proUnlock:"解除",
     proWrong:"コードが一致しません。確認してもう一度お試しください。",
+    proExpired:"期限切れのコードです。下から決済メールで復旧を依頼してください。",
     proUnlocked:"プロプリセットを解除しました", proClose:"閉じる",
+    proRecoverHint:"<b>決済済みなのに解除が外れましたか？</b>キャッシュを消したり端末を変えたりすると解除が消えます。決済時のメールで復旧を依頼すると、決済履歴を確認して現在のコードをお送りします。",
+    proEmailPh:"決済時のメールアドレス", proRecoverBtn:"復旧を依頼",
+    proEmailWrong:"メールアドレスを確認してください。",
+    proRecoverSent:"メールアプリで送信を押してください",
+    proRecoverSubject:"[Pilgam] プロプリセット復旧依頼",
+    proRecoverBody:function(email){ return "Pilgamのプロプリセットを決済しましたが、解除が外れてしまったため復旧を依頼します。\n\n決済時のメールアドレス: " + email + "\n\n決済履歴を確認のうえ、現在の解除コードをお送りください。"; },
     installLabel:"Pilgamのインストール案内",
     installPhoneTitle:"スマホでもPilgamを楽しむ方法",
     installIosLab:"iPhone", installIos:"Safariで共有ボタンをタップし、「ホーム画面に追加」を選んでください。",
@@ -2840,7 +2874,12 @@ function applyLanguage(next, save){
   $("proCode").placeholder = t("proCodePh");
   $("proCode").setAttribute("aria-label", t("proCodePh"));
   $("proUnlockBtn").textContent = t("proUnlock");
-  if (!$("proError").hidden) $("proError").textContent = t("proWrong");
+  if (!$("proError").hidden) $("proError").textContent = t($("proError").dataset.key || "proWrong");
+  $("proRecoverHint").innerHTML = t("proRecoverHint");
+  $("proEmail").placeholder = t("proEmailPh");
+  $("proEmail").setAttribute("aria-label", t("proEmailPh"));
+  $("proRecoverBtn").textContent = t("proRecoverBtn");
+  if (!$("proRecoverError").hidden) $("proRecoverError").textContent = t("proEmailWrong");
   renderProList();
   renderTabs();
   renderPresets();
@@ -4131,7 +4170,9 @@ function selectPreset(p){
    유출된 코드도 구간이 끝나면 쓸 수 없게 된다.
    코드 생성 비밀은 결제 완료 페이지(pro.html)에만 두고, 앱에는
    구간별 코드의 SHA-256 해시(앞 32자)만 넣어 소스를 봐도 현재·미래
-   코드를 도출할 수 없게 했다. 구간 0부터 285까지(약 2036년 말) 수록. */
+   코드를 도출할 수 없게 했다. 구간 0부터 285까지(약 2036년 말) 수록.
+   캐시 삭제·기기 변경으로 해제가 날아가면, 결제 이메일로 복구 요청
+   메일을 보내 운영자가 결제 내역을 확인하고 현재 코드를 회신한다. */
 var PRO_KEY = "pilgam:pro:v1";
 var PRO_EPOCH = Date.UTC(2026, 0, 1);
 var PRO_PERIOD_MS = 14 * 24 * 60 * 60 * 1000;
@@ -4233,6 +4274,7 @@ var proReturnFocus = null;
 function openPro(){
   proReturnFocus = document.activeElement;
   $("proError").hidden = true;
+  $("proRecoverError").hidden = true;
   $("proOverlay").hidden = false;
   requestAnimationFrame(function(){
     $("proOverlay").classList.add("show");
@@ -4329,7 +4371,10 @@ $("proCodeForm").addEventListener("submit", function(e){
   if (!code){ $("proCode").focus(); return; }
   hashCode(code).then(function(hex){
     if (hex.slice(0, 32) !== currentProCodeHash()){
-      $("proError").textContent = t("proWrong");
+      /* 예전 구간 코드와 일치하면 오타가 아니라 만료 — 이메일 복구로 안내한다 */
+      var key = PRO_CODE_HASHES.indexOf(hex.slice(0, 32)) !== -1 ? "proExpired" : "proWrong";
+      $("proError").dataset.key = key;
+      $("proError").textContent = t(key);
       $("proError").hidden = false;
       $("proCode").select();
       return;
@@ -4347,6 +4392,32 @@ $("proCodeForm").addEventListener("submit", function(e){
     else if (resume === "all" && state.items.length >= 2 && !state.busy)
       $("batchBtn").click();
   });
+});
+/* 이메일 복구: 서버가 없어 자동 검증은 못 하므로, 결제 이메일을 적은
+   복구 요청 메일을 작성해 열어준다. 운영자가 Stripe 결제 내역에서
+   그 이메일을 확인하고 현재 구간 코드를 회신하면 다시 해제할 수 있다.
+   캐시 삭제·기기 변경으로 localStorage 해제가 날아가도 이 경로로 복구된다. */
+var PRO_RECOVER_EMAIL = "jinho@aftworks.com";
+$("proEmail").addEventListener("input", function(){ $("proRecoverError").hidden = true; });
+$("proRecoverForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var email = $("proEmail").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    $("proRecoverError").textContent = t("proEmailWrong");
+    $("proRecoverError").hidden = false;
+    $("proEmail").focus();
+    return;
+  }
+  $("proRecoverError").hidden = true;
+  var href = "mailto:" + PRO_RECOVER_EMAIL
+    + "?subject=" + encodeURIComponent(t("proRecoverSubject"))
+    + "&body=" + encodeURIComponent(t("proRecoverBody", email));
+  var a = document.createElement("a");
+  a.href = href;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  toast(t("proRecoverSent"));
 });
 
 /* ================= 저장 =================
