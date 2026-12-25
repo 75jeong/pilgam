@@ -4162,6 +4162,16 @@ function buildPresetThumbs(){
   }).catch(function(){ /* 실패 시 그라데이션 자리표시가 남는다 */ });
 }
 function selectPreset(p){
+  /* 필터 인기도 통계: 선택을 GoatCounter 이벤트로 기록한다.
+     대시보드에서 filter/<프리셋 id> 경로로 집계되며, 같은 프리셋을
+     다시 누른 경우와 초기화 버튼은 세지 않는다. */
+  if (p.id !== state.preset.id && window.goatcounter && window.goatcounter.count){
+    window.goatcounter.count({
+      path: "filter/" + p.id,
+      title: p.group + " · " + p.name,
+      event: true
+    });
+  }
   state.preset = p;
   if (!$("stageWrap").hidden && state.items[state.current]){
     state.items[state.current].styleChosen = true;
