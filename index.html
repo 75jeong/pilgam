@@ -249,6 +249,22 @@
     background:rgba(10,11,10,.66);border:1px solid rgba(255,255,255,.16);
     -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
   }
+  /* ---------- 필터 전환: 찰칵 + 인화 ----------
+     필터를 바꾸면 위아래 셔터막이 찰칵 닫혔다 열리고, 그 사이 사진이
+     우윳빛으로 바랬다가 즉석사진 인화되듯 색·대비가 돌아온다.
+     움직임은 JS(startPrintFx·developPrintFx)가 WAAPI로 구동하고,
+     새 렌더가 칠해질 때까지 우윳빛 상태를 유지한다. */
+  .print-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;visibility:hidden;}
+  .print-fx.on{visibility:visible;}
+  .print-fx i{position:absolute;display:block;}
+  .print-fx .fx-wash{
+    inset:0;opacity:0;will-change:opacity;
+    background:radial-gradient(115% 88% at 50% 36%,
+      rgba(252,248,238,.97) 0%,rgba(238,233,218,.94) 52%,rgba(210,214,208,.96) 100%);
+  }
+  .print-fx .fx-blade{left:0;right:0;height:50.5%;background:#000;will-change:transform;}
+  .print-fx .fx-top{top:0;transform:translateY(-101%);box-shadow:0 1px 0 rgba(255,255,255,.09);}
+  .print-fx .fx-bottom{bottom:0;transform:translateY(101%);box-shadow:0 -1px 0 rgba(255,255,255,.09);}
 
   /* ---------- 카메라 촬영 ---------- */
   .camera-stage{
@@ -1667,6 +1683,7 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
           <div id="stageFrame">
             <canvas id="view"></canvas>
             <div id="origClip"><img id="origImg" alt="원본 사진" /></div>
+            <div class="print-fx" id="printFx" aria-hidden="true"><i class="fx-wash"></i><i class="fx-blade fx-top"></i><i class="fx-blade fx-bottom"></i></div>
             <div id="handle"><div class="grip">‹›</div></div>
             <span class="tag tag-l" id="tagL">원본</span>
             <span class="tag tag-filter" id="tagR">클래식 크롬</span>
@@ -1723,6 +1740,7 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
           <div id="camFrame">
             <canvas id="camCanvas"></canvas>
             <video id="camVideo" playsinline muted></video>
+            <div class="print-fx" id="camPrintFx" aria-hidden="true"><i class="fx-wash"></i><i class="fx-blade fx-top"></i><i class="fx-blade fx-bottom"></i></div>
             <span class="tag tag-filter" id="camTag"></span>
           </div>
           <div class="cam-msg" id="camMsg" hidden>
@@ -3496,7 +3514,145 @@ function renderPreview(){
     view.width = W; view.height = H;
     vctx.drawImage(off, 0, 0);
     layoutStage();
+    printFxPainted();
   });
+}
+
+/* ================= 필터 전환: 찰칵 + 인화 =================
+   필터를 바꾸는 순간 셔터막이 찰칵 닫히고(페이드아웃), 닫힌 사이 사진이
+   우윳빛으로 바랜다. 막이 열리면 즉석사진처럼 우윳빛 사진이 드러나고,
+   새 필터 렌더가 칠해지는 시점에 맞춰 색·대비·선명도가 인화되듯 돌아온다
+   (페이드인). 렌더가 늦으면 그만큼 우윳빛을 유지해 전환이 튀지 않고,
+   빠르게 연달아 눌러도 현재 상태에서 이어받아 다시 닫힌다. */
+var printFxState = { seq:0, mode:null, developAt:0, anims:[], timers:[] };
+var PRINT_WASHED = "brightness(1.5) saturate(.25) contrast(.72) blur(6px) sepia(.28)";
+var PRINT_NORMAL = "brightness(1) saturate(1) contrast(1) blur(0px) sepia(0)";
+function printFxEls(mode){
+  if (mode === "cam") return { fx:$("camPrintFx"), targets:[$("camCanvas")], tag:$("camTag") };
+  return { fx:$("printFx"), targets:[$("view"), $("origClip")], tag:$("tagR") };
+}
+function printFxClearTimers(){
+  printFxState.timers.forEach(clearTimeout);
+  printFxState.timers = [];
+}
+function printFxCancelAnims(){
+  printFxState.anims.forEach(function(a){ try { a.cancel(); } catch (e) {} });
+  printFxState.anims = [];
+}
+function printFxAnim(el, frames, opts){
+  var a = el.animate(frames, opts);
+  printFxState.anims.push(a);
+  return a;
+}
+/* 셔터막의 현재 위치(%) — 연달아 누를 때 튀지 않게 이어받는다 */
+function printFxBladeY(el, fallback){
+  var m = getComputedStyle(el).transform;
+  if (!m || m === "none" || !el.offsetHeight) return fallback;
+  var parts = m.match(/matrix\(([^)]+)\)/);
+  if (!parts) return fallback;
+  var ty = parseFloat(parts[1].split(",")[5]);
+  if (!isFinite(ty)) return fallback;
+  return Math.max(-101, Math.min(101, ty / el.offsetHeight * 100));
+}
+function startPrintFx(){
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var mode = !$("cameraWrap").hidden ? "cam"
+    : (!$("stageWrap").hidden && state.items[state.current] ? "stage" : null);
+  if (!mode) return;
+  var els = printFxEls(mode);
+  if (!els.fx || !els.fx.animate) return;
+  var top = els.fx.querySelector(".fx-top");
+  var bottom = els.fx.querySelector(".fx-bottom");
+  var wash = els.fx.querySelector(".fx-wash");
+  /* 이전 효과를 취소하기 전에 현재 상태를 읽어 이어받는다 */
+  var curTop = printFxBladeY(top, -101);
+  var curBottom = printFxBladeY(bottom, 101);
+  var curWash = parseFloat(getComputedStyle(wash).opacity) || 0;
+  var curOpacity = parseFloat(getComputedStyle(els.targets[0]).opacity);
+  if (!isFinite(curOpacity)) curOpacity = 1;
+  var curFilter = getComputedStyle(els.targets[0]).filter;
+  if (!curFilter || curFilter === "none") curFilter = PRINT_NORMAL;
+  printFxClearTimers();
+  printFxCancelAnims();
+  $("printFx").classList.remove("on");
+  $("camPrintFx").classList.remove("on");
+  /* 진행 중이던 옛 렌더가 우윳빛 위에 먼저 칠해지지 않게 무효화한다 */
+  state.renderToken++;
+  var seq = ++printFxState.seq;
+  printFxState.mode = mode;
+  printFxState.developAt = Date.now() + 340;
+  els.fx.classList.add("on");
+  /* 찰칵 — 위아래 셔터막이 빠르게 닫힌다 */
+  printFxAnim(top,
+    [{ transform:"translateY(" + curTop + "%)" }, { transform:"translateY(0%)" }],
+    { duration:120, easing:"cubic-bezier(.6,0,.9,.4)", fill:"forwards" });
+  printFxAnim(bottom,
+    [{ transform:"translateY(" + curBottom + "%)" }, { transform:"translateY(0%)" }],
+    { duration:120, easing:"cubic-bezier(.6,0,.9,.4)", fill:"forwards" });
+  /* 닫힌 사이 사진이 바래고(페이드아웃) 우윳빛 인화막이 차오른다 */
+  els.targets.forEach(function(el){
+    printFxAnim(el, [
+      { opacity:curOpacity, filter:curFilter, transform:"scale(1)" },
+      { opacity:.32, filter:PRINT_WASHED, transform:"scale(.996)" }
+    ], { duration:230, delay:60, easing:"ease-out", fill:"forwards" });
+  });
+  printFxAnim(wash,
+    [{ opacity:curWash }, { opacity:.85 }],
+    { duration:240, delay:70, easing:"ease-out", fill:"forwards" });
+  /* 셔터막이 열리며 우윳빛 사진이 드러난다 */
+  printFxAnim(top,
+    [{ transform:"translateY(0%)" }, { transform:"translateY(-101%)" }],
+    { duration:170, delay:215, easing:"cubic-bezier(.2,.7,.3,1)", fill:"forwards" });
+  printFxAnim(bottom,
+    [{ transform:"translateY(0%)" }, { transform:"translateY(101%)" }],
+    { duration:170, delay:215, easing:"cubic-bezier(.2,.7,.3,1)", fill:"forwards" });
+  /* 필터 이름표도 인화되듯 살짝 떠오른다 */
+  if (els.tag) printFxAnim(els.tag, [
+    { opacity:0, transform:"translateY(5px)" },
+    { opacity:1, transform:"translateY(0)" }
+  ], { duration:320, delay:300, easing:"ease-out", fill:"backwards" });
+  /* 카메라는 실시간 프리뷰라 곧바로 인화를 시작하고, 사진은 새 렌더가
+     칠해질 때까지 우윳빛을 유지한다(늦어도 1.7초 뒤에는 시작). */
+  var wait = mode === "cam" ? 350 : 1700;
+  printFxState.timers.push(setTimeout(function(){ developPrintFx(seq); }, wait));
+}
+/* 새 필터 렌더가 화면에 칠해진 순간 — 셔터가 열린 뒤부터 인화를 시작한다 */
+function printFxPainted(){
+  if (printFxState.mode !== "stage") return;
+  var seq = printFxState.seq;
+  var wait = Math.max(0, printFxState.developAt - Date.now());
+  printFxState.timers.push(setTimeout(function(){ developPrintFx(seq); }, wait));
+}
+function developPrintFx(seq){
+  if (seq !== printFxState.seq || !printFxState.mode) return;
+  var mode = printFxState.mode;
+  printFxState.mode = null;
+  printFxClearTimers();
+  var els = printFxEls(mode);
+  var wash = els.fx.querySelector(".fx-wash");
+  /* 인화 — 우윳빛이 걷히고 색·대비·선명도가 돌아온다.
+     끝에서 살짝 넘쳤다 가라앉아 인화가 마무리되는 느낌을 준다. */
+  printFxAnim(wash, [
+    { opacity:.85, offset:0 },
+    { opacity:.6, offset:.45 },
+    { opacity:.2, offset:.78 },
+    { opacity:0, offset:1 }
+  ], { duration:560, easing:"cubic-bezier(.25,.6,.35,1)", fill:"forwards" });
+  els.targets.forEach(function(el){
+    printFxAnim(el, [
+      { opacity:.32, filter:PRINT_WASHED, transform:"scale(.996)", offset:0 },
+      { opacity:.74, filter:"brightness(1.28) saturate(.55) contrast(.86) blur(2.5px) sepia(.14)",
+        transform:"scale(.998)", offset:.45 },
+      { opacity:1, filter:"brightness(1.02) saturate(1.07) contrast(1.03) blur(0px) sepia(0)",
+        transform:"scale(1)", offset:.82 },
+      { opacity:1, filter:PRINT_NORMAL, transform:"scale(1)", offset:1 }
+    ], { duration:560, easing:"cubic-bezier(.25,.6,.35,1)", fill:"forwards" });
+  });
+  printFxState.timers.push(setTimeout(function(){
+    if (seq !== printFxState.seq) return;
+    printFxCancelAnims();
+    els.fx.classList.remove("on");
+  }, 600));
 }
 
 /* 더 조절 오버레이 시트 상태 — syncFilterBox가 레이아웃 변경 시 시트 위치를 다시 맞춘다 */
@@ -4300,7 +4456,8 @@ function selectPreset(p){
   /* 필터 인기도 통계: 선택을 GoatCounter 이벤트로 기록한다.
      대시보드에서 filter/<프리셋 id> 경로로 집계되며, 같은 프리셋을
      다시 누른 경우와 초기화 버튼은 세지 않는다. */
-  if (p.id !== state.preset.id && window.goatcounter && window.goatcounter.count){
+  var changed = p.id !== state.preset.id;
+  if (changed && window.goatcounter && window.goatcounter.count){
     window.goatcounter.count({
       path: "filter/" + p.id,
       title: p.group + " · " + p.name,
@@ -4321,6 +4478,8 @@ function selectPreset(p){
   renderPresets();
   renderRecommendations();
   updateCompare();
+  /* 필터가 실제로 바뀔 때만 찰칵 + 인화 전환을 재생한다 */
+  if (changed) startPrintFx();
   scheduleRender();
 }
 
@@ -5222,6 +5381,7 @@ bindSlider("vignette", "vignetteVal", "vignette");
 /* 초기화: 사진은 그대로, 프리셋·조절값만 기본값(클래식 크롬)으로 */
 $("resetBtn").addEventListener("click", function(){
   var p = PRESETS[0];
+  var printChanged = state.preset.id !== p.id;
   state.preset = p;
   state.intensity = 85;
   state.grain = p.grain;
@@ -5242,6 +5402,7 @@ $("resetBtn").addEventListener("click", function(){
   renderPresets();
   renderRecommendations();
   updateCompare();
+  if (printChanged) startPrintFx();
   scheduleRender();
   toast(t("resetDone"));
 });
