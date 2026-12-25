@@ -31,14 +31,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="필갬 Pilgam">
 <meta property="og:title" content="필갬 Pilgam — 사진 한 장, 필름 감성으로">
-<meta property="og:description" content="카메라 스타일 29종(프로 9종 포함) + 국가별 11종 + 음식 6종. 사진 올리면 자동 변환, 기기 안에서만 처리.">
+<meta property="og:description" content="카메라 스타일 30종(프로 9종 포함) + 국가별 11종 + 음식 6종. 사진 올리면 자동 변환, 기기 안에서만 처리.">
 <meta property="og:url" content="https://75jeong.github.io/pilgam/">
 <meta property="og:image" content="https://75jeong.github.io/pilgam/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="필갬 Pilgam — 사진 한 장, 필름 감성으로">
-<meta name="twitter:description" content="카메라 스타일 29종(프로 9종 포함) + 국가별 11종 + 음식 6종. 사진 올리면 자동 변환, 기기 안에서만 처리.">
+<meta name="twitter:description" content="카메라 스타일 30종(프로 9종 포함) + 국가별 11종 + 음식 6종. 사진 올리면 자동 변환, 기기 안에서만 처리.">
 <meta name="twitter:image" content="https://75jeong.github.io/pilgam/og.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1950,7 +1950,7 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
         <span class="no" aria-hidden="true">2</span>
         <div>
           <b id="ob2t">프리셋 고르기</b>
-          <p id="ob2p">샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지·니콘·라이카·리코 GR IV부터 VHS·게임보이 같은 개성 필터까지 <span class="presets">카메라 스타일 29종</span>(PRO 배지 9종은 미리보기로 써볼 수 있어요)과, 관광 랭킹 탑10에 한국을 더한 <span class="presets">국가별 11종</span>, 음식 사진에 맞춘 <span class="presets">음식 6종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.</p>
+          <p id="ob2p">샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지·니콘·라이카·리코 GR IV부터 VHS·게임보이 같은 개성 필터까지 <span class="presets">카메라 스타일 30종</span>(PRO 배지 9종은 미리보기로 써볼 수 있어요)과, 관광 랭킹 탑10에 한국을 더한 <span class="presets">국가별 11종</span>, 음식 사진에 맞춘 <span class="presets">음식 6종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.</p>
         </div>
       </li>
       <li>
@@ -2023,9 +2023,10 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
    redBoost·greenBoost·blueBoost 지배색 강조(음수면 억제)
    glow 글로우 / sharpen 샤프닝 / grain·vignette 기본값
    pixelate 저해상도 비율 / flash 플래시 중심광 / vhs 채널어긋남·스캔라인·날짜 / instantFrame 흰 테두리
-   gameboy 초록 4계조 / infrared 적외선(초록→분홍) / halftone 망점 / filmstrip 스프로킷 프레임 / lightleak 빛샘 */
+   gameboy 초록 4계조 / infrared 적외선(초록→분홍) / halftone 망점 / filmstrip 스프로킷 프레임 / lightleak 빛샘
+   fisheye 배럴 왜곡(중심 확대·가장자리 말림) */
 var PRESETS = [
-  /* 카메라 스타일 29종 — 프로 9종(pro:true, PRO 배지·저장 잠금)은 별도 탭 없이
+  /* 카메라 스타일 30종 — 프로 9종(pro:true, PRO 배지·저장 잠금)은 별도 탭 없이
      무료 필터 사이에 섞어 둔다. 공개 필터와 겹치던 프로 6종(테알오렌지·소프트 글로우·
      폴라로이드·누아르·파스텔·클린 데이)은 중복이라 뺐다. */
   { id:"chrome", group:"후지필름", name:"클래식 크롬", desc:"차분한 다큐멘터리 톤",
@@ -2171,6 +2172,11 @@ var PRESETS = [
     sat:.92, vib:.10, contrast:.14, fade:.08, whiteDrop:.07, roll:.9, crush:.02,
     temp:.12, tint:.03, shadowTint:[.22,.06,-.16], shadowAmt:.07, highTint:[.42,.18,-.30], highAmt:.10,
     redBoost:.10, greenBoost:-.02, blueBoost:-.08, glow:.30, sharpen:.05, grain:30, vignette:16, lightleak:true },
+  { id:"fisheye", group:"개성", name:"어안렌즈", desc:"180° 어안, 중심이 둥글게 부풀어 오르는 화면",
+    sw:"radial-gradient(circle at 50% 45%,#f7dc9a,#e85a24 45%,#123a5e 78%,#06121f)",
+    sat:1.16, vib:.22, contrast:.40, fade:.015, whiteDrop:.015, roll:.4, crush:.20,
+    temp:.03, tint:.01, shadowTint:[-.16,.02,.28], shadowAmt:.08, highTint:[.24,.08,-.16], highAmt:.05,
+    redBoost:.10, greenBoost:.04, blueBoost:.14, glow:.06, sharpen:.35, grain:18, vignette:42, fisheye:true },
   { id:"pasteldusk", pro:true, group:"스페셜", name:"파스텔 노을", desc:"핑크·라벤더 하늘과 블루그레이 그림자",
     sw:"linear-gradient(135deg,#5a6a8a,#a8a8c8 42%,#f0b8c8 76%,#fde8d8)",
     sat:.80, vib:.12, contrast:.06, fade:.120, whiteDrop:.050, roll:1, crush:0, exposure:1.06,
@@ -2340,7 +2346,7 @@ var STRINGS = {
     ob1t:"사진 올리기",
     ob1p:"사진이나 폴더를 끌어다 놓거나 클릭해서 고르면 바로 변환돼요. 복사한 이미지 붙여넣기, 여러 장 한꺼번에도 됩니다.",
     ob2t:"프리셋 고르기",
-    ob2p:"샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지·니콘·라이카·리코 GR IV부터 VHS·게임보이 같은 개성 필터까지 <span class=\"presets\">카메라 스타일 29종</span>(PRO 배지 9종은 미리보기로 써볼 수 있어요)과, 관광 랭킹 탑10에 한국을 더한 <span class=\"presets\">국가별 11종</span>, 음식 사진에 맞춘 <span class=\"presets\">음식 6종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.",
+    ob2p:"샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지·니콘·라이카·리코 GR IV부터 VHS·게임보이 같은 개성 필터까지 <span class=\"presets\">카메라 스타일 30종</span>(PRO 배지 9종은 미리보기로 써볼 수 있어요)과, 관광 랭킹 탑10에 한국을 더한 <span class=\"presets\">국가별 11종</span>, 음식 사진에 맞춘 <span class=\"presets\">음식 6종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.",
     ob3t:"다듬고 비교하기",
     ob3p:"강도 슬라이더로 세기를 조절하고, ‘사진 세부조절’에서 그레인·밝기·비네트를 만질 수 있어요. ‘전후 비교’를 켜고 사진을 좌우로 끌면 원본과 비교할 수 있고, 끈 상태에서 사진을 누르고 있으면 원본이 보여요. 초기화 버튼으로 기본값으로 되돌립니다.",
     ob4t:"저장하기",
@@ -2439,7 +2445,7 @@ var STRINGS = {
     ob1t:"Add a photo",
     ob1p:"Drop photos or a whole folder, or click to choose, and they are converted right away. Pasting copied images also works.",
     ob2t:"Pick a preset",
-    ob2p:"Compare colors on thumbnails of a sample photo with each filter applied. There are <span class=\"presets\">29 camera styles</span> — from Fuji, Nikon, Leica, and Ricoh GR IV to character filters like VHS and Game Boy (the 9 marked PRO can be previewed freely) — plus <span class=\"presets\">11 country filters</span>, the top 10 most-visited countries and Korea, and <span class=\"presets\">6 food filters</span> tuned for dishes. The country filters each translate that country's climate and light into color. When you add a photo, three presets that fit its mood are marked as recommendations.",
+    ob2p:"Compare colors on thumbnails of a sample photo with each filter applied. There are <span class=\"presets\">30 camera styles</span> — from Fuji, Nikon, Leica, and Ricoh GR IV to character filters like VHS and Game Boy (the 9 marked PRO can be previewed freely) — plus <span class=\"presets\">11 country filters</span>, the top 10 most-visited countries and Korea, and <span class=\"presets\">6 food filters</span> tuned for dishes. The country filters each translate that country's climate and light into color. When you add a photo, three presets that fit its mood are marked as recommendations.",
     ob3t:"Fine-tune and compare",
     ob3p:"Use the intensity slider for strength, and ‘Fine-tune photo’ for grain, brightness, and vignette. Turn on ‘Before / after’ and drag across the photo to compare with the original. With it off, press and hold the photo to see the original. Reset to defaults anytime.",
     ob4t:"Save",
@@ -2538,7 +2544,7 @@ var STRINGS = {
     ob1t:"写真をアップ",
     ob1p:"写真やフォルダをドラッグ＆ドロップするかクリックして選ぶと、すぐに変換されます。コピーした画像の貼り付けもOKです。",
     ob2t:"プリセットを選ぶ",
-    ob2p:"サンプル写真にフィルターを適用したサムネイルで色味を比べて選べます。富士・ニコン・ライカ・リコーGR IVからVHS・ゲームボーイのような個性派フィルターまで<span class=\"presets\">カメラスタイル29種類</span>（PROバッジの9種類は自由にプレビューできます）と、観光ランキング上位10か国に韓国を加えた<span class=\"presets\">国別11種類</span>、料理写真に合わせた<span class=\"presets\">フード6種類</span>があります。国別は各国の気温・天気・光を色味に移したものです。写真をアップすると、ムードに合う3種類をおすすめとして表示します。",
+    ob2p:"サンプル写真にフィルターを適用したサムネイルで色味を比べて選べます。富士・ニコン・ライカ・リコーGR IVからVHS・ゲームボーイのような個性派フィルターまで<span class=\"presets\">カメラスタイル30種類</span>（PROバッジの9種類は自由にプレビューできます）と、観光ランキング上位10か国に韓国を加えた<span class=\"presets\">国別11種類</span>、料理写真に合わせた<span class=\"presets\">フード6種類</span>があります。国別は各国の気温・天気・光を色味に移したものです。写真をアップすると、ムードに合う3種類をおすすめとして表示します。",
     ob3t:"調整と比較",
     ob3p:"強さスライダーで効き具合を、「写真の詳細調整」でグレイン・明るさ・ビネットを調整できます。「前後比較」をオンにして写真を左右にドラッグすると元画像と比較でき、オフのときは写真を長押しすると元画像が見られます。リセットで初期値に戻ります。",
     ob4t:"保存する",
@@ -2695,6 +2701,8 @@ var PRESET_I18N = {
              ja:{name:"フィルムストリップ", group:"個性派", desc:"スプロケット穴のフィルムフレームそのまま"} },
   lightleak:{ en:{name:"Light Leak", group:"Character", desc:"Orange light leaking through the film, faded tones"},
              ja:{name:"光漏れ", group:"個性派", desc:"フィルムの隙間から漏れる橙の光、色あせた色味"} },
+  fisheye: { en:{name:"Fisheye", group:"Character", desc:"180° fisheye — the center bulges, edges curl round"},
+             ja:{name:"魚眼レンズ", group:"個性派", desc:"180°魚眼、中心が丸く膨らむ画面"} },
   grittymono:{ en:{name:"Gritty B&W", group:"Special", desc:"Crushed blacks, pure whites, heavy grain"},
              ja:{name:"グリッティモノクロ", group:"スペシャル", desc:"潰れた黒と純白、粗いグレインのモノクロ"} }
 };
@@ -3089,6 +3097,43 @@ function sharpen(canvas, amount){
 function finish(canvas, p, opts){
   var ctx = canvas.getContext("2d");
   var W = canvas.width, H = canvas.height, t = opts.intensity / 100;
+  /* 어안렌즈: 중심을 부풀리고 가장자리를 둥글게 말아 넣는 배럴 왜곡.
+     강도가 왜곡 세기를 정한다 — 0이면 원본 그대로, 올릴수록 더 둥글어진다.
+     반지름(대각선 절반으로 정규화 0~1)을 거듭제곱으로 눌러 목적지 픽셀마다
+     원본 좌표를 역으로 찾고, 이중선형 보간으로 샘플링해 계단을 없앤다.
+     모서리는 제자리에 남고 변의 가운데가 안쪽을 끌어와 화면이 꽉 찬다. */
+  if (p.fisheye && t > 0 && W > 2 && H > 2) try {
+    var fd = ctx.getImageData(0, 0, W, H), fsrc = fd.data;
+    var fout = new Uint8ClampedArray(fsrc.length);
+    var fcx = (W - 1) / 2, fcy = (H - 1) / 2;
+    var fdiag = Math.sqrt(fcx * fcx + fcy * fcy) || 1;
+    var fpow = .8 * t;   // 배율 = r^fpow (중심 0 → 모서리 1)
+    var FLUT = 2048, flut = new Float32Array(FLUT + 1);
+    for (var li = 0; li <= FLUT; li++) flut[li] = Math.pow(li / FLUT, fpow);
+    for (var fy = 0; fy < H; fy++){
+      var fdy = fy - fcy, fny = fdy / fdiag, frow = fy * W * 4;
+      for (var fx = 0; fx < W; fx++){
+        var fdx = fx - fcx, fnx = fdx / fdiag;
+        var fr = Math.sqrt(fnx * fnx + fny * fny);
+        var fscale = flut[Math.min(FLUT, (fr * FLUT) | 0)];
+        var fsx = fcx + fdx * fscale, fsy = fcy + fdy * fscale;
+        var fx0 = Math.max(0, Math.min(W - 2, Math.floor(fsx)));
+        var fy0 = Math.max(0, Math.min(H - 2, Math.floor(fsy)));
+        var ftx = Math.max(0, Math.min(1, fsx - fx0));
+        var fty = Math.max(0, Math.min(1, fsy - fy0));
+        var fi00 = (fy0 * W + fx0) * 4, fi10 = fi00 + 4, fi01 = fi00 + W * 4, fi11 = fi01 + 4;
+        var fo = frow + fx * 4;
+        for (var fc = 0; fc < 3; fc++){
+          var ftop = fsrc[fi00 + fc] + (fsrc[fi10 + fc] - fsrc[fi00 + fc]) * ftx;
+          var fbot = fsrc[fi01 + fc] + (fsrc[fi11 + fc] - fsrc[fi01 + fc]) * ftx;
+          fout[fo + fc] = ftop + (fbot - ftop) * fty;
+        }
+        fout[fo + 3] = 255;
+      }
+    }
+    fd.data.set(fout);
+    ctx.putImageData(fd, 0, 0);
+  } catch (e) {}
   /* 글로우: 블러 복사본을 스크린 블렌드 */
   if (p.glow > 0 && t > 0){
     var tmp = document.createElement("canvas"); tmp.width = W; tmp.height = H;
