@@ -3125,10 +3125,12 @@ function finish(canvas, p, opts){
     ctx.fillRect(0, 0, W, bar);
     ctx.fillRect(0, H - bar, W, bar);
   }
-  /* 인스턴트: 폴라로이드 흰 테두리 (아래쪽이 넓다) */
+  /* 인스턴트·폴라로이드: 흰 테두리 (아래쪽이 넓다).
+     테두리는 강도와 무관하게 항상 불투명한 흰 여백이다 — 강도는 색감만 조절하고,
+     여백이 반투명해져 사진이 비쳐 보이면 안 된다.
+     (강도 0이면 위 t > 0 조건으로 테두리 전체가 꺼진다) */
   if (p.instantFrame && t > 0){
     ctx.save();
-    ctx.globalAlpha = Math.min(1, .25 + .75 * t);
     ctx.fillStyle = "#f7f4ec";
     var side = W * .045, top = H * .05, bot = H * .16;
     ctx.fillRect(0, 0, W, top);
