@@ -3095,7 +3095,9 @@ function finish(canvas, p, opts){
     var mm = ("0" + now.getMinutes()).slice(-2);
     var fs = Math.max(11, Math.round(W * .028));
     ctx.font = "700 " + fs + "px 'Courier New', monospace";
-    ctx.globalAlpha = .92 * t;
+    /* 글자는 강도와 무관하게 또렷하게 — 강도는 색번짐·스캔라인만 조절한다.
+       (강도 0이면 위 t > 0 조건으로 VHS 전체가 꺼진다) */
+    ctx.globalAlpha = .92;
     ctx.shadowColor = "rgba(0,0,0,.65)"; ctx.shadowBlur = 2; ctx.shadowOffsetX = 2; ctx.shadowOffsetY = 2;
     ctx.fillStyle = "#f5f2e8"; ctx.textAlign = "left"; ctx.textBaseline = "top";
     ctx.fillText("PLAY \u25B6", W * .045, H * .05);
