@@ -31,14 +31,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="필갬 Pilgam">
 <meta property="og:title" content="필갬 Pilgam — 사진 한 장, 필름 감성으로">
-<meta property="og:description" content="카메라 14종 + 국가별 11종 + 음식 6종 + 프로 15종. 사진 올리면 자동 변환, 기기 안에서만 처리.">
+<meta property="og:description" content="카메라 스타일 28종(프로 9종 포함) + 국가별 11종 + 음식 6종. 사진 올리면 자동 변환, 기기 안에서만 처리.">
 <meta property="og:url" content="https://75jeong.github.io/pilgam/">
 <meta property="og:image" content="https://75jeong.github.io/pilgam/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="필갬 Pilgam — 사진 한 장, 필름 감성으로">
-<meta name="twitter:description" content="카메라 14종 + 국가별 11종 + 음식 6종 + 프로 15종. 사진 올리면 자동 변환, 기기 안에서만 처리.">
+<meta name="twitter:description" content="카메라 스타일 28종(프로 9종 포함) + 국가별 11종 + 음식 6종. 사진 올리면 자동 변환, 기기 안에서만 처리.">
 <meta name="twitter:image" content="https://75jeong.github.io/pilgam/og.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -318,7 +318,7 @@
 
   /* ---------- 필터 그룹 탭 (카메라 / 국가별 / 음식) ---------- */
   .filter-tabs{
-    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:26px 0 0;padding:4px;
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:26px 0 0;padding:4px;
     background:var(--chip);border:1px solid var(--line);border-radius:999px;
   }
   .filter-tabs button{
@@ -336,7 +336,7 @@
   }
   /* ---------- 프리셋 썸네일 그리드 ----------
      사진·슬라이더와 같은 컨테이너 폭을 정확히 채운다.
-     데스크톱 7열×2행 = 14종이 빈칸 없이 맞고, 셀은 minmax(0,1fr)로 균일하다. */
+     카메라 탭 28종이 데스크톱 7열×4행으로 빈칸 없이 맞고, 셀은 minmax(0,1fr)로 균일하다. */
   .preset-row{
     display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:1fr;
     width:100%;min-width:0;
@@ -390,7 +390,6 @@
     box-shadow:0 1px 5px rgba(0,0,0,.35);pointer-events:none;
   }
   body.pro-unlocked .preset .pro-tag{background:var(--accent);color:var(--accent-ink);}
-  .filter-tabs button:not(.on) #tabProLab{color:#f2c14e;}
 
   /* ---------- 무드 추천 ---------- */
   .rec-bar{
@@ -781,7 +780,7 @@
     .btn-input svg{width:17px;height:17px;}
     .filter-tabs{margin-top:28px;padding:5px;}
     .filter-tabs button{padding:12px 10px;font-size:14.5px;}
-    /* 7열 × 2행으로 14종이 빈칸 없이 맞고, 썸네일이 터치하기 충분한 크기다 */
+    /* 7열 × 4행으로 카메라 탭 28종이 빈칸 없이 맞고, 썸네일이 터치하기 충분한 크기다 */
     .preset-row{grid-template-columns:repeat(7,minmax(0,1fr));gap:16px 12px;margin-top:16px;}
     .preset .nm{font-size:13px;}
     .intensity-row{margin-top:16px;gap:20px;}
@@ -1783,8 +1782,9 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
     <button id="adjustClose" type="button" aria-label="닫기">✕</button>
     <!-- 탭+프리셋은 한 덩어리(filter-dock)로 묶어, 모바일·태블릿에서는
          사진/카메라 화면 하단 스트립으로 옮겨 슬라이드하며 고르게 한다.
-         카테고리 탭(카메라/국가별/음식/프로)은 모바일에서도 그대로 두고,
-         탭을 누르면 해당 카테고리 프리셋만 스트립에 보인다. -->
+         카테고리 탭(카메라/국가별/음식)은 모바일에서도 그대로 두고,
+         탭을 누르면 해당 카테고리 프리셋만 스트립에 보인다.
+         프로 프리셋은 별도 탭 없이 카메라 스타일 목록에 섞여 PRO 배지로만 구분한다. -->
     <div class="filter-dock" id="filterDock">
     <!-- 추천은 필터 목록 맨 위에 — 고를 곳 바로 위에서 보이게 -->
     <div class="rec-bar" id="recBar" hidden>
@@ -1796,7 +1796,6 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
       <button type="button" role="tab" id="tabCamera" aria-selected="true"><span id="tabCameraLab">카메라 스타일</span><span class="tab-count" id="tabCameraCount"></span></button>
       <button type="button" role="tab" id="tabCountry" aria-selected="false"><span id="tabCountryLab">국가별</span><span class="tab-count" id="tabCountryCount"></span></button>
       <button type="button" role="tab" id="tabFood" aria-selected="false"><span id="tabFoodLab">음식</span><span class="tab-count" id="tabFoodCount"></span></button>
-      <button type="button" role="tab" id="tabPro" aria-selected="false"><span id="tabProLab">프로</span><span class="tab-count" id="tabProCount"></span></button>
     </div>
     <nav class="preset-row" id="presetRow" aria-label="필름 프리셋"></nav>
     </div>
@@ -1951,7 +1950,7 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
         <span class="no" aria-hidden="true">2</span>
         <div>
           <b id="ob2t">프리셋 고르기</b>
-          <p id="ob2p">샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지·니콘·라이카 같은 <span class="presets">카메라 스타일 14종</span>과, 관광 랭킹 탑10에 한국을 더한 <span class="presets">국가별 11종</span>, 음식 사진에 맞춘 <span class="presets">음식 6종</span>, 그리고 미리보기로 써볼 수 있는 <span class="presets">프로 15종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.</p>
+          <p id="ob2p">샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지·니콘·라이카부터 VHS·게임보이 같은 개성 필터까지 <span class="presets">카메라 스타일 28종</span>(PRO 배지 9종은 미리보기로 써볼 수 있어요)과, 관광 랭킹 탑10에 한국을 더한 <span class="presets">국가별 11종</span>, 음식 사진에 맞춘 <span class="presets">음식 6종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.</p>
         </div>
       </li>
       <li>
@@ -1980,8 +1979,8 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
   <div class="onboard-card pro-card" role="dialog" aria-modal="true" aria-labelledby="proTitle">
     <button class="onboard-close" id="proClose" type="button" aria-label="닫기">✕</button>
     <span class="pro-badge-lg" aria-hidden="true">PRO</span>
-    <h2 id="proTitle">프로 프리셋 15종</h2>
-    <p class="lead" id="proDesc">테알오렌지부터 거친 흑백까지, 프로 프리셋 15종은 미리보기로 자유롭게 써볼 수 있어요. 저장하려면 한 번만 결제하면 돼요.</p>
+    <h2 id="proTitle">프로 프리셋 9종</h2>
+    <p class="lead" id="proDesc">페이디드 필름부터 거친 흑백까지, 프로 프리셋 9종은 미리보기로 자유롭게 써볼 수 있어요. 저장하려면 한 번만 결제하면 돼요.</p>
     <ul class="pro-list" id="proList"></ul>
     <a class="btn btn-primary pro-pay" id="proPay" href="https://buy.stripe.com/8x228r7Yf8G97dYgSi6Zy03" target="_blank" rel="noopener noreferrer">¥500 결제하고 잠금 해제</a>
     <p class="pro-code-hint" id="proCodeHint">결제 완료 화면에 표시되는 코드를 결제 후 바로 입력해 주세요. 코드는 2주마다 바뀌어요. 한 번 해제하면 이 기기에서는 계속 쓸 수 있어요.</p>
@@ -2023,8 +2022,12 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
    shadowTint·highTint 스플릿 토닝 [r,g,b] 오프셋과 양
    redBoost·greenBoost·blueBoost 지배색 강조(음수면 억제)
    glow 글로우 / sharpen 샤프닝 / grain·vignette 기본값
-   pixelate 저해상도 비율 / flash 플래시 중심광 / vhs 채널어긋남·스캔라인·날짜 / instantFrame 흰 테두리 */
+   pixelate 저해상도 비율 / flash 플래시 중심광 / vhs 채널어긋남·스캔라인·날짜 / instantFrame 흰 테두리
+   gameboy 초록 4계조 / infrared 적외선(초록→분홍) / halftone 망점 / filmstrip 스프로킷 프레임 / lightleak 빛샘 */
 var PRESETS = [
+  /* 카메라 스타일 28종 — 프로 9종(pro:true, PRO 배지·저장 잠금)은 별도 탭 없이
+     무료 필터 사이에 섞어 둔다. 공개 필터와 겹치던 프로 6종(테알오렌지·소프트 글로우·
+     폴라로이드·누아르·파스텔·클린 데이)은 중복이라 뺐다. */
   { id:"chrome", group:"후지필름", name:"클래식 크롬", desc:"차분한 다큐멘터리 톤",
     sw:"linear-gradient(135deg,#3d4a42,#7d8b7a 45%,#c9c2ae 75%,#8a4a3a)",
     sat:.74, vib:.10, contrast:.30, fade:.045, whiteDrop:.065, roll:.85, crush:.08,
@@ -2035,16 +2038,31 @@ var PRESETS = [
     sat:.92, vib:.16, contrast:.40, fade:.030, whiteDrop:.045, roll:.6, crush:.18,
     temp:.10, tint:.01, shadowTint:[-.38,.24,.32], shadowAmt:.14, highTint:[.42,.14,-.36], highAmt:.12,
     redBoost:.20, greenBoost:-.06, blueBoost:.04, glow:0, sharpen:.2, grain:42, vignette:22 },
+  { id:"faded", pro:true, group:"스페셜", name:"페이디드 필름", desc:"바랜 색과 떠오른 블랙, 빈티지 필름",
+    sw:"linear-gradient(135deg,#6b6a5e,#a8a48e 45%,#d8d0b4 78%,#efe8d2)",
+    sat:.68, vib:.05, contrast:.08, fade:.160, whiteDrop:.120, roll:1, crush:0, exposure:1.03,
+    temp:.06, tint:.02, shadowTint:[.10,.02,.12], shadowAmt:.08, highTint:[.30,.12,-.20], highAmt:.08,
+    redBoost:-.05, greenBoost:-.08, blueBoost:-.02, glow:.20, sharpen:.05, grain:48, vignette:20 },
   { id:"cozy", group:"후지필름", name:"코지", desc:"따뜻하고 아늑한 실내 빛",
     sw:"linear-gradient(135deg,#4a3226,#a9713f 45%,#ecd3a4 78%,#f7ecd4)",
     sat:1.0, vib:.14, contrast:.12, fade:.070, whiteDrop:.085, roll:1, crush:0,
     temp:.16, tint:.03, shadowTint:[.22,.05,-.20], shadowAmt:.06, highTint:[.36,.15,-.30], highAmt:.10,
     redBoost:.08, greenBoost:-.04, blueBoost:-.10, glow:.38, sharpen:.05, grain:18, vignette:26 },
+  { id:"portrait", pro:true, group:"스페셜", name:"포트레이트", desc:"부드러운 피부톤과 은은한 따뜻함",
+    sw:"linear-gradient(135deg,#8a5a44,#d8a078 45%,#f4d4b4 78%,#fdf0e0)",
+    sat:.96, vib:.10, contrast:.12, fade:.040, whiteDrop:.040, roll:.95, crush:.02, exposure:1.04,
+    temp:.08, tint:.02, shadowTint:[.12,.02,-.08], shadowAmt:.04, highTint:[.34,.14,-.24], highAmt:.09,
+    redBoost:.10, greenBoost:-.03, blueBoost:-.06, glow:.45, sharpen:.1, grain:10, vignette:18 },
   { id:"nikon", group:"니콘", name:"니콘 비비드", desc:"쨍한 블루·그린, 또렷한 디테일",
     sw:"linear-gradient(135deg,#0b2a5b,#1463b8 45%,#2e9e5b 78%,#e8f2e4)",
     sat:1.16, vib:.26, contrast:.42, fade:.004, whiteDrop:.010, roll:.25, crush:.22,
     temp:-.03, tint:0, shadowTint:[-.10,0,.22], shadowAmt:.05, highTint:[0,0,0], highAmt:0,
     redBoost:.05, greenBoost:.16, blueBoost:.24, glow:0, sharpen:.55, grain:6, vignette:12 },
+  { id:"gameboy", group:"개성", name:"게임보이", desc:"초록 4계조와 뭉툭한 픽셀, 1989 휴대용 게임기",
+    sw:"linear-gradient(135deg,#0f380f,#306230 45%,#8bac0f 78%,#9bbc0f)",
+    sat:.60, vib:0, contrast:.30, fade:.02, whiteDrop:.02, roll:.5, crush:.10,
+    temp:0, tint:0, shadowTint:[0,0,0], shadowAmt:0, highTint:[0,0,0], highAmt:0,
+    redBoost:0, greenBoost:0, blueBoost:0, glow:0, sharpen:0, grain:8, vignette:10, pixelate:.22, gameboy:true },
   { id:"olympus", group:"올림푸스", name:"올림푸스 블루", desc:"화사한 하늘, 부드러운 피부톤",
     sw:"linear-gradient(135deg,#1b5fa8,#5db2e8 48%,#f4d9b8 80%,#f9f3e2)",
     sat:1.10, vib:.20, contrast:.22, fade:.020, whiteDrop:.030, roll:.55, crush:.05,
@@ -2055,48 +2073,104 @@ var PRESETS = [
     sat:.80, vib:.06, contrast:.52, fade:.008, whiteDrop:.020, roll:.45, crush:.42,
     temp:.01, tint:0, shadowTint:[-.06,0,.12], shadowAmt:.04, highTint:[.14,.06,-.10], highAmt:.03,
     redBoost:.04, greenBoost:-.05, blueBoost:-.02, glow:0, sharpen:.65, grain:14, vignette:30 },
+  { id:"grittymono", pro:true, group:"스페셜", name:"거친 흑백", desc:"뭉개진 검정과 순백, 거친 그레인의 흑백",
+    sw:"linear-gradient(135deg,#000000,#2e2e2e 42%,#8a8a8a 74%,#ffffff)",
+    mono:true,
+    sat:0, vib:0, contrast:.88, fade:0, whiteDrop:0, roll:.15, crush:.68, exposure:1.02,
+    temp:0, tint:0, shadowTint:[0,0,0], shadowAmt:0, highTint:[0,0,0], highAmt:0,
+    redBoost:0, greenBoost:0, blueBoost:0, glow:0, sharpen:.8, grain:58, vignette:38 },
   { id:"mono", group:"스페셜", name:"모노크롬", desc:"깊은 계조의 흑백 필름",
     sw:"linear-gradient(135deg,#0a0a0a,#4d4d4d 45%,#a8a8a8 78%,#f2f2f2)",
     mono:true,
     sat:0, vib:0, contrast:.46, fade:.018, whiteDrop:.025, roll:.5, crush:.30,
     temp:0, tint:0, shadowTint:[0,0,0], shadowAmt:0, highTint:[0,0,0], highAmt:0,
     redBoost:0, greenBoost:0, blueBoost:0, glow:0, sharpen:.3, grain:38, vignette:32 },
+  { id:"halftone", group:"개성", name:"하프톤", desc:"신문 인쇄의 망점, 점으로 그리는 흑백",
+    sw:"linear-gradient(135deg,#111111,#4d4d4d 45%,#a8a8a8 78%,#f2ede0)",
+    mono:true,
+    sat:0, vib:0, contrast:.35, fade:.02, whiteDrop:.01, roll:.4, crush:.15,
+    temp:0, tint:0, shadowTint:[0,0,0], shadowAmt:0, highTint:[0,0,0], highAmt:0,
+    redBoost:0, greenBoost:0, blueBoost:0, glow:0, sharpen:0, grain:0, vignette:0, halftone:true },
   { id:"cine", group:"스페셜", name:"시네마틱", desc:"틸 앤 오렌지, 영화 같은 색",
     sw:"linear-gradient(135deg,#0d2f33,#1d5a5e 45%,#d98a4a 78%,#f2c184)",
     sat:.90, vib:.12, contrast:.34, fade:.060, whiteDrop:.050, roll:.7, crush:.10,
     temp:.02, tint:0, shadowTint:[-.42,.20,.36], shadowAmt:.16, highTint:[.46,.12,-.42], highAmt:.14,
     redBoost:.10, greenBoost:-.08, blueBoost:.06, glow:.08, sharpen:.15, grain:20, vignette:36 },
-  /* ---- ProCCD 스타일 레트로 디카 ---- */
+  { id:"bluehour", pro:true, group:"스페셜", name:"블루아워", desc:"해 진 직후의 차가운 거리, 따뜻하게 번지는 광원",
+    sw:"linear-gradient(135deg,#06121f,#123a5e 42%,#e85a24 78%,#f7b04a)",
+    sat:.92, vib:.22, contrast:.58, fade:.010, whiteDrop:.010, roll:.35, crush:.38, exposure:.92,
+    temp:-.10, tint:-.01, shadowTint:[-.35,.18,.55], shadowAmt:.20, highTint:[.60,.12,-.45], highAmt:.16,
+    redBoost:.28, greenBoost:-.14, blueBoost:.22, glow:.35, sharpen:.35, grain:30, vignette:42 },
   { id:"y2k", group:"레트로 디카", name:"Y2K 폰카", desc:"2000년대 폰카 로파이, 차가운 색",
     sw:"linear-gradient(135deg,#1c2b3a,#4a6b8a 45%,#9db8c4 75%,#d8e2e0)",
     sat:.82, vib:.05, contrast:.18, fade:.09, whiteDrop:.06, roll:.7, crush:.05,
     temp:-.14, tint:-.02, shadowTint:[-.20,.02,.34], shadowAmt:.10, highTint:[-.10,.02,.18], highAmt:.06,
     redBoost:-.08, greenBoost:-.02, blueBoost:.14, glow:0, sharpen:0, grain:64, vignette:24, pixelate:.20 },
+  { id:"neon", pro:true, group:"스페셜", name:"네온 나이트", desc:"밤거리 네온, 청록과 마젠타",
+    sw:"linear-gradient(135deg,#06061e,#0e4a6b 40%,#e02a8a 74%,#2ae0d8)",
+    sat:1.22, vib:.30, contrast:.50, fade:.020, whiteDrop:.010, roll:.3, crush:.34, exposure:.97,
+    temp:-.08, tint:.05, shadowTint:[-.30,-.05,.55], shadowAmt:.20, highTint:[.45,-.20,.40], highAmt:.12,
+    redBoost:.18, greenBoost:-.10, blueBoost:.30, glow:.55, sharpen:.4, grain:26, vignette:40 },
   { id:"digi2014", group:"레트로 디카", name:"2014 디카", desc:"따뜻하고 바랜 초기 디카",
     sw:"linear-gradient(135deg,#5a4632,#b08a5a 45%,#e6d3ae 78%,#f4ead2)",
     sat:.88, vib:.08, contrast:.10, fade:.085, whiteDrop:.07, roll:.9, crush:0,
     temp:.12, tint:.02, shadowTint:[.16,.04,-.14], shadowAmt:.05, highTint:[.30,.12,-.24], highAmt:.08,
     redBoost:.04, greenBoost:-.02, blueBoost:-.06, glow:.16, sharpen:.05, grain:30, vignette:16 },
+  { id:"vintage70", pro:true, group:"스페셜", name:"70s 빈티지", desc:"누렇게 바랜 70년대 사진",
+    sw:"linear-gradient(135deg,#5a3a16,#a8742e 42%,#dcb26a 74%,#f0dcb0)",
+    sat:.80, vib:.06, contrast:.16, fade:.130, whiteDrop:.090, roll:.9, crush:.02, exposure:1.0,
+    temp:.20, tint:.04, shadowTint:[.26,.08,-.20], shadowAmt:.10, highTint:[.50,.24,-.42], highAmt:.14,
+    redBoost:.08, greenBoost:.02, blueBoost:-.16, glow:.25, sharpen:.05, grain:55, vignette:34 },
   { id:"instant", group:"레트로 디카", name:"인스턴트", desc:"폴라로이드, 바랜 하이라이트와 흰 테두리",
     sw:"linear-gradient(135deg,#f4f1e8,#e8dcc4 40%,#c8a878 72%,#7a5a3a)",
     sat:.92, vib:.10, contrast:.14, fade:.10, whiteDrop:.11, roll:1, crush:0,
     temp:.10, tint:.025, shadowTint:[.20,.06,-.16], shadowAmt:.06, highTint:[.34,.14,-.28], highAmt:.10,
     redBoost:.06, greenBoost:-.02, blueBoost:-.08, glow:.22, sharpen:.05, grain:16, vignette:8, instantFrame:true },
+  { id:"filmstrip", group:"개성", name:"필름 스트립", desc:"스프로킷 구멍이 뚫린 필름 프레임 그대로",
+    sw:"linear-gradient(135deg,#0a0a0a,#3a3a3a 45%,#c8bfae 78%,#0a0a0a)",
+    sat:.95, vib:.10, contrast:.42, fade:.02, whiteDrop:.02, roll:.5, crush:.25,
+    temp:.03, tint:0, shadowTint:[-.10,.02,.16], shadowAmt:.06, highTint:[.26,.10,-.18], highAmt:.06,
+    redBoost:.06, greenBoost:-.02, blueBoost:.02, glow:0, sharpen:.3, grain:26, vignette:14, filmstrip:true },
   { id:"dispo", group:"레트로 디카", name:"일회용", desc:"플래시 터진 일회용 카메라, 쨍한 색",
     sw:"linear-gradient(135deg,#0e2a1e,#1e7a4a 42%,#f2d24a 74%,#f7f3da)",
     sat:1.18, vib:.24, contrast:.36, fade:.02, whiteDrop:.02, roll:.35, crush:.16,
     temp:.04, tint:0, shadowTint:[-.14,.10,.16], shadowAmt:.07, highTint:[.20,.08,-.14], highAmt:.04,
     redBoost:.10, greenBoost:.14, blueBoost:.06, glow:0, sharpen:.3, grain:34, vignette:44, flash:.5 },
+  { id:"citylight", pro:true, group:"스페셜", name:"시티라이트", desc:"도시 야경의 따뜻한 가로등 빛",
+    sw:"linear-gradient(135deg,#0c1428,#24365e 42%,#e09a3a 76%,#f7dc9a)",
+    sat:1.05, vib:.18, contrast:.40, fade:.030, whiteDrop:.020, roll:.45, crush:.26, exposure:1.0,
+    temp:.12, tint:.01, shadowTint:[-.20,.02,.30], shadowAmt:.12, highTint:[.50,.24,-.40], highAmt:.14,
+    redBoost:.14, greenBoost:.02, blueBoost:.08, glow:.40, sharpen:.35, grain:22, vignette:36 },
   { id:"vhs", group:"레트로 디카", name:"VHS", desc:"1980 캠코더, 색번짐과 스캔라인",
     sw:"linear-gradient(135deg,#141428,#3a2a6b 45%,#b83a5e 75%,#e8a24a)",
     sat:1.02, vib:.10, contrast:.22, fade:.07, whiteDrop:.05, roll:.6, crush:.08,
     temp:.02, tint:.03, shadowTint:[-.10,-.04,.30], shadowAmt:.10, highTint:[.24,.02,-.20], highAmt:.06,
     redBoost:.12, greenBoost:-.04, blueBoost:.16, glow:.10, sharpen:0, grain:46, vignette:28, vhs:true },
+  { id:"infrared", group:"개성", name:"적외선", desc:"아에로크롬, 초록 잎이 분홍으로 물드는 적외선 필름",
+    sw:"linear-gradient(135deg,#123a4a,#2e7a8a 40%,#e87aa8 76%,#f7c8dc)",
+    sat:1.05, vib:.15, contrast:.25, fade:.03, whiteDrop:.03, roll:.6, crush:.10,
+    temp:.02, tint:.02, shadowTint:[-.20,.10,.30], shadowAmt:.08, highTint:[.40,.05,.25], highAmt:.08,
+    redBoost:.10, greenBoost:0, blueBoost:.05, glow:.15, sharpen:.2, grain:20, vignette:24, infrared:true },
+  { id:"amberfilm", pro:true, group:"스페셜", name:"앰버 필름", desc:"크림빛 하이라이트와 갈색 그림자, 바랜 앰버 톤",
+    sw:"linear-gradient(135deg,#4a3418,#9a6a2e 42%,#e0b878 76%,#f7ecd2)",
+    sat:.78, vib:.08, contrast:.10, fade:.090, whiteDrop:.070, roll:.9, crush:.02, exposure:1.0,
+    temp:.18, tint:.03, shadowTint:[.18,.10,-.22], shadowAmt:.10, highTint:[.42,.22,-.30], highAmt:.12,
+    redBoost:.06, greenBoost:.02, blueBoost:-.14, glow:.18, sharpen:.08, grain:42, vignette:28 },
   { id:"glowcam", group:"레트로 디카", name:"글로우 디카", desc:"몽환적 글로우, 번지는 하이라이트",
     sw:"linear-gradient(135deg,#3a4a6b,#8aa8d8 45%,#f4d8e0 78%,#fdf3e8)",
     sat:1.02, vib:.16, contrast:.08, fade:.075, whiteDrop:.08, roll:1, crush:0,
     temp:.05, tint:.03, shadowTint:[-.08,.02,.20], shadowAmt:.05, highTint:[.26,.10,-.18], highAmt:.07,
     redBoost:.05, greenBoost:0, blueBoost:.10, glow:.95, sharpen:0, grain:12, vignette:12 },
+  { id:"lightleak", group:"개성", name:"빛샘", desc:"필름 틈으로 새어든 주황빛, 바랜 색감",
+    sw:"linear-gradient(135deg,#3a1a08,#c85a1e 45%,#f0a83a 78%,#f7dc9a)",
+    sat:.92, vib:.10, contrast:.14, fade:.08, whiteDrop:.07, roll:.9, crush:.02,
+    temp:.12, tint:.03, shadowTint:[.22,.06,-.16], shadowAmt:.07, highTint:[.42,.18,-.30], highAmt:.10,
+    redBoost:.10, greenBoost:-.02, blueBoost:-.08, glow:.30, sharpen:.05, grain:30, vignette:16, lightleak:true },
+  { id:"pasteldusk", pro:true, group:"스페셜", name:"파스텔 노을", desc:"핑크·라벤더 하늘과 블루그레이 그림자",
+    sw:"linear-gradient(135deg,#5a6a8a,#a8a8c8 42%,#f0b8c8 76%,#fde8d8)",
+    sat:.80, vib:.12, contrast:.06, fade:.120, whiteDrop:.050, roll:1, crush:0, exposure:1.06,
+    temp:.05, tint:.04, shadowTint:[-.10,.02,.28], shadowAmt:.12, highTint:[.40,-.06,.22], highAmt:.14,
+    redBoost:.08, greenBoost:-.04, blueBoost:.10, glow:.30, sharpen:.05, grain:16, vignette:12 },
   /* ---- 국가별: 관광 랭킹 탑10 + 한국. 각 나라 기온·날씨·빛을 색감으로 ---- */
   { id:"france", cat:"country", group:"국가별", name:"프랑스", desc:"파리 · 온화하고 흐린 빛",
     sw:"linear-gradient(135deg,#4a5560,#8a97a3 45%,#cfc8b8 78%,#e8e2d4)",
@@ -2184,86 +2258,7 @@ var PRESETS = [
     sw:"linear-gradient(135deg,#7a4a1e,#c88a3a 42%,#ecca8a 74%,#f7ecd0)",
     sat:1.03, vib:.14, contrast:.14, fade:.055, whiteDrop:.040, roll:.90, crush:.01, exposure:1.05,
     temp:.13, tint:.02, shadowTint:[.20,.06,-.16], shadowAmt:.05, highTint:[.42,.18,-.34], highAmt:.10,
-    redBoost:.14, greenBoost:.02, blueBoost:-.10, glow:.22, sharpen:.25, grain:10, vignette:18 },
-  /* ---- 프로: 유료 팩 15종. 미리보기는 자유롭게, 저장은 결제 후 코드로 해제 ---- */
-  { id:"tealorange", cat:"pro", pro:true, group:"프로", name:"테알오렌지", desc:"영화 같은 청록 그림자와 오렌지 피부톤",
-    sw:"linear-gradient(135deg,#07333a,#0f6b6e 42%,#e07830 76%,#f7c184)",
-    sat:.96, vib:.18, contrast:.44, fade:.040, whiteDrop:.040, roll:.6, crush:.20, exposure:1.02,
-    temp:.04, tint:0, shadowTint:[-.55,.28,.45], shadowAmt:.22, highTint:[.55,.16,-.50], highAmt:.18,
-    redBoost:.16, greenBoost:-.12, blueBoost:.10, glow:.06, sharpen:.25, grain:18, vignette:38 },
-  { id:"faded", cat:"pro", pro:true, group:"프로", name:"페이디드 필름", desc:"바랜 색과 떠오른 블랙, 빈티지 필름",
-    sw:"linear-gradient(135deg,#6b6a5e,#a8a48e 45%,#d8d0b4 78%,#efe8d2)",
-    sat:.68, vib:.05, contrast:.08, fade:.160, whiteDrop:.120, roll:1, crush:0, exposure:1.03,
-    temp:.06, tint:.02, shadowTint:[.10,.02,.12], shadowAmt:.08, highTint:[.30,.12,-.20], highAmt:.08,
-    redBoost:-.05, greenBoost:-.08, blueBoost:-.02, glow:.20, sharpen:.05, grain:48, vignette:20 },
-  { id:"noir", cat:"pro", pro:true, group:"프로", name:"누아르", desc:"깊은 블랙의 고대비 흑백",
-    sw:"linear-gradient(135deg,#000000,#1c1c1c 45%,#6e6e6e 78%,#e8e8e8)",
-    mono:true,
-    sat:0, vib:0, contrast:.72, fade:.005, whiteDrop:.010, roll:.35, crush:.55, exposure:.98,
-    temp:0, tint:0, shadowTint:[0,0,0], shadowAmt:0, highTint:[0,0,0], highAmt:0,
-    redBoost:0, greenBoost:0, blueBoost:0, glow:0, sharpen:.7, grain:30, vignette:44 },
-  { id:"portrait", cat:"pro", pro:true, group:"프로", name:"포트레이트", desc:"부드러운 피부톤과 은은한 따뜻함",
-    sw:"linear-gradient(135deg,#8a5a44,#d8a078 45%,#f4d4b4 78%,#fdf0e0)",
-    sat:.96, vib:.10, contrast:.12, fade:.040, whiteDrop:.040, roll:.95, crush:.02, exposure:1.04,
-    temp:.08, tint:.02, shadowTint:[.12,.02,-.08], shadowAmt:.04, highTint:[.34,.14,-.24], highAmt:.09,
-    redBoost:.10, greenBoost:-.03, blueBoost:-.06, glow:.45, sharpen:.1, grain:10, vignette:18 },
-  { id:"softglow", cat:"pro", pro:true, group:"프로", name:"소프트 글로우", desc:"몽환적으로 번지는 하이라이트",
-    sw:"linear-gradient(135deg,#a8b8d8,#e8c8d8 45%,#f7e0d0 78%,#fff8ec)",
-    sat:.94, vib:.14, contrast:.04, fade:.090, whiteDrop:.070, roll:1, crush:0, exposure:1.05,
-    temp:.04, tint:.03, shadowTint:[-.06,.02,.16], shadowAmt:.05, highTint:[.36,.10,-.10], highAmt:.09,
-    redBoost:.06, greenBoost:0, blueBoost:.08, glow:.95, sharpen:0, grain:8, vignette:10 },
-  { id:"vintage70", cat:"pro", pro:true, group:"프로", name:"70s 빈티지", desc:"누렇게 바랜 70년대 사진",
-    sw:"linear-gradient(135deg,#5a3a16,#a8742e 42%,#dcb26a 74%,#f0dcb0)",
-    sat:.80, vib:.06, contrast:.16, fade:.130, whiteDrop:.090, roll:.9, crush:.02, exposure:1.0,
-    temp:.20, tint:.04, shadowTint:[.26,.08,-.20], shadowAmt:.10, highTint:[.50,.24,-.42], highAmt:.14,
-    redBoost:.08, greenBoost:.02, blueBoost:-.16, glow:.25, sharpen:.05, grain:55, vignette:34 },
-  { id:"polaroid", cat:"pro", pro:true, group:"프로", name:"폴라로이드", desc:"차가운 청록 그림자와 흰 테두리",
-    sw:"linear-gradient(135deg,#f2f0ea,#cfe0dc 40%,#6aa8a0 74%,#2e5a56)",
-    sat:.90, vib:.08, contrast:.26, fade:.080, whiteDrop:.080, roll:.85, crush:.06, exposure:1.02,
-    temp:-.02, tint:-.01, shadowTint:[-.24,.10,.30], shadowAmt:.10, highTint:[.18,.06,-.10], highAmt:.05,
-    redBoost:-.02, greenBoost:.04, blueBoost:.12, glow:.15, sharpen:.1, grain:20, vignette:6, instantFrame:true },
-  { id:"neon", cat:"pro", pro:true, group:"프로", name:"네온 나이트", desc:"밤거리 네온, 청록과 마젠타",
-    sw:"linear-gradient(135deg,#06061e,#0e4a6b 40%,#e02a8a 74%,#2ae0d8)",
-    sat:1.22, vib:.30, contrast:.50, fade:.020, whiteDrop:.010, roll:.3, crush:.34, exposure:.97,
-    temp:-.08, tint:.05, shadowTint:[-.30,-.05,.55], shadowAmt:.20, highTint:[.45,-.20,.40], highAmt:.12,
-    redBoost:.18, greenBoost:-.10, blueBoost:.30, glow:.55, sharpen:.4, grain:26, vignette:40 },
-  { id:"citylight", cat:"pro", pro:true, group:"프로", name:"시티라이트", desc:"도시 야경의 따뜻한 가로등 빛",
-    sw:"linear-gradient(135deg,#0c1428,#24365e 42%,#e09a3a 76%,#f7dc9a)",
-    sat:1.05, vib:.18, contrast:.40, fade:.030, whiteDrop:.020, roll:.45, crush:.26, exposure:1.0,
-    temp:.12, tint:.01, shadowTint:[-.20,.02,.30], shadowAmt:.12, highTint:[.50,.24,-.40], highAmt:.14,
-    redBoost:.14, greenBoost:.02, blueBoost:.08, glow:.40, sharpen:.35, grain:22, vignette:36 },
-  { id:"pastel", cat:"pro", pro:true, group:"프로", name:"파스텔", desc:"부드럽고 화사한 파스텔 톤",
-    sw:"linear-gradient(135deg,#b8d8c8,#f4d8e4 42%,#fdeec8 74%,#fffaf0)",
-    sat:.88, vib:.20, contrast:.02, fade:.100, whiteDrop:.060, roll:1, crush:0, exposure:1.09,
-    temp:.02, tint:.03, shadowTint:[.08,.02,.18], shadowAmt:.06, highTint:[.26,.10,-.12], highAmt:.07,
-    redBoost:.05, greenBoost:.02, blueBoost:.06, glow:.35, sharpen:.05, grain:8, vignette:6 },
-  /* ---- 프로 추가: Photographers of Threads 피드 사진들의 색감 레시피 ---- */
-  { id:"bluehour", cat:"pro", pro:true, group:"프로", name:"블루아워", desc:"해 진 직후의 차가운 거리, 따뜻하게 번지는 광원",
-    sw:"linear-gradient(135deg,#06121f,#123a5e 42%,#e85a24 78%,#f7b04a)",
-    sat:.92, vib:.22, contrast:.58, fade:.010, whiteDrop:.010, roll:.35, crush:.38, exposure:.92,
-    temp:-.10, tint:-.01, shadowTint:[-.35,.18,.55], shadowAmt:.20, highTint:[.60,.12,-.45], highAmt:.16,
-    redBoost:.28, greenBoost:-.14, blueBoost:.22, glow:.35, sharpen:.35, grain:30, vignette:42 },
-  { id:"amberfilm", cat:"pro", pro:true, group:"프로", name:"앰버 필름", desc:"크림빛 하이라이트와 갈색 그림자, 바랜 앰버 톤",
-    sw:"linear-gradient(135deg,#4a3418,#9a6a2e 42%,#e0b878 76%,#f7ecd2)",
-    sat:.78, vib:.08, contrast:.10, fade:.090, whiteDrop:.070, roll:.9, crush:.02, exposure:1.0,
-    temp:.18, tint:.03, shadowTint:[.18,.10,-.22], shadowAmt:.10, highTint:[.42,.22,-.30], highAmt:.12,
-    redBoost:.06, greenBoost:.02, blueBoost:-.14, glow:.18, sharpen:.08, grain:42, vignette:28 },
-  { id:"cleanday", cat:"pro", pro:true, group:"프로", name:"클린 데이", desc:"하이키의 순백과 또렷한 하늘·초록",
-    sw:"linear-gradient(135deg,#0e5aa8,#3a9ad8 42%,#4aa84a 76%,#ffffff)",
-    sat:1.12, vib:.20, contrast:.38, fade:.005, whiteDrop:0, roll:.2, crush:.12, exposure:1.10,
-    temp:-.03, tint:0, shadowTint:[-.04,0,.06], shadowAmt:.03, highTint:[0,0,0], highAmt:0,
-    redBoost:.02, greenBoost:.14, blueBoost:.26, glow:0, sharpen:.5, grain:0, vignette:6 },
-  { id:"pasteldusk", cat:"pro", pro:true, group:"프로", name:"파스텔 노을", desc:"핑크·라벤더 하늘과 블루그레이 그림자",
-    sw:"linear-gradient(135deg,#5a6a8a,#a8a8c8 42%,#f0b8c8 76%,#fde8d8)",
-    sat:.80, vib:.12, contrast:.06, fade:.120, whiteDrop:.050, roll:1, crush:0, exposure:1.06,
-    temp:.05, tint:.04, shadowTint:[-.10,.02,.28], shadowAmt:.12, highTint:[.40,-.06,.22], highAmt:.14,
-    redBoost:.08, greenBoost:-.04, blueBoost:.10, glow:.30, sharpen:.05, grain:16, vignette:12 },
-  { id:"grittymono", cat:"pro", pro:true, group:"프로", name:"거친 흑백", desc:"뭉개진 검정과 순백, 거친 그레인의 흑백",
-    sw:"linear-gradient(135deg,#000000,#2e2e2e 42%,#8a8a8a 74%,#ffffff)",
-    mono:true,
-    sat:0, vib:0, contrast:.88, fade:0, whiteDrop:0, roll:.15, crush:.68, exposure:1.02,
-    temp:0, tint:0, shadowTint:[0,0,0], shadowAmt:0, highTint:[0,0,0], highAmt:0,
-    redBoost:0, greenBoost:0, blueBoost:0, glow:0, sharpen:.8, grain:58, vignette:38 }
+    redBoost:.14, greenBoost:.02, blueBoost:-.10, glow:.22, sharpen:.25, grain:10, vignette:18 }
 ];
 
 /* ================= 상태 ================= */
@@ -2315,7 +2310,7 @@ var STRINGS = {
     ob1pTouch:"사진을 고르거나 '사진 찍기'로 바로 찍으면 즉시 변환돼요. 여러 장도 한꺼번에 고를 수 있어요.",
     dropSmall:"바로 필름 톤으로 바꿔드려요. 폴더째 끌어다 놓아도 돼요.",
     pick:"사진 선택", sampleTry:"사진 없이 샘플로 체험하기", origAlt:"원본 사진", original:"원본",
-    compare:"전후 비교", hold:"원본 보기", addPhoto:"사진 추가", addShort:"추가", camShort:"카메라", back:"뒤로가기", compareShort:"전후", holdShort:"원본", adjust:"조절", pickStyleHint:"스타일을 고르면 저장할 수 있어요", presetRowLabel:"필름 프리셋", tabCamera:"카메라", tabCountry:"국가별", tabFood:"음식", tabPro:"프로", filterTabsLabel:"필터 그룹",
+    compare:"전후 비교", hold:"원본 보기", addPhoto:"사진 추가", addShort:"추가", camShort:"카메라", back:"뒤로가기", compareShort:"전후", holdShort:"원본", adjust:"조절", pickStyleHint:"스타일을 고르면 저장할 수 있어요", presetRowLabel:"필름 프리셋", tabCamera:"카메라", tabCountry:"국가별", tabFood:"음식", filterTabsLabel:"필터 그룹",
     viewGroup:"보기", inputGroup:"사진 가져오기",
     intensity:"강도", reset:"초기화", resetLabel:"설정 초기화",
     resetTitle:"프리셋과 조절값을 기본값으로 되돌리기", more:"사진 세부조절",
@@ -2340,7 +2335,7 @@ var STRINGS = {
     ob1t:"사진 올리기",
     ob1p:"사진이나 폴더를 끌어다 놓거나 클릭해서 고르면 바로 변환돼요. 복사한 이미지 붙여넣기, 여러 장 한꺼번에도 됩니다.",
     ob2t:"프리셋 고르기",
-    ob2p:"샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지·니콘·라이카 같은 <span class=\"presets\">카메라 스타일 14종</span>과, 관광 랭킹 탑10에 한국을 더한 <span class=\"presets\">국가별 11종</span>, 음식 사진에 맞춘 <span class=\"presets\">음식 6종</span>, 그리고 미리보기로 써볼 수 있는 <span class=\"presets\">프로 15종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.",
+    ob2p:"샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지·니콘·라이카부터 VHS·게임보이 같은 개성 필터까지 <span class=\"presets\">카메라 스타일 28종</span>(PRO 배지 9종은 미리보기로 써볼 수 있어요)과, 관광 랭킹 탑10에 한국을 더한 <span class=\"presets\">국가별 11종</span>, 음식 사진에 맞춘 <span class=\"presets\">음식 6종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.",
     ob3t:"다듬고 비교하기",
     ob3p:"강도 슬라이더로 세기를 조절하고, ‘사진 세부조절’에서 그레인·밝기·비네트를 만질 수 있어요. ‘전후 비교’를 켜고 사진을 좌우로 끌면 원본과 비교할 수 있고, 끈 상태에서 사진을 누르고 있으면 원본이 보여요. 초기화 버튼으로 기본값으로 되돌립니다.",
     ob4t:"저장하기",
@@ -2376,8 +2371,8 @@ var STRINGS = {
     camError:"카메라를 켜지 못했어요. 다른 앱이 카메라를 쓰고 있는지 확인하고 다시 시도해주세요.",
     camCaptured:"촬영했어요. 선택한 필터가 적용됐어요",
     presetPreview:function(name){ return name + " 프리셋 미리보기"; },
-    proTitle:"프로 프리셋 15종",
-    proDesc:"테알오렌지부터 거친 흑백까지, 프로 프리셋 15종은 미리보기로 자유롭게 써볼 수 있어요. 저장하려면 한 번만 결제하면 돼요.",
+    proTitle:"프로 프리셋 9종",
+    proDesc:"페이디드 필름부터 거친 흑백까지, 프로 프리셋 9종은 미리보기로 자유롭게 써볼 수 있어요. 저장하려면 한 번만 결제하면 돼요.",
     proPay:"¥500 결제하고 잠금 해제",
     proCodeHint:"결제 완료 화면에 표시되는 코드를 결제 후 바로 입력해 주세요. 코드는 2주마다 바뀌어요. 한 번 해제하면 이 기기에서는 계속 쓸 수 있고, 해제가 풀리면 아래에서 결제 이메일로 복구할 수 있어요.",
     proCodePh:"잠금 해제 코드", proUnlock:"해제",
@@ -2414,7 +2409,7 @@ var STRINGS = {
     ob1pTouch:"Choose a photo or shoot one with 'Take a photo' and it is converted right away. You can pick several at once.",
     dropSmall:"We will give it a film look right away. You can drop a whole folder, too.",
     pick:"Choose photo", sampleTry:"Try the sample without a photo", origAlt:"Original photo", original:"Original",
-    compare:"Before / after", hold:"Original", addPhoto:"Add photo", addShort:"Add", camShort:"Camera", back:"Back", compareShort:"Compare", holdShort:"Original", adjust:"Adjust", pickStyleHint:"Pick a style to save", presetRowLabel:"Film presets", tabCamera:"Camera", tabCountry:"Countries", tabFood:"Food", tabPro:"Pro", filterTabsLabel:"Filter group",
+    compare:"Before / after", hold:"Original", addPhoto:"Add photo", addShort:"Add", camShort:"Camera", back:"Back", compareShort:"Compare", holdShort:"Original", adjust:"Adjust", pickStyleHint:"Pick a style to save", presetRowLabel:"Film presets", tabCamera:"Camera", tabCountry:"Countries", tabFood:"Food", filterTabsLabel:"Filter group",
     viewGroup:"View", inputGroup:"Add photos",
     intensity:"Intensity", reset:"Reset", resetLabel:"Reset settings",
     resetTitle:"Restore preset and adjustments to defaults", more:"Fine-tune photo",
@@ -2439,7 +2434,7 @@ var STRINGS = {
     ob1t:"Add a photo",
     ob1p:"Drop photos or a whole folder, or click to choose, and they are converted right away. Pasting copied images also works.",
     ob2t:"Pick a preset",
-    ob2p:"Compare colors on thumbnails of a sample photo with each filter applied. There are <span class=\"presets\">14 camera styles</span> like Fuji, Nikon, and Leica, plus <span class=\"presets\">11 country filters</span> — the top 10 most-visited countries and Korea — and <span class=\"presets\">6 food filters</span> tuned for dishes, plus <span class=\"presets\">15 Pro presets</span> you can preview freely. The country filters each translate that country's climate and light into color. When you add a photo, three presets that fit its mood are marked as recommendations.",
+    ob2p:"Compare colors on thumbnails of a sample photo with each filter applied. There are <span class=\"presets\">28 camera styles</span> — from Fuji, Nikon, and Leica to character filters like VHS and Game Boy (the 9 marked PRO can be previewed freely) — plus <span class=\"presets\">11 country filters</span>, the top 10 most-visited countries and Korea, and <span class=\"presets\">6 food filters</span> tuned for dishes. The country filters each translate that country's climate and light into color. When you add a photo, three presets that fit its mood are marked as recommendations.",
     ob3t:"Fine-tune and compare",
     ob3p:"Use the intensity slider for strength, and ‘Fine-tune photo’ for grain, brightness, and vignette. Turn on ‘Before / after’ and drag across the photo to compare with the original. With it off, press and hold the photo to see the original. Reset to defaults anytime.",
     ob4t:"Save",
@@ -2475,8 +2470,8 @@ var STRINGS = {
     camError:"Couldn't start the camera. Check whether another app is using it, then try again.",
     camCaptured:"Captured. Your selected filter is applied",
     presetPreview:function(name){ return name + " preset preview"; },
-    proTitle:"15 Pro presets",
-    proDesc:"From Teal & Orange to Gritty B&W — preview all 15 Pro presets freely. One ¥500 payment unlocks saving with them, for good.",
+    proTitle:"9 Pro presets",
+    proDesc:"From Faded Film to Gritty B&W — preview all 9 Pro presets freely. One ¥500 payment unlocks saving with them, for good.",
     proPay:"Unlock for ¥500",
     proCodeHint:"Enter the code shown after checkout right away — codes rotate every two weeks. Once unlocked, Pro stays unlocked on this device, and if it ever locks again you can recover it below with your payment email.",
     proCodePh:"Unlock code", proUnlock:"Unlock",
@@ -2513,7 +2508,7 @@ var STRINGS = {
     ob1pTouch:"写真を選ぶか「写真を撮る」で撮影すると、すぐに変換されます。複数枚まとめて選べます。",
     dropSmall:"すぐにフィルム調に変換します。フォルダごとのドロップもできます。",
     pick:"写真を選ぶ", sampleTry:"写真なしでサンプルを試す", origAlt:"元の写真", original:"元画像",
-    compare:"前後比較", hold:"元画像を見る", addPhoto:"写真を追加", addShort:"追加", camShort:"カメラ", back:"戻る", compareShort:"前後", holdShort:"元画像", adjust:"調整", pickStyleHint:"スタイルを選ぶと保存できます", presetRowLabel:"フィルムプリセット", tabCamera:"カメラ", tabCountry:"国別", tabFood:"フード", tabPro:"プロ", filterTabsLabel:"フィルターグループ",
+    compare:"前後比較", hold:"元画像を見る", addPhoto:"写真を追加", addShort:"追加", camShort:"カメラ", back:"戻る", compareShort:"前後", holdShort:"元画像", adjust:"調整", pickStyleHint:"スタイルを選ぶと保存できます", presetRowLabel:"フィルムプリセット", tabCamera:"カメラ", tabCountry:"国別", tabFood:"フード", filterTabsLabel:"フィルターグループ",
     viewGroup:"表示", inputGroup:"写真を追加",
     intensity:"強さ", reset:"リセット", resetLabel:"設定をリセット",
     resetTitle:"プリセットと調整値を初期値に戻す", more:"写真の詳細調整",
@@ -2538,7 +2533,7 @@ var STRINGS = {
     ob1t:"写真をアップ",
     ob1p:"写真やフォルダをドラッグ＆ドロップするかクリックして選ぶと、すぐに変換されます。コピーした画像の貼り付けもOKです。",
     ob2t:"プリセットを選ぶ",
-    ob2p:"サンプル写真にフィルターを適用したサムネイルで色味を比べて選べます。富士・ニコン・ライカなどの<span class=\"presets\">カメラスタイル14種類</span>と、観光ランキング上位10か国に韓国を加えた<span class=\"presets\">国別11種類</span>、料理写真に合わせた<span class=\"presets\">フード6種類</span>、そして自由にプレビューできる<span class=\"presets\">プロ15種類</span>があります。国別は各国の気温・天気・光を色味に移したものです。写真をアップすると、ムードに合う3種類をおすすめとして表示します。",
+    ob2p:"サンプル写真にフィルターを適用したサムネイルで色味を比べて選べます。富士・ニコン・ライカからVHS・ゲームボーイのような個性派フィルターまで<span class=\"presets\">カメラスタイル28種類</span>（PROバッジの9種類は自由にプレビューできます）と、観光ランキング上位10か国に韓国を加えた<span class=\"presets\">国別11種類</span>、料理写真に合わせた<span class=\"presets\">フード6種類</span>があります。国別は各国の気温・天気・光を色味に移したものです。写真をアップすると、ムードに合う3種類をおすすめとして表示します。",
     ob3t:"調整と比較",
     ob3p:"強さスライダーで効き具合を、「写真の詳細調整」でグレイン・明るさ・ビネットを調整できます。「前後比較」をオンにして写真を左右にドラッグすると元画像と比較でき、オフのときは写真を長押しすると元画像が見られます。リセットで初期値に戻ります。",
     ob4t:"保存する",
@@ -2574,8 +2569,8 @@ var STRINGS = {
     camError:"カメラを起動できませんでした。他のアプリがカメラを使っていないか確認して、もう一度お試しください。",
     camCaptured:"撮影しました。選択中のフィルターが適用されています",
     presetPreview:function(name){ return name + " プリセットプレビュー"; },
-    proTitle:"プロプリセット15種類",
-    proDesc:"ティール＆オレンジからグリッティモノクロまで、プロプリセット15種類は自由にプレビューできます。保存するには¥500の一回払いで永久に解除できます。",
+    proTitle:"プロプリセット9種類",
+    proDesc:"フェイデッドフィルムからグリッティモノクロまで、プロプリセット9種類は自由にプレビューできます。保存するには¥500の一回払いで永久に解除できます。",
     proPay:"¥500で解除する",
     proCodeHint:"決済完了画面に表示されるコードを、決済後すぐに入力してください。コードは2週間ごとに変わります。一度解除すればこの端末ではずっと使え、解除が外れても下から決済メールで復旧できます。",
     proCodePh:"解除コード", proUnlock:"解除",
@@ -2667,36 +2662,34 @@ var PRESET_I18N = {
              ja:{name:"ラーメン", group:"フード", desc:"濃いスープの色と湯気のグロー"} },
   bakery:  { en:{name:"Bakery", group:"Food", desc:"Golden-brown crust tones"},
              ja:{name:"ベーカリー", group:"フード", desc:"こんがり黄金色のクラスト"} },
-  tealorange:{ en:{name:"Teal & Orange", group:"Pro", desc:"Cinematic teal shadows, orange skin tones"},
-             ja:{name:"ティール＆オレンジ", group:"プロ", desc:"映画のような青緑の影とオレンジの肌色"} },
-  faded:   { en:{name:"Faded Film", group:"Pro", desc:"Washed-out color, lifted blacks"},
-             ja:{name:"フェイデッドフィルム", group:"プロ", desc:"色あせた色と持ち上がった黒"} },
-  noir:    { en:{name:"Noir", group:"Pro", desc:"High-contrast black & white, deep blacks"},
-             ja:{name:"ノワール", group:"プロ", desc:"深い黒の高コントラストモノクロ"} },
-  portrait:{ en:{name:"Portrait", group:"Pro", desc:"Soft skin tones, gentle warmth"},
-             ja:{name:"ポートレート", group:"プロ", desc:"柔らかい肌色とほのかな温かさ"} },
-  softglow:{ en:{name:"Soft Glow", group:"Pro", desc:"Dreamy, blooming highlights"},
-             ja:{name:"ソフトグロー", group:"プロ", desc:"夢のようににじむハイライト"} },
-  vintage70:{ en:{name:"70s Vintage", group:"Pro", desc:"Yellowed, faded 1970s photo"},
-             ja:{name:"70sヴィンテージ", group:"プロ", desc:"黄ばんで色あせた70年代の写真"} },
-  polaroid:{ en:{name:"Polaroid", group:"Pro", desc:"Cool teal shadows, white frame"},
-             ja:{name:"ポラロイド", group:"プロ", desc:"冷たい青緑の影と白いフレーム"} },
-  neon:    { en:{name:"Neon Night", group:"Pro", desc:"Night streets, teal and magenta neon"},
-             ja:{name:"ネオンナイト", group:"プロ", desc:"夜の街、青緑とマゼンタのネオン"} },
-  citylight:{ en:{name:"City Lights", group:"Pro", desc:"Warm streetlight glow of the city at night"},
-             ja:{name:"シティライト", group:"プロ", desc:"夜の街の温かい街灯の光"} },
-  pastel:  { en:{name:"Pastel", group:"Pro", desc:"Soft, bright pastel tones"},
-             ja:{name:"パステル", group:"プロ", desc:"柔らかく明るいパステルトーン"} },
-  bluehour:{ en:{name:"Blue Hour", group:"Pro", desc:"Cool dusk streets, warm blooming lights"},
-             ja:{name:"ブルーアワー", group:"プロ", desc:"日没直後の冷たい街と温かくにじむ光"} },
-  amberfilm:{ en:{name:"Amber Film", group:"Pro", desc:"Cream highlights, brown shadows, faded amber"},
-             ja:{name:"アンバーフィルム", group:"プロ", desc:"クリーム色のハイライトと茶色い影、色あせた琥珀"} },
-  cleanday:{ en:{name:"Clean Day", group:"Pro", desc:"High-key whites, crisp sky and greens"},
-             ja:{name:"クリーンデイ", group:"プロ", desc:"ハイキーな純白と鮮明な空と緑"} },
-  pasteldusk:{ en:{name:"Pastel Dusk", group:"Pro", desc:"Pink-lavender skies, blue-grey shadows"},
-             ja:{name:"パステル夕景", group:"プロ", desc:"ピンクとラベンダーの空、青灰色の影"} },
-  grittymono:{ en:{name:"Gritty B&W", group:"Pro", desc:"Crushed blacks, pure whites, heavy grain"},
-             ja:{name:"グリッティモノクロ", group:"プロ", desc:"潰れた黒と純白、粗いグレインのモノクロ"} }
+  faded:   { en:{name:"Faded Film", group:"Special", desc:"Washed-out color, lifted blacks"},
+             ja:{name:"フェイデッドフィルム", group:"スペシャル", desc:"色あせた色と持ち上がった黒"} },
+  portrait:{ en:{name:"Portrait", group:"Special", desc:"Soft skin tones, gentle warmth"},
+             ja:{name:"ポートレート", group:"スペシャル", desc:"柔らかい肌色とほのかな温かさ"} },
+  vintage70:{ en:{name:"70s Vintage", group:"Special", desc:"Yellowed, faded 1970s photo"},
+             ja:{name:"70sヴィンテージ", group:"スペシャル", desc:"黄ばんで色あせた70年代の写真"} },
+  neon:    { en:{name:"Neon Night", group:"Special", desc:"Night streets, teal and magenta neon"},
+             ja:{name:"ネオンナイト", group:"スペシャル", desc:"夜の街、青緑とマゼンタのネオン"} },
+  citylight:{ en:{name:"City Lights", group:"Special", desc:"Warm streetlight glow of the city at night"},
+             ja:{name:"シティライト", group:"スペシャル", desc:"夜の街の温かい街灯の光"} },
+  bluehour:{ en:{name:"Blue Hour", group:"Special", desc:"Cool dusk streets, warm blooming lights"},
+             ja:{name:"ブルーアワー", group:"スペシャル", desc:"日没直後の冷たい街と温かくにじむ光"} },
+  amberfilm:{ en:{name:"Amber Film", group:"Special", desc:"Cream highlights, brown shadows, faded amber"},
+             ja:{name:"アンバーフィルム", group:"スペシャル", desc:"クリーム色のハイライトと茶色い影、色あせた琥珀"} },
+  pasteldusk:{ en:{name:"Pastel Dusk", group:"Special", desc:"Pink-lavender skies, blue-grey shadows"},
+             ja:{name:"パステル夕景", group:"スペシャル", desc:"ピンクとラベンダーの空、青灰色の影"} },
+  gameboy: { en:{name:"Game Boy", group:"Character", desc:"Four shades of green, chunky pixels — 1989 handheld"},
+             ja:{name:"ゲームボーイ", group:"個性派", desc:"緑4階調と粗いピクセル、1989年の携帯ゲーム機"} },
+  infrared:{ en:{name:"Infrared", group:"Character", desc:"Aerochrome — green leaves turn pink"},
+             ja:{name:"赤外線", group:"個性派", desc:"エアロクローム、緑の葉がピンクに染まる"} },
+  halftone:{ en:{name:"Halftone", group:"Character", desc:"Newsprint dots, black & white in points"},
+             ja:{name:"ハーフトーン", group:"個性派", desc:"新聞印刷の網点、点で描くモノクロ"} },
+  filmstrip:{ en:{name:"Film Strip", group:"Character", desc:"Sprocket-hole film frame, just as shot"},
+             ja:{name:"フィルムストリップ", group:"個性派", desc:"スプロケット穴のフィルムフレームそのまま"} },
+  lightleak:{ en:{name:"Light Leak", group:"Character", desc:"Orange light leaking through the film, faded tones"},
+             ja:{name:"光漏れ", group:"個性派", desc:"フィルムの隙間から漏れる橙の光、色あせた色味"} },
+  grittymono:{ en:{name:"Gritty B&W", group:"Special", desc:"Crushed blacks, pure whites, heavy grain"},
+             ja:{name:"グリッティモノクロ", group:"スペシャル", desc:"潰れた黒と純白、粗いグレインのモノクロ"} }
 };
 var LANG_KEY = "pilgam:lang";
 /* 언어는 브라우저 언어로 정한다. 지구본 메뉴에서 직접 고른 언어는 이번 방문(탭)에서만 유지되고,
@@ -3165,6 +3158,52 @@ function finish(canvas, p, opts){
     ctx.fillText(mon + " " + now.getDate() + " " + now.getFullYear(), W * .955, H * .955);
     ctx.restore();
   }
+  /* 게임보이: 초록 4계조 팔레트로 양자화 (픽셀화 뒤에 걸어 블록이 또렷하게) */
+  if (p.gameboy && t > 0) try {
+    var gd = ctx.getImageData(0, 0, W, H), ga = gd.data;
+    var PAL = [[15,56,15],[48,98,48],[139,172,15],[155,188,15]];
+    for (var gi = 0; gi < ga.length; gi += 4){
+      var gl = (.2126 * ga[gi] + .7152 * ga[gi+1] + .0722 * ga[gi+2]) / 255;
+      var gc = PAL[gl < .25 ? 0 : gl < .5 ? 1 : gl < .75 ? 2 : 3];
+      ga[gi]   += (gc[0] - ga[gi]) * t;
+      ga[gi+1] += (gc[1] - ga[gi+1]) * t;
+      ga[gi+2] += (gc[2] - ga[gi+2]) * t;
+    }
+    ctx.putImageData(gd, 0, 0);
+  } catch (e) {}
+  /* 적외선(아에로크롬): 초록이 지배적인 픽셀(잎·풀)만 분홍으로 돌리고 하늘은 청록으로 남긴다 */
+  if (p.infrared && t > 0) try {
+    var id2 = ctx.getImageData(0, 0, W, H), ia = id2.data;
+    for (var ii = 0; ii < ia.length; ii += 4){
+      var ir = ia[ii] / 255, ig = ia[ii+1] / 255, ib = ia[ii+2] / 255;
+      var veg = clamp01((ig - Math.max(ir, ib)) * 4.5);
+      var nr = clamp01(ir + veg * .72 + ig * .28);
+      var ng = clamp01(ig * (1 - veg * .62));
+      var nb = clamp01(ib * .82 + veg * .40);
+      ia[ii]   += (nr * 255 - ia[ii]) * t;
+      ia[ii+1] += (ng * 255 - ia[ii+1]) * t;
+      ia[ii+2] += (nb * 255 - ia[ii+2]) * t;
+    }
+    ctx.putImageData(id2, 0, 0);
+  } catch (e) {}
+  /* 하프톤: 종이색 위에 밝기만큼 굵어지는 망점으로 다시 그린다 */
+  if (p.halftone && t > 0) try {
+    var hd = ctx.getImageData(0, 0, W, H).data;
+    var hc = document.createElement("canvas"); hc.width = W; hc.height = H;
+    var hx = hc.getContext("2d");
+    hx.fillStyle = "#f2ede0"; hx.fillRect(0, 0, W, H);
+    hx.fillStyle = "#1a1a1a";
+    var step = Math.max(4, Math.min(48, Math.round(W / 140)));
+    for (var hy = step / 2; hy < H; hy += step){
+      for (var hx2 = step / 2; hx2 < W; hx2 += step){
+        var hi = ((hy | 0) * W + (hx2 | 0)) * 4;
+        var hl = (.2126 * hd[hi] + .7152 * hd[hi+1] + .0722 * hd[hi+2]) / 255;
+        var hr = (1 - hl) * step * .62;
+        if (hr > .4){ hx.beginPath(); hx.arc(hx2, hy, hr, 0, 6.2832); hx.fill(); }
+      }
+    }
+    ctx.save(); ctx.globalAlpha = t; ctx.drawImage(hc, 0, 0); ctx.restore();
+  } catch (e) {}
   /* 비네트 */
   var v = (opts.vignette / 100) * .85;
   if (v > 0){
@@ -3198,6 +3237,47 @@ function finish(canvas, p, opts){
     ctx.fillRect(W - side, 0, side, H);
     ctx.restore();
   }
+  /* 빛샘: 모서리에서 새어드는 주황·붉은 빛을 스크린 블렌드로 얹는다 (비네트 뒤라 가장자리가 밝아진다) */
+  if (p.lightleak && t > 0){
+    ctx.save();
+    ctx.globalCompositeOperation = "screen";
+    var lg = ctx.createRadialGradient(W, 0, 0, W, 0, Math.max(W, H) * .85);
+    lg.addColorStop(0, "rgba(255,122,26," + (.68 * t).toFixed(3) + ")");
+    lg.addColorStop(.45, "rgba(232,64,32," + (.36 * t).toFixed(3) + ")");
+    lg.addColorStop(1, "rgba(232,64,32,0)");
+    ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
+    var lg2 = ctx.createRadialGradient(0, H, 0, 0, H, Math.max(W, H) * .6);
+    lg2.addColorStop(0, "rgba(255,170,60," + (.32 * t).toFixed(3) + ")");
+    lg2.addColorStop(1, "rgba(255,170,60,0)");
+    ctx.fillStyle = lg2; ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+  /* 필름 스트립: 위아래 검은 바 + 스프로킷 구멍 + 엣지 마킹.
+     프레임은 구조 요소라 강도와 무관하게 항상 불투명하게 남는다 (인스턴트 테두리와 같은 규칙). */
+  if (p.filmstrip){
+    ctx.save();
+    var barH = Math.round(H * .09);
+    ctx.fillStyle = "#0a0a0a";
+    ctx.fillRect(0, 0, W, barH);
+    ctx.fillRect(0, H - barH, W, barH);
+    ctx.fillStyle = "#f2ede0";
+    var holeStep = W / 14, holeW = holeStep * .52, holeH = barH * .5;
+    for (var fx = holeStep / 2; fx < W; fx += holeStep){
+      var hx3 = fx - holeW / 2;
+      if (ctx.roundRect){
+        ctx.beginPath(); ctx.roundRect(hx3, (barH - holeH) / 2, holeW, holeH, holeH * .28); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(hx3, H - barH + (barH - holeH) / 2, holeW, holeH, holeH * .28); ctx.fill();
+      } else {
+        ctx.fillRect(hx3, (barH - holeH) / 2, holeW, holeH);
+        ctx.fillRect(hx3, H - barH + (barH - holeH) / 2, holeW, holeH);
+      }
+    }
+    var mfs = Math.max(9, Math.round(barH * .34));
+    ctx.font = "700 " + mfs + "px 'Courier New', monospace";
+    ctx.fillStyle = "rgba(255,184,77,.9)"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText("FILM 400  \u25B6 24A", W * .03, H - barH / 2);
+    ctx.restore();
+  }
   /* 저작권 표시 (저장 옵션) */
   if (opts.copyright) drawCopyright(ctx, W, H, p, opts);
 }
@@ -3214,8 +3294,8 @@ function drawCopyright(ctx, W, H, p, opts){
   if (tw > maxW){ fs = Math.max(10, Math.floor(fs * maxW / tw)); setFont(); tw = ctx.measureText(text).width; }
   var pad = Math.round(fs * .9);
   ctx.textAlign = "right"; ctx.textBaseline = "middle";
-  if (opts.letterbox){
-    var bar = Math.round(H * .075);
+  if (opts.letterbox || p.filmstrip){
+    var bar = Math.round(H * (p.filmstrip && !opts.letterbox ? .09 : .075));
     ctx.fillStyle = "rgba(255,255,255,.92)";
     ctx.fillText(text, W - pad, H - bar / 2);
   } else if (p.instantFrame){
@@ -4043,13 +4123,13 @@ function renderRecommendations(){
    샘플 사진(푸른 하늘의 관람차)에 각 프리셋 필터를 실제로 적용해 미리보기로 보여준다 */
 var presetThumbCache = {};   // preset id -> 보정 완료 캔버스
 function presetCat(p){ return p.cat || "camera"; }
-var TAB_LABEL = { camera:"tabCamera", country:"tabCountry", food:"tabFood", pro:"tabPro" };
+var TAB_LABEL = { camera:"tabCamera", country:"tabCountry", food:"tabFood" };
 function catCount(cat){
   return PRESETS.filter(function(p){ return presetCat(p) === cat; }).length;
 }
 function renderTabs(){
   $("filterTabs").setAttribute("aria-label", t("filterTabsLabel"));
-  [["tabCamera", "camera"], ["tabCountry", "country"], ["tabFood", "food"], ["tabPro", "pro"]].forEach(function(pair){
+  [["tabCamera", "camera"], ["tabCountry", "country"], ["tabFood", "food"]].forEach(function(pair){
     $(pair[0] + "Lab").textContent = t(TAB_LABEL[pair[1]]);
     $(pair[0] + "Count").textContent = catCount(pair[1]);
     var on = state.filterTab === pair[1];
@@ -4057,7 +4137,7 @@ function renderTabs(){
     $(pair[0]).setAttribute("aria-selected", on ? "true" : "false");
   });
 }
-[["tabCamera", "camera"], ["tabCountry", "country"], ["tabFood", "food"], ["tabPro", "pro"]].forEach(function(pair){
+[["tabCamera", "camera"], ["tabCountry", "country"], ["tabFood", "food"]].forEach(function(pair){
   $(pair[0]).addEventListener("click", function(){
     state.filterTab = pair[1]; renderTabs(); renderPresets();
   });
