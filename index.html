@@ -1047,9 +1047,10 @@
 
   /* ---------- 하단 저작권 표기 ----------
      화면 하단에 붙이지 않고 콘텐츠 흐름 안에 둔다 — 메인 UI 바로 아래에
-     자연스러운 간격을 두고 따라오며, 사진 박스의 왼쪽 정렬선에 맞춰 좌측 정렬한다. */
+     자연스러운 간격을 두고 따라오며, 사진 박스의 왼쪽 정렬선에 맞춰 좌측 정렬한다.
+     위쪽 구분선(border-top)이 그리드 폭 전체로 그어져 본문과 푸터를 나눈다. */
   .site-credit{
-    margin:22px 0 0;text-align:left;
+    margin:28px 0 0;padding-top:16px;border-top:1px solid var(--line);text-align:left;
     display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;
   }
   .site-credit a{
