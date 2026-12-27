@@ -54,9 +54,9 @@
   :root{
     color-scheme:dark;
     --bg:#0b0c0b; --ink:#f2f2ed; --sub:#a6a8a2; --line:#272927;
-    --accent:#c1272d; --accent-ink:#fff9f5; /* 라이카 레드 — 채도를 낮춘 깊은 레드(오류 버튼처럼 보이지 않게), 흰 글자 대비 확보 */
+    --accent:#c1272d; --accent-ink:#fff9f5; /* 깊은 레드 — 채도를 낮춘 깊은 레드(오류 버튼처럼 보이지 않게), 흰 글자 대비 확보 */
     --accent-on-dark:#e0605f; /* 어두운 배경 위 작은 글자·아이콘용 한 톤 밝은 레드 */ --stage:#050606;
-    /* 주요 버튼: 은색 메탈(라이카 실버 바디) — 레드는 포인트로만 남긴다 */
+    /* 주요 버튼: 은색 메탈(실버 바디) — 레드는 포인트로만 남긴다 */
     --metal:linear-gradient(180deg,#f7f8f8 0%,#e4e6e6 38%,#c7caca 54%,#dde0e0 100%);
     --metal-ink:#191a1b;
     --metal-shadow:0 8px 22px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.22);
@@ -324,13 +324,15 @@
   .btn-input svg{width:18px;height:18px;flex:none;color:var(--accent-on-dark);}
   #thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
   #thumbs:empty{display:none;}
-  .thumb{position:relative;width:56px;height:56px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:#222;}
+  .thumb-item{position:relative;flex:none;display:block;}
+  .thumb{display:block;width:56px;height:56px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:#222;}
   .thumb img{width:100%;height:100%;object-fit:cover;display:block;}
   .thumb.active{border-color:var(--accent);}
-  .thumb .x{
+  .thumb-x{
     position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;border:0;cursor:pointer;
     background:rgba(10,10,10,.65);color:#fff;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;min-height:0;
   }
+  .thumb:focus-visible,.thumb-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 
   /* ---------- 필터 그룹 탭 (카메라 / 국가별 / 음식) ---------- */
   .filter-tabs{
@@ -388,6 +390,7 @@
     width:100%;height:2.5em;overflow:hidden;overflow-wrap:anywhere;
     display:flex;align-items:center;justify-content:center;
   }
+  .preset .nm>span{min-width:0;overflow-wrap:anywhere;}
   /* 넓은 화면에선 셀이 넓어 이름이 한 줄에 들어가므로 한 줄 높이로 */
   @media (min-width:1025px){ .preset .nm{height:1.25em;} }
   .preset.active{color:var(--ink);}
@@ -659,6 +662,21 @@
   .pro-recover-hint{font-size:13px;color:var(--sub);line-height:1.6;margin:0 0 10px;}
   .pro-recover-hint b{color:var(--ink);font-weight:700;}
   .pro-code-row input[type="email"]{text-transform:none;letter-spacing:0;font-weight:500;}
+  .pro-legal-link{margin-top:18px;}
+  /* 통계 고지 한 줄 + 판매자 정보(特定商取引法) 링크 */
+  .privacy-note{margin:12px 0 0;font-size:12.5px;line-height:1.6;color:var(--sub);text-align:left;}
+  .legal-link{
+    appearance:none;border:0;background:none;cursor:pointer;padding:2px 0;
+    font:inherit;font-size:11.5px;letter-spacing:.02em;color:var(--sub);opacity:.55;
+    text-decoration:underline;text-underline-offset:3px;
+  }
+  .legal-link:hover{opacity:1;color:var(--ink);}
+  .legal-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .legal-list{display:grid;grid-template-columns:118px 1fr;gap:10px 16px;margin:16px 0 4px;font-size:14px;line-height:1.6;}
+  .legal-list dt{font-weight:700;color:var(--ink);}
+  .legal-list dd{margin:0;color:var(--sub);}
+  .legal-list a{color:var(--ink);}
+  .save-exif-note{margin:6px 0 0;font-size:12.5px;line-height:1.55;color:var(--sub);}
 
   @media (max-width:640px){
     .onboard{align-items:flex-end;padding:0;}
@@ -721,7 +739,7 @@
     main,#photoSection,.control-panel{width:100%;min-width:0;}
     header,.dropzone,#stageWrap,#stage,#cameraWrap,.camera-stage,
     .view-bar,.stage-bar,#thumbs,.rec-bar,.filter-tabs,.preset-row,
-    .intensity-row,.more,.more-toggle,.site-credit,
+    .intensity-row,.more,.more-toggle,.site-credit,.privacy-note,
     .cam-controls,.cam-hint{
       width:100%;margin-left:0;margin-right:0;
     }
@@ -907,7 +925,7 @@
   }
   .filter-dock.dock-strip .preset.active{color:#fff;}
   .filter-dock.dock-strip .preset .nm{
-    font-size:14px;height:1.3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;
+    font-size:14px;height:2.6em;white-space:normal;overflow:hidden;
   }
   @media (max-width:640px){
     .filter-dock.dock-strip .preset-row{margin-top:8px;}
@@ -948,10 +966,10 @@
   body.style-chosen #saveHint{opacity:0;visibility:hidden;}
   @media (max-width:1023px){
     body.result-mode .app,body.camera-mode .app{padding:0;justify-content:flex-start;}
-    body.result-mode header,body.result-mode .site-credit,
+    body.result-mode header,body.result-mode .site-credit,body.result-mode .privacy-note,
     body.result-mode .view-bar,body.result-mode .stage-bar,
     body.result-mode .rec-bar,
-    body.camera-mode header,body.camera-mode .site-credit,
+    body.camera-mode header,body.camera-mode .site-credit,body.camera-mode .privacy-note,
     body.camera-mode .view-bar,body.camera-mode .stage-bar,
     body.camera-mode .rec-bar,body.camera-mode #thumbs,
     body.camera-mode .cam-hint{display:none!important;}
@@ -1197,9 +1215,9 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
     .intensity-row .val,.btn-reset,
     .slider-row .lab,.slider-row .val,.toggle-row,.toggle-row .hint,
     .seg button,.lang-seg button,.btn-help,
-    #toast,.cam-hint,.cam-msg p,.tag,#handle .grip,.thumb .x,
+    #toast,.cam-hint,.cam-msg p,.tag,#handle .grip,.thumb-x,
     .onboard .lead,.onboard-steps p,.onboard-steps .no,
-    .site-credit a,.dropzone .small,.install-block-note{font-size:14px;}
+    .site-credit a,.site-credit .legal-link,.privacy-note,.dropzone .small,.install-block-note{font-size:14px;}
     .btn-toggle .toggle-state{font-size:14px;min-width:28px;}
     .intensity-row .lab,.more-toggle{font-size:15px;}
     .site-credit a{opacity:.72;padding:6px 0;}
@@ -1207,7 +1225,7 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
     .preset .check{width:22px;height:22px;}
     .preset .rec-tag{padding:5px 8px;}
     .rec-badge{padding:6px 10px;}
-    .thumb .x{width:26px;height:26px;}
+    .thumb-x{width:26px;height:26px;}
     .lang-seg button{padding:8px 10px;}
     .btn-help{width:38px;height:38px;}
     .btn-text{padding:10px 8px;}
@@ -1625,7 +1643,7 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
       overflow-x:auto;overflow-y:hidden;padding:2px;scrollbar-width:none;
     }
     body.result-mode #thumbs::-webkit-scrollbar{display:none;}
-    body.result-mode .thumb{flex:none;}
+    body.result-mode .thumb-item{flex:none;}
   }
 </style>
 <script data-goatcounter="https://pilgam.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -1857,6 +1875,7 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
 
         <div class="save-opts" id="saveOpts">
           <div class="save-opts-title" id="saveOptsTitle">저장 옵션</div>
+          <p class="save-exif-note" id="saveExifNote">저장한 사진에는 촬영일·위치 같은 EXIF 정보가 남지 않아요.</p>
           <div class="mp-block">
             <div class="opt-lab"><span id="mpLab">최대 화소</span><span class="opt-hint" id="mpHint"></span></div>
             <div class="mp-row">
@@ -1948,6 +1967,8 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
           <button type="button" data-lang="ja" lang="ja">日本語</button>
         </span>
       </span></p>
+  <p class="privacy-note"><span id="privacyNote">사진은 서버로 전송되지 않아요. 방문 수와 필터 선택만 GoatCounter로 익명 집계합니다.</span>
+    <button class="legal-link" id="legalBtn" type="button">판매자 정보 (特定商取引法)</button></p>
 </div>
 
 <div class="onboard" id="onboard" hidden>
@@ -1955,7 +1976,7 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
     <button class="onboard-close" id="onboardClose" type="button" aria-label="안내 닫기">✕</button>
     <div class="logo logo-onboard" id="onboardLogo" aria-hidden="true"><span id="onboardLogoText">필갬</span><span class="logo-dot"></span></div>
     <h2 id="onboardTitle">사진 한 장이면,<br/>필름 톤으로 바꿔드려요</h2>
-    <p class="lead" id="onboardLead">필갬은 올린 사진을 후지필름 같은 필름 카메라 색감으로 보정하는 웹 도구예요. 설치 없이 이 페이지에서 바로 써요.</p>
+    <p class="lead" id="onboardLead">필갬은 올린 사진을 필름 카메라 색감으로 보정하는 웹 도구예요. 설치 없이 이 페이지에서 바로 써요.</p>
     <ol class="onboard-steps">
       <li>
         <span class="no" aria-hidden="true">1</span>
@@ -1968,7 +1989,7 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
         <span class="no" aria-hidden="true">2</span>
         <div>
           <b id="ob2t">프리셋 고르기</b>
-          <p id="ob2p">샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지·니콘·라이카·리코 GR IV부터 VHS·게임보이 같은 개성 필터까지 <span class="presets">카메라 스타일 30종</span>(PRO 배지 9종은 미리보기로 써볼 수 있어요)과, 관광 랭킹 탑10에 한국을 더한 <span class="presets">국가별 11종</span>, 음식 사진에 맞춘 <span class="presets">음식 6종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.</p>
+          <p id="ob2p">샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지 스타일·니콘 스타일·라이카 스타일·리코 스타일부터 VHS·게임보이 스타일 같은 개성 필터까지 <span class="presets">카메라 스타일 30종</span>(PRO 배지 9종은 미리보기로 써볼 수 있어요)과, 관광 랭킹 탑10에 한국을 더한 <span class="presets">국가별 11종</span>, 음식 사진에 맞춘 <span class="presets">음식 6종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.</p>
         </div>
       </li>
       <li>
@@ -2001,19 +2022,42 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
     <p class="lead" id="proDesc">페이디드 필름부터 거친 흑백까지, 프로 프리셋 9종은 미리보기로 자유롭게 써볼 수 있어요. 저장하려면 한 번만 결제하면 돼요.</p>
     <ul class="pro-list" id="proList"></ul>
     <a class="btn btn-primary pro-pay" id="proPay" href="https://buy.stripe.com/8x228r7Yf8G97dYgSi6Zy03" target="_blank" rel="noopener noreferrer">¥500 결제하고 잠금 해제</a>
-    <p class="pro-code-hint" id="proCodeHint">결제 완료 화면에 표시되는 코드를 결제 후 바로 입력해 주세요. 코드는 2주마다 바뀌어요. 한 번 해제하면 이 기기에서는 계속 쓸 수 있어요.</p>
+    <p class="pro-code-hint" id="proCodeHint">결제가 끝나면 아래에서 결제할 때 쓴 이메일로 해제 코드를 요청해주세요. 결제 내역을 확인한 뒤 이메일로 코드를 보내드려요.</p>
     <form class="pro-code-row" id="proCodeForm">
       <input id="proCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="잠금 해제 코드" aria-label="잠금 해제 코드" />
       <button class="btn btn-ghost" id="proUnlockBtn" type="submit">해제</button>
     </form>
     <p class="pro-error" id="proError" role="alert" hidden></p>
     <div class="pro-recover">
-      <p class="pro-recover-hint" id="proRecoverHint"><b>이미 결제했는데 해제가 풀렸나요?</b> 캐시를 지우거나 기기를 바꾸면 해제가 사라져요. 결제할 때 쓴 이메일로 복구를 요청하면, 결제 내역을 확인한 뒤 현재 코드를 보내드려요.</p>
+      <p class="pro-recover-hint" id="proRecoverHint"><b>결제 후 코드 받기 · 복구</b> 결제할 때 쓴 이메일을 입력하면 코드 요청 메일이 열려요.</p>
       <form class="pro-code-row" id="proRecoverForm" novalidate>
         <input id="proEmail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="결제할 때 쓴 이메일" aria-label="결제할 때 쓴 이메일" />
-        <button class="btn btn-ghost" id="proRecoverBtn" type="submit">복구 요청</button>
+        <button class="btn btn-ghost" id="proRecoverBtn" type="submit">코드 요청</button>
       </form>
       <p class="pro-error" id="proRecoverError" role="alert" hidden></p>
+    </div>
+    <button class="legal-link pro-legal-link" id="proLegalBtn" type="button">판매자 정보 (特定商取引法)</button>
+  </div>
+</div>
+
+<div class="onboard" id="legalOverlay" hidden>
+  <div class="onboard-card" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+    <button class="onboard-close" id="legalClose" type="button" aria-label="닫기">✕</button>
+    <h2 id="legalTitle">판매자 정보</h2>
+    <div id="legalBody"></div>
+    <div class="onboard-actions">
+      <button class="btn btn-primary" id="legalOk" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="onboard" id="confirmOverlay" hidden>
+  <div class="onboard-card" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMsg">
+    <h2 id="confirmTitle">메인으로 돌아갈까요?</h2>
+    <p class="lead" id="confirmMsg"></p>
+    <div class="onboard-actions">
+      <button class="btn btn-ghost" id="confirmCancel" type="button">취소</button>
+      <button class="btn btn-primary" id="confirmOk" type="button">돌아가기</button>
     </div>
   </div>
 </div>
@@ -2046,13 +2090,13 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
 var PRESETS = [
   /* 카메라 스타일 30종 — 프로 9종(pro:true, PRO 배지·저장 잠금)은 별도 탭 없이
      무료 필터 사이에 섞어 둔다. 공개 필터와 겹치던 프로 6종(테알오렌지·소프트 글로우·
-     폴라로이드·누아르·파스텔·클린 데이)은 중복이라 뺐다. */
-  { id:"chrome", group:"후지필름", name:"클래식 크롬", desc:"차분한 다큐멘터리 톤",
+     인스턴트·누아르·파스텔·클린 데이)은 중복이라 뺐다. */
+  { id:"chrome", group:"후지 스타일", name:"후지 스타일 크롬", desc:"차분한 다큐멘터리 톤",
     sw:"linear-gradient(135deg,#3d4a42,#7d8b7a 45%,#c9c2ae 75%,#8a4a3a)",
     sat:.74, vib:.10, contrast:.30, fade:.045, whiteDrop:.065, roll:.85, crush:.08,
     temp:.015, tint:0, shadowTint:[-.20,.05,.28], shadowAmt:.055, highTint:[.28,.10,-.22], highAmt:.04,
     redBoost:-.10, greenBoost:-.20, blueBoost:-.05, glow:0, sharpen:.15, grain:22, vignette:18 },
-  { id:"negative", group:"후지필름", name:"클래식 네거티브", desc:"따뜻한 레드, 청록 그림자",
+  { id:"negative", group:"후지 스타일", name:"후지 스타일 네거티브", desc:"따뜻한 레드, 청록 그림자",
     sw:"linear-gradient(135deg,#173f3d,#2e6b5e 45%,#d8b98a 75%,#b03a26)",
     sat:.92, vib:.16, contrast:.40, fade:.030, whiteDrop:.045, roll:.6, crush:.18,
     temp:.10, tint:.01, shadowTint:[-.38,.24,.32], shadowAmt:.14, highTint:[.42,.14,-.36], highAmt:.12,
@@ -2062,7 +2106,7 @@ var PRESETS = [
     sat:.68, vib:.05, contrast:.08, fade:.160, whiteDrop:.120, roll:1, crush:0, exposure:1.03,
     temp:.06, tint:.02, shadowTint:[.10,.02,.12], shadowAmt:.08, highTint:[.30,.12,-.20], highAmt:.08,
     redBoost:-.05, greenBoost:-.08, blueBoost:-.02, glow:.20, sharpen:.05, grain:48, vignette:20 },
-  { id:"cozy", group:"후지필름", name:"코지", desc:"따뜻하고 아늑한 실내 빛",
+  { id:"cozy", group:"후지 스타일", name:"후지 스타일 코지", desc:"따뜻하고 아늑한 실내 빛",
     sw:"linear-gradient(135deg,#4a3226,#a9713f 45%,#ecd3a4 78%,#f7ecd4)",
     sat:1.0, vib:.14, contrast:.12, fade:.070, whiteDrop:.085, roll:1, crush:0,
     temp:.16, tint:.03, shadowTint:[.22,.05,-.20], shadowAmt:.06, highTint:[.36,.15,-.30], highAmt:.10,
@@ -2072,27 +2116,27 @@ var PRESETS = [
     sat:.96, vib:.10, contrast:.12, fade:.040, whiteDrop:.040, roll:.95, crush:.02, exposure:1.04,
     temp:.08, tint:.02, shadowTint:[.12,.02,-.08], shadowAmt:.04, highTint:[.34,.14,-.24], highAmt:.09,
     redBoost:.10, greenBoost:-.03, blueBoost:-.06, glow:.45, sharpen:.1, grain:10, vignette:18 },
-  { id:"nikon", group:"니콘", name:"니콘 비비드", desc:"쨍한 블루·그린, 또렷한 디테일",
+  { id:"nikon", group:"니콘 스타일", name:"니콘 스타일", desc:"쨍한 블루·그린, 또렷한 디테일",
     sw:"linear-gradient(135deg,#0b2a5b,#1463b8 45%,#2e9e5b 78%,#e8f2e4)",
     sat:1.16, vib:.26, contrast:.42, fade:.004, whiteDrop:.010, roll:.25, crush:.22,
     temp:-.03, tint:0, shadowTint:[-.10,0,.22], shadowAmt:.05, highTint:[0,0,0], highAmt:0,
     redBoost:.05, greenBoost:.16, blueBoost:.24, glow:0, sharpen:.55, grain:6, vignette:12 },
-  { id:"gameboy", group:"개성", name:"게임보이", desc:"초록 4계조와 뭉툭한 픽셀, 1989 휴대용 게임기",
+  { id:"gameboy", group:"개성", name:"게임보이 스타일", desc:"초록 4계조와 뭉툭한 픽셀, 1989 휴대용 게임기",
     sw:"linear-gradient(135deg,#0f380f,#306230 45%,#8bac0f 78%,#9bbc0f)",
     sat:.60, vib:0, contrast:.30, fade:.02, whiteDrop:.02, roll:.5, crush:.10,
     temp:0, tint:0, shadowTint:[0,0,0], shadowAmt:0, highTint:[0,0,0], highAmt:0,
     redBoost:0, greenBoost:0, blueBoost:0, glow:0, sharpen:0, grain:8, vignette:10, pixelate:.22, gameboy:true },
-  { id:"olympus", group:"올림푸스", name:"올림푸스 블루", desc:"화사한 하늘, 부드러운 피부톤",
+  { id:"olympus", group:"올림푸스 스타일", name:"올림푸스 스타일", desc:"화사한 하늘, 부드러운 피부톤",
     sw:"linear-gradient(135deg,#1b5fa8,#5db2e8 48%,#f4d9b8 80%,#f9f3e2)",
     sat:1.10, vib:.20, contrast:.22, fade:.020, whiteDrop:.030, roll:.55, crush:.05,
     temp:.07, tint:.015, shadowTint:[-.16,.05,.30], shadowAmt:.07, highTint:[.30,.12,-.24], highAmt:.05,
     redBoost:.07, greenBoost:.02, blueBoost:.30, glow:.12, sharpen:.25, grain:8, vignette:10 },
-  { id:"leica", group:"라이카", name:"라이카 M", desc:"깊은 블랙, 절제된 채도",
+  { id:"leica", group:"라이카 스타일", name:"라이카 스타일", desc:"깊은 블랙, 절제된 채도",
     sw:"linear-gradient(135deg,#0c0c0d,#33302c 45%,#8d8578 78%,#c8bfae)",
     sat:.80, vib:.06, contrast:.52, fade:.008, whiteDrop:.020, roll:.45, crush:.42,
     temp:.01, tint:0, shadowTint:[-.06,0,.12], shadowAmt:.04, highTint:[.14,.06,-.10], highAmt:.03,
     redBoost:.04, greenBoost:-.05, blueBoost:-.02, glow:0, sharpen:.65, grain:14, vignette:30 },
-  { id:"ricoh", group:"리코", name:"리코 GR IV", desc:"포지티브 필름, 진한 명암과 따뜻한 하이라이트",
+  { id:"ricoh", group:"리코 스타일", name:"리코 스타일", desc:"포지티브 필름, 진한 명암과 따뜻한 하이라이트",
     sw:"linear-gradient(135deg,#0e2422,#1e5a4a 42%,#d8a04a 76%,#b83a26)",
     sat:1.06, vib:.20, contrast:.50, fade:.012, whiteDrop:.018, roll:.38, crush:.34,
     temp:.05, tint:-.01, shadowTint:[-.28,.18,.22], shadowAmt:.11, highTint:[.38,.12,-.30], highAmt:.09,
@@ -2145,7 +2189,7 @@ var PRESETS = [
     sat:.80, vib:.06, contrast:.16, fade:.130, whiteDrop:.090, roll:.9, crush:.02, exposure:1.0,
     temp:.20, tint:.04, shadowTint:[.26,.08,-.20], shadowAmt:.10, highTint:[.50,.24,-.42], highAmt:.14,
     redBoost:.08, greenBoost:.02, blueBoost:-.16, glow:.25, sharpen:.05, grain:55, vignette:34 },
-  { id:"instant", group:"레트로 디카", name:"인스턴트", desc:"폴라로이드, 바랜 하이라이트와 흰 테두리",
+  { id:"instant", group:"레트로 디카", name:"인스턴트", desc:"인스턴트 카메라, 바랜 하이라이트와 흰 테두리",
     sw:"linear-gradient(135deg,#f4f1e8,#e8dcc4 40%,#c8a878 72%,#7a5a3a)",
     sat:.92, vib:.10, contrast:.14, fade:.10, whiteDrop:.11, roll:1, crush:0,
     temp:.10, tint:.025, shadowTint:[.20,.06,-.16], shadowAmt:.06, highTint:[.34,.14,-.28], highAmt:.10,
@@ -2170,7 +2214,7 @@ var PRESETS = [
     sat:1.02, vib:.10, contrast:.22, fade:.07, whiteDrop:.05, roll:.6, crush:.08,
     temp:.02, tint:.03, shadowTint:[-.10,-.04,.30], shadowAmt:.10, highTint:[.24,.02,-.20], highAmt:.06,
     redBoost:.12, greenBoost:-.04, blueBoost:.16, glow:.10, sharpen:0, grain:46, vignette:28, vhs:true },
-  { id:"infrared", group:"개성", name:"적외선", desc:"아에로크롬, 초록 잎이 분홍으로 물드는 적외선 필름",
+  { id:"infrared", group:"개성", name:"적외선", desc:"초록 잎이 분홍으로 물드는 적외선 필름",
     sw:"linear-gradient(135deg,#123a4a,#2e7a8a 40%,#e87aa8 76%,#f7c8dc)",
     sat:1.05, vib:.15, contrast:.25, fade:.03, whiteDrop:.03, roll:.6, crush:.10,
     temp:.02, tint:.02, shadowTint:[-.20,.10,.30], shadowAmt:.08, highTint:[.40,.05,.25], highAmt:.08,
@@ -2336,7 +2380,7 @@ var STRINGS = {
     dropBig:"사진을 끌어다 놓으세요",
     dropBigTouch:"사진 한 장, 필름 감성으로",
     dropSmallTouch:"여기를 눌러 사진을 고르면 바로 필름 톤으로 바꿔드려요.",
-    ob1pTouch:"사진을 고르거나 '사진 찍기'로 바로 찍으면 즉시 변환돼요. 여러 장도 한꺼번에 고를 수 있어요.",
+    ob1pTouch:"사진을 고르면 즉시 변환돼요. 여러 장도 한꺼번에 고를 수 있어요.",
     dropSmall:"바로 필름 톤으로 바꿔드려요. 폴더째 끌어다 놓아도 돼요.",
     pick:"사진 선택", sampleTry:"사진 없이 샘플로 체험하기", origAlt:"원본 사진", original:"원본",
     compare:"전후 비교", hold:"원본 보기", addPhoto:"사진 추가", addShort:"추가", camShort:"카메라", back:"뒤로가기", compareShort:"전후", holdShort:"원본", adjust:"조절", pickStyleHint:"스타일을 고르면 저장할 수 있어요", presetRowLabel:"필름 프리셋", tabCamera:"카메라", tabCountry:"국가별", tabFood:"음식", filterTabsLabel:"필터 그룹",
@@ -2360,15 +2404,15 @@ var STRINGS = {
     folderPick:"폴더째 가져오기", folderAdd:"폴더 추가",
     folderCap:function(n){ return "한 번에 " + n + "장까지 가져왔어요"; },
     onboardTitle:"사진 한 장이면,<br/>필름 톤으로 바꿔드려요",
-    onboardLead:"필갬은 올린 사진을 후지필름 같은 필름 카메라 색감으로 보정하는 웹 도구예요. 설치 없이 이 페이지에서 바로 써요.",
+    onboardLead:"필갬은 올린 사진을 필름 카메라 색감으로 보정하는 웹 도구예요. 설치 없이 이 페이지에서 바로 써요.",
     ob1t:"사진 올리기",
     ob1p:"사진이나 폴더를 끌어다 놓거나 클릭해서 고르면 바로 변환돼요. 복사한 이미지 붙여넣기, 여러 장 한꺼번에도 됩니다.",
     ob2t:"프리셋 고르기",
-    ob2p:"샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지·니콘·라이카·리코 GR IV부터 VHS·게임보이 같은 개성 필터까지 <span class=\"presets\">카메라 스타일 30종</span>(PRO 배지 9종은 미리보기로 써볼 수 있어요)과, 관광 랭킹 탑10에 한국을 더한 <span class=\"presets\">국가별 11종</span>, 음식 사진에 맞춘 <span class=\"presets\">음식 6종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.",
+    ob2p:"샘플 사진에 필터를 먹인 썸네일로 색감을 비교해 고르세요. 후지 스타일·니콘 스타일·라이카 스타일·리코 스타일부터 VHS·게임보이 스타일 같은 개성 필터까지 <span class=\"presets\">카메라 스타일 30종</span>(PRO 배지 9종은 미리보기로 써볼 수 있어요)과, 관광 랭킹 탑10에 한국을 더한 <span class=\"presets\">국가별 11종</span>, 음식 사진에 맞춘 <span class=\"presets\">음식 6종</span>이 있어요. 국가별은 각 나라의 기온·날씨·빛을 색감으로 옮긴 거예요. 사진을 올리면 무드에 맞는 프리셋 3종을 추천으로도 표시해줘요.",
     ob3t:"다듬고 비교하기",
     ob3p:"강도 슬라이더로 세기를 조절하고, ‘사진 세부조절’에서 그레인·밝기·비네트를 만질 수 있어요. ‘전후 비교’를 켜고 사진을 좌우로 끌면 원본과 비교할 수 있고, 끈 상태에서 사진을 누르고 있으면 원본이 보여요. 초기화 버튼으로 기본값으로 되돌립니다.",
     ob4t:"저장하기",
-    ob4p:"사진 아래 ‘저장’을 누르면 내려받아요. 여러 장이면 ‘전체 변환’으로 한 번에 ZIP으로 받고, ‘사진 세부조절’의 저장 옵션에서 최대 화소·흑백·저작권 표시를 정할 수 있어요. 원본은 그대로 두고, 사진은 서버로 올라가지 않고 이 기기 안에서만 처리됩니다.",
+    ob4p:"사진 아래 ‘저장’을 누르면 내려받아요. 여러 장이면 ‘전체 변환’으로 한 번에 ZIP으로 받고, ‘사진 세부조절’의 저장 옵션에서 최대 화소·흑백·저작권 표시를 정할 수 있어요. 원본은 그대로 두고, 사진은 서버로 올라가지 않고 이 기기 안에서만 처리됩니다. 저장한 사진에는 촬영일·위치 같은 EXIF 정보가 남지 않아요.",
     onboardSample:"샘플로 체험", onboardStart:"시작하기",
     needImage:"이미지 파일을 올려주세요",
     added:function(n, f){ return n + "장 변환했어요" + (f ? " (" + f + "장은 열 수 없었어요)" : ""); },
@@ -2403,17 +2447,17 @@ var STRINGS = {
     proTitle:"프로 프리셋 9종",
     proDesc:"페이디드 필름부터 거친 흑백까지, 프로 프리셋 9종은 미리보기로 자유롭게 써볼 수 있어요. 저장하려면 한 번만 결제하면 돼요.",
     proPay:"¥500 결제하고 잠금 해제",
-    proCodeHint:"결제 완료 화면에 표시되는 코드를 결제 후 바로 입력해 주세요. 코드는 2주마다 바뀌어요. 한 번 해제하면 이 기기에서는 계속 쓸 수 있고, 해제가 풀리면 아래에서 결제 이메일로 복구할 수 있어요.",
+    proCodeHint:"결제가 끝나면 아래에서 결제할 때 쓴 이메일로 해제 코드를 요청해주세요. 결제 내역을 확인한 뒤 이메일로 코드를 보내드려요. 코드는 2주마다 바뀌니 받은 뒤 바로 입력해 주세요. 한 번 해제하면 이 기기에서는 계속 쓸 수 있어요.",
     proCodePh:"잠금 해제 코드", proUnlock:"해제",
-    proWrong:"코드가 맞지 않아요. 다시 확인해주세요.",
+    proWrong:"코드가 맞지 않아요. 예전 코드라면 아래에서 결제 이메일로 새 코드를 요청해주세요.",
     proExpired:"기간이 지난 코드예요. 아래에서 결제 이메일로 복구를 요청해주세요.",
     proUnlocked:"프로 프리셋이 해제됐어요", proClose:"닫기",
-    proRecoverHint:"<b>이미 결제했는데 해제가 풀렸나요?</b> 캐시를 지우거나 기기를 바꾸면 해제가 사라져요. 결제할 때 쓴 이메일로 복구를 요청하면, 결제 내역을 확인한 뒤 현재 코드를 보내드려요.",
-    proEmailPh:"결제할 때 쓴 이메일", proRecoverBtn:"복구 요청",
+    proRecoverHint:"<b>결제 후 코드 받기 · 복구</b> 결제할 때 쓴 이메일을 입력하면 코드 요청 메일이 열려요. 전송해 주시면 결제 내역을 확인한 뒤 현재 코드를 보내드려요. 캐시를 지우거나 기기를 바꿔 해제가 풀린 경우도 같은 방식으로 복구할 수 있어요.",
+    proEmailPh:"결제할 때 쓴 이메일", proRecoverBtn:"코드 요청",
     proEmailWrong:"이메일 주소를 다시 확인해주세요.",
     proRecoverSent:"메일 앱에서 전송을 눌러주세요",
-    proRecoverSubject:"[필갬] 프로 프리셋 복구 요청",
-    proRecoverBody:function(email){ return "안녕하세요. 필갬 프로 프리셋을 결제했는데 해제가 풀려서 복구를 요청합니다.\n\n결제할 때 쓴 이메일: " + email + "\n\n결제 내역 확인 후 현재 해제 코드를 보내주세요."; },
+    proRecoverSubject:"[필갬] 프로 프리셋 해제 코드 요청",
+    proRecoverBody:function(email){ return "안녕하세요. 필갬 프로 프리셋을 결제했습니다. 해제 코드를 요청합니다.\n\n결제할 때 쓴 이메일: " + email + "\n\n결제 내역 확인 후 현재 해제 코드를 보내주세요."; },
     installLabel:"필갬 추가·다운로드 안내",
     installLead:"<b>설치 없이 이 페이지에서 바로 써요.</b> 앱스토어·플레이스토어용 앱은 없어요.",
     installPhoneTitle:"폰에서는 홈 화면에 추가해서 쓰기",
@@ -2427,7 +2471,18 @@ var STRINGS = {
     installWin:"윈도우용 다운로드", installWinSub:"설치 EXE",
     installWinNote:"윈도우에서 경고가 뜨면 ‘추가 정보 → 실행’을 눌러주세요.",
     installed:"홈 화면에 추가됐어요",
-    updateDownload:"새 버전이 나왔어요 — 다운로드", updateClose:"알림 닫기"
+    updateDownload:"새 버전이 나왔어요 — 다운로드", updateClose:"알림 닫기",
+    saveFail:"저장에 실패했어요. 다시 시도해주세요.",
+    backTitle:"메인으로 돌아갈까요?",
+    backMsg:function(n){ return n + "장의 사진이 사라져요. 저장하지 않은 사진은 되돌릴 수 없어요."; },
+    backConfirm:"돌아가기", backCancel:"취소",
+    thumbDelete:function(name){ return name + " 삭제"; },
+    privacyNote:"사진은 서버로 전송되지 않아요. 방문 수와 필터 선택만 GoatCounter로 익명 집계합니다.",
+    exifNote:"저장한 사진에는 촬영일·위치 같은 EXIF 정보가 남지 않아요.",
+    legalLabel:"판매자 정보 (特定商取引法)",
+    legalTitle:"판매자 정보 (特定商取引法に基づく表記)",
+    legalClose:"닫기",
+    legalBody:"<dl class=\"legal-list\"><dt>판매자</dt><dd>aftworks</dd><dt>연락처</dt><dd><a href=\"mailto:jinho@aftworks.com\">jinho@aftworks.com</a></dd><dt>주소·전화번호</dt><dd>청구가 있으면 지체 없이 공개합니다.</dd><dt>판매 가격</dt><dd>프로 프리셋 9종 잠금 해제 ¥500</dd><dt>추가 비용</dt><dd>없음 (인터넷 접속 비용은 고객 부담)</dd><dt>결제 방법·시기</dt><dd>Stripe 결제 (주문 시 결제)</dd><dt>인도 방법·시기</dt><dd>결제 후 결제 이메일로 코드 요청을 보내주시면, 결제 내역을 확인한 뒤 이메일로 해제 코드를 발송합니다.</dd><dt>환불·취소</dt><dd>디지털 코드 특성상 코드 발급 후에는 원칙적으로 환불·취소가 어렵습니다. 코드가 동작하지 않거나 중복 결제가 확인되면 이메일로 연락해 주세요. 확인 후 Stripe를 통해 환불합니다.</dd></dl>"
   },
   en: {
     title:"Pilgam", logoReload:"Pilgam, reload", reload:"Reload", save:"Save", donate:"Buy me a coffee ☕", donateShort:"Buy me a coffee ☕", donateUrl:"https://buy.stripe.com/00w4gzguL1dHgOybxY6Zy05", helpLabel:"How to use", helpTitle:"How to use", about:"About", aboutLabel:"About Pilgam", langLabel:"Language",
@@ -2435,7 +2490,7 @@ var STRINGS = {
     dropBig:"Drop your photo here",
     dropBigTouch:"One photo, a film look",
     dropSmallTouch:"Tap here to choose a photo and we will give it a film look right away.",
-    ob1pTouch:"Choose a photo or shoot one with 'Take a photo' and it is converted right away. You can pick several at once.",
+    ob1pTouch:"Choose a photo and it is converted right away. You can pick several at once.",
     dropSmall:"We will give it a film look right away. You can drop a whole folder, too.",
     pick:"Choose photo", sampleTry:"Try the sample without a photo", origAlt:"Original photo", original:"Original",
     compare:"Before / after", hold:"Original", addPhoto:"Add photo", addShort:"Add", camShort:"Camera", back:"Back", compareShort:"Compare", holdShort:"Original", adjust:"Adjust", pickStyleHint:"Pick a style to save", presetRowLabel:"Film presets", tabCamera:"Camera", tabCountry:"Countries", tabFood:"Food", filterTabsLabel:"Filter group",
@@ -2459,15 +2514,15 @@ var STRINGS = {
     folderPick:"Bring a whole folder", folderAdd:"Add folder",
     folderCap:function(n){ return "Brought in the first " + n + " photos"; },
     onboardTitle:"One photo,<br/>turned into film tones",
-    onboardLead:"Pilgam grades your photos with the colors of film cameras like Fujifilm. It runs right on this page — no install needed.",
+    onboardLead:"Pilgam grades your photos with classic film-camera colors. It runs right on this page — no install needed.",
     ob1t:"Add a photo",
     ob1p:"Drop photos or a whole folder, or click to choose, and they are converted right away. Pasting copied images also works.",
     ob2t:"Pick a preset",
-    ob2p:"Compare colors on thumbnails of a sample photo with each filter applied. There are <span class=\"presets\">30 camera styles</span> — from Fuji, Nikon, Leica, and Ricoh GR IV to character filters like VHS and Game Boy (the 9 marked PRO can be previewed freely) — plus <span class=\"presets\">11 country filters</span>, the top 10 most-visited countries and Korea, and <span class=\"presets\">6 food filters</span> tuned for dishes. The country filters each translate that country's climate and light into color. When you add a photo, three presets that fit its mood are marked as recommendations.",
+    ob2p:"Compare colors on thumbnails of a sample photo with each filter applied. There are <span class=\"presets\">30 camera styles</span> — from Fuji Style, Nikon Style, Leica Style, and Ricoh Style to character filters like VHS and Game Boy Style (the 9 marked PRO can be previewed freely) — plus <span class=\"presets\">11 country filters</span>, the top 10 most-visited countries and Korea, and <span class=\"presets\">6 food filters</span> tuned for dishes. The country filters each translate that country's climate and light into color. When you add a photo, three presets that fit its mood are marked as recommendations.",
     ob3t:"Fine-tune and compare",
     ob3p:"Use the intensity slider for strength, and ‘Fine-tune photo’ for grain, brightness, and vignette. Turn on ‘Before / after’ and drag across the photo to compare with the original. With it off, press and hold the photo to see the original. Reset to defaults anytime.",
     ob4t:"Save",
-    ob4p:"Tap ‘Save’ below the photo to download. With several photos, ‘Convert all’ saves them as one ZIP, and Save options under ‘Fine-tune photo’ set max megapixels, black & white, and a copyright mark. Originals stay untouched, and photos never leave this device — everything is processed locally.",
+    ob4p:"Tap ‘Save’ below the photo to download. With several photos, ‘Convert all’ saves them as one ZIP, and Save options under ‘Fine-tune photo’ set max megapixels, black & white, and a copyright mark. Originals stay untouched, and photos never leave this device — everything is processed locally. Saved photos don't keep EXIF data such as date or location.",
     onboardSample:"Try sample", onboardStart:"Get started",
     needImage:"Please add an image file",
     added:function(n, f){ return "Converted " + n + (n === 1 ? " photo" : " photos") + (f ? " (" + f + " could not be opened)" : ""); },
@@ -2502,17 +2557,17 @@ var STRINGS = {
     proTitle:"9 Pro presets",
     proDesc:"From Faded Film to Gritty B&W — preview all 9 Pro presets freely. One ¥500 payment unlocks saving with them, for good.",
     proPay:"Unlock for ¥500",
-    proCodeHint:"Enter the code shown after checkout right away — codes rotate every two weeks. Once unlocked, Pro stays unlocked on this device, and if it ever locks again you can recover it below with your payment email.",
+    proCodeHint:"After checkout, request your unlock code below with the email you paid with. We check the payment and email you the code. Codes rotate every two weeks, so enter it soon after it arrives. Once unlocked, Pro stays unlocked on this device.",
     proCodePh:"Unlock code", proUnlock:"Unlock",
-    proWrong:"That code doesn't match. Please check and try again.",
+    proWrong:"That code doesn't match. If it is an older code, request a new one below with your payment email.",
     proExpired:"That code has expired. Request recovery below with your payment email.",
     proUnlocked:"Pro presets unlocked", proClose:"Close",
-    proRecoverHint:"<b>Already paid, but Pro locked again?</b> Clearing your cache or switching devices removes the unlock. Request recovery with the email you paid with, and we'll check the payment and send you the current code.",
-    proEmailPh:"Email used at checkout", proRecoverBtn:"Recover",
+    proRecoverHint:"<b>Get your code / recover Pro</b> Enter the email you paid with and a request email opens. Send it, and we check the payment and reply with the current code. The same works if the unlock was lost by clearing your cache or switching devices.",
+    proEmailPh:"Email used at checkout", proRecoverBtn:"Request code",
     proEmailWrong:"Please check that email address.",
     proRecoverSent:"Tap Send in your mail app",
-    proRecoverSubject:"[Pilgam] Pro preset recovery request",
-    proRecoverBody:function(email){ return "Hi, I paid for the Pilgam Pro presets but the unlock is gone, so I'd like to recover it.\n\nEmail used at checkout: " + email + "\n\nPlease check the payment and send me the current unlock code."; },
+    proRecoverSubject:"[Pilgam] Pro preset unlock code request",
+    proRecoverBody:function(email){ return "Hi, I paid for the Pilgam Pro presets and would like my unlock code.\n\nEmail used at checkout: " + email + "\n\nPlease check the payment and send me the current unlock code."; },
     installLabel:"Add Pilgam or download the PC installer",
     installLead:"<b>No install needed — Pilgam runs right on this page.</b> There is no App Store or Google Play app.",
     installPhoneTitle:"On your phone: add it to your home screen",
@@ -2526,7 +2581,18 @@ var STRINGS = {
     installWin:"Download for Windows", installWinSub:"Installer EXE",
     installWinNote:"If Windows shows a warning, click ‘More info → Run anyway’.",
     installed:"Added to your home screen",
-    updateDownload:"A new version is available — Download", updateClose:"Dismiss"
+    updateDownload:"A new version is available — Download", updateClose:"Dismiss",
+    saveFail:"Saving failed. Please try again.",
+    backTitle:"Go back to the start?",
+    backMsg:function(n){ return (n === 1 ? "1 photo" : n + " photos") + " will be removed. Unsaved photos can't be recovered."; },
+    backConfirm:"Go back", backCancel:"Cancel",
+    thumbDelete:function(name){ return "Delete " + name; },
+    privacyNote:"Photos are never sent to a server. Only visit counts and filter choices are tallied anonymously with GoatCounter.",
+    exifNote:"Saved photos don't keep EXIF data such as date or location.",
+    legalLabel:"Seller information",
+    legalTitle:"Seller information (Act on Specified Commercial Transactions)",
+    legalClose:"Close",
+    legalBody:"<dl class=\"legal-list\"><dt>Seller</dt><dd>aftworks</dd><dt>Contact</dt><dd><a href=\"mailto:jinho@aftworks.com\">jinho@aftworks.com</a></dd><dt>Address / phone</dt><dd>Disclosed without delay upon request.</dd><dt>Price</dt><dd>Unlocking the 9 Pro presets: ¥500</dd><dt>Extra fees</dt><dd>None (internet access costs are yours)</dd><dt>Payment</dt><dd>Stripe, charged at checkout</dd><dt>Delivery</dt><dd>After payment, send a code request with your payment email; once the payment is confirmed, your unlock code is sent by email.</dd><dt>Refunds</dt><dd>As a digital code, refunds and cancellations are generally not possible after the code is issued. If the code doesn't work or you were charged twice, contact us by email and we will refund via Stripe after checking.</dd></dl>"
   },
   ja: {
     title:"Pilgam", logoReload:"Pilgam、再読み込み", reload:"再読み込み", save:"保存", donate:"コーヒー一杯で応援 ☕", donateShort:"コーヒーで応援 ☕", donateUrl:"https://donate.stripe.com/fZufZha6n4pTfKu45w6Zy02", helpLabel:"使い方を見る", helpTitle:"使い方", about:"概要", aboutLabel:"Pilgamについて", langLabel:"言語",
@@ -2534,7 +2600,7 @@ var STRINGS = {
     dropBig:"写真をここにドロップ",
     dropBigTouch:"写真一枚を、フィルムの雰囲気に",
     dropSmallTouch:"ここをタップして写真を選ぶと、すぐにフィルム調に変換します。",
-    ob1pTouch:"写真を選ぶか「写真を撮る」で撮影すると、すぐに変換されます。複数枚まとめて選べます。",
+    ob1pTouch:"写真を選ぶと、すぐに変換されます。複数枚まとめて選べます。",
     dropSmall:"すぐにフィルム調に変換します。フォルダごとのドロップもできます。",
     pick:"写真を選ぶ", sampleTry:"写真なしでサンプルを試す", origAlt:"元の写真", original:"元画像",
     compare:"前後比較", hold:"元画像を見る", addPhoto:"写真を追加", addShort:"追加", camShort:"カメラ", back:"戻る", compareShort:"前後", holdShort:"元画像", adjust:"調整", pickStyleHint:"スタイルを選ぶと保存できます", presetRowLabel:"フィルムプリセット", tabCamera:"カメラ", tabCountry:"国別", tabFood:"フード", filterTabsLabel:"フィルターグループ",
@@ -2558,15 +2624,15 @@ var STRINGS = {
     folderPick:"フォルダごと取り込む", folderAdd:"フォルダ追加",
     folderCap:function(n){ return "一度に" + n + "枚まで取り込みました"; },
     onboardTitle:"写真1枚で、<br/>フィルム調に変換",
-    onboardLead:"Pilgamは、アップした写真を富士フイルムのようなフィルムカメラの色味に補正するWebツールです。インストール不要で、このページですぐ使えます。",
+    onboardLead:"Pilgamは、アップした写真をフィルムカメラの色味に補正するWebツールです。インストール不要で、このページですぐ使えます。",
     ob1t:"写真をアップ",
     ob1p:"写真やフォルダをドラッグ＆ドロップするかクリックして選ぶと、すぐに変換されます。コピーした画像の貼り付けもOKです。",
     ob2t:"プリセットを選ぶ",
-    ob2p:"サンプル写真にフィルターを適用したサムネイルで色味を比べて選べます。富士・ニコン・ライカ・リコーGR IVからVHS・ゲームボーイのような個性派フィルターまで<span class=\"presets\">カメラスタイル30種類</span>（PROバッジの9種類は自由にプレビューできます）と、観光ランキング上位10か国に韓国を加えた<span class=\"presets\">国別11種類</span>、料理写真に合わせた<span class=\"presets\">フード6種類</span>があります。国別は各国の気温・天気・光を色味に移したものです。写真をアップすると、ムードに合う3種類をおすすめとして表示します。",
+    ob2p:"サンプル写真にフィルターを適用したサムネイルで色味を比べて選べます。フジスタイル・ニコンスタイル・ライカスタイル・リコースタイルからVHS・ゲームボーイスタイルのような個性派フィルターまで<span class=\"presets\">カメラスタイル30種類</span>（PROバッジの9種類は自由にプレビューできます）と、観光ランキング上位10か国に韓国を加えた<span class=\"presets\">国別11種類</span>、料理写真に合わせた<span class=\"presets\">フード6種類</span>があります。国別は各国の気温・天気・光を色味に移したものです。写真をアップすると、ムードに合う3種類をおすすめとして表示します。",
     ob3t:"調整と比較",
     ob3p:"強さスライダーで効き具合を、「写真の詳細調整」でグレイン・明るさ・ビネットを調整できます。「前後比較」をオンにして写真を左右にドラッグすると元画像と比較でき、オフのときは写真を長押しすると元画像が見られます。リセットで初期値に戻ります。",
     ob4t:"保存する",
-    ob4p:"写真の下の「保存」を押すとダウンロードできます。複数枚なら「すべて変換」でZIPにまとめて保存でき、「写真の詳細調整」の保存オプションで最大画素・モノクロ・著作権表示を設定できます。元の写真はそのまま、処理はこの端末の中だけで行われます。",
+    ob4p:"写真の下の「保存」を押すとダウンロードできます。複数枚なら「すべて変換」でZIPにまとめて保存でき、「写真の詳細調整」の保存オプションで最大画素・モノクロ・著作権表示を設定できます。元の写真はそのまま、処理はこの端末の中だけで行われます。保存した写真には撮影日時や位置情報などのEXIFは残りません。",
     onboardSample:"サンプルを試す", onboardStart:"はじめる",
     needImage:"画像ファイルをアップしてください",
     added:function(n, f){ return n + "枚変換しました" + (f ? "（" + f + "枚は開けませんでした）" : ""); },
@@ -2601,17 +2667,17 @@ var STRINGS = {
     proTitle:"プロプリセット9種類",
     proDesc:"フェイデッドフィルムからグリッティモノクロまで、プロプリセット9種類は自由にプレビューできます。保存するには¥500の一回払いで永久に解除できます。",
     proPay:"¥500で解除する",
-    proCodeHint:"決済完了画面に表示されるコードを、決済後すぐに入力してください。コードは2週間ごとに変わります。一度解除すればこの端末ではずっと使え、解除が外れても下から決済メールで復旧できます。",
+    proCodeHint:"決済が終わったら、下から決済時のメールアドレスで解除コードを依頼してください。決済履歴を確認のうえ、メールでコードをお送りします。コードは2週間ごとに変わるので、届いたらすぐ入力してください。一度解除すればこの端末ではずっと使えます。",
     proCodePh:"解除コード", proUnlock:"解除",
-    proWrong:"コードが一致しません。確認してもう一度お試しください。",
+    proWrong:"コードが一致しません。以前のコードの場合は、下から決済メールで新しいコードを依頼してください。",
     proExpired:"期限切れのコードです。下から決済メールで復旧を依頼してください。",
     proUnlocked:"プロプリセットを解除しました", proClose:"閉じる",
-    proRecoverHint:"<b>決済済みなのに解除が外れましたか？</b>キャッシュを消したり端末を変えたりすると解除が消えます。決済時のメールで復旧を依頼すると、決済履歴を確認して現在のコードをお送りします。",
-    proEmailPh:"決済時のメールアドレス", proRecoverBtn:"復旧を依頼",
+    proRecoverHint:"<b>決済後のコード受け取り・復旧</b>決済時のメールアドレスを入力すると、依頼メールが開きます。送信いただければ決済履歴を確認し、現在のコードをお送りします。キャッシュ削除や端末変更で解除が外れた場合も同じ方法で復旧できます。",
+    proEmailPh:"決済時のメールアドレス", proRecoverBtn:"コードを依頼",
     proEmailWrong:"メールアドレスを確認してください。",
     proRecoverSent:"メールアプリで送信を押してください",
-    proRecoverSubject:"[Pilgam] プロプリセット復旧依頼",
-    proRecoverBody:function(email){ return "Pilgamのプロプリセットを決済しましたが、解除が外れてしまったため復旧を依頼します。\n\n決済時のメールアドレス: " + email + "\n\n決済履歴を確認のうえ、現在の解除コードをお送りください。"; },
+    proRecoverSubject:"[Pilgam] プロプリセット解除コード依頼",
+    proRecoverBody:function(email){ return "Pilgamのプロプリセットを決済しました。解除コードを依頼します。\n\n決済時のメールアドレス: " + email + "\n\n決済履歴を確認のうえ、現在の解除コードをお送りください。"; },
     installLabel:"Pilgamの追加・ダウンロード案内",
     installLead:"<b>インストール不要で、このページですぐ使えます。</b>App Store・Google Play向けアプリはありません。",
     installPhoneTitle:"スマホではホーム画面に追加して使う",
@@ -2625,24 +2691,35 @@ var STRINGS = {
     installWin:"Windows版をダウンロード", installWinSub:"インストーラーEXE",
     installWinNote:"Windowsで警告が出たら「詳細情報 → 実行」を押してください。",
     installed:"ホーム画面に追加しました",
-    updateDownload:"新しいバージョンがあります — ダウンロード", updateClose:"通知を閉じる"
+    updateDownload:"新しいバージョンがあります — ダウンロード", updateClose:"通知を閉じる",
+    saveFail:"保存に失敗しました。もう一度お試しください。",
+    backTitle:"最初に戻りますか？",
+    backMsg:function(n){ return n + "枚の写真が消えます。保存していない写真は戻せません。"; },
+    backConfirm:"戻る", backCancel:"キャンセル",
+    thumbDelete:function(name){ return name + "を削除"; },
+    privacyNote:"写真がサーバーに送信されることはありません。訪問数とフィルター選択のみをGoatCounterで匿名集計します。",
+    exifNote:"保存した写真には撮影日時や位置情報などのEXIFは残りません。",
+    legalLabel:"特定商取引法に基づく表記",
+    legalTitle:"特定商取引法に基づく表記",
+    legalClose:"閉じる",
+    legalBody:"<dl class=\"legal-list\"><dt>販売業者</dt><dd>aftworks</dd><dt>連絡先</dt><dd><a href=\"mailto:jinho@aftworks.com\">jinho@aftworks.com</a></dd><dt>所在地・電話番号</dt><dd>請求があった場合、遅滞なく開示します。</dd><dt>販売価格</dt><dd>プロプリセット9種類の解除 ¥500</dd><dt>追加費用</dt><dd>なし（インターネット接続費用はお客様負担）</dd><dt>支払方法・時期</dt><dd>Stripe決済（注文時に決済）</dd><dt>引渡方法・時期</dt><dd>決済後、決済メールアドレスでコード依頼を送っていただくと、決済履歴を確認のうえメールで解除コードを送付します。</dd><dt>返品・キャンセル</dt><dd>デジタルコードの性質上、コード発行後の返金・キャンセルは原則できません。コードが使えない場合や重複決済が確認された場合はメールでご連絡ください。確認後、Stripe経由で返金します。</dd></dl>"
   }
 };
 var PRESET_I18N = {
-  chrome:  { en:{name:"Classic Chrome", group:"Fujifilm", desc:"Calm documentary tones"},
-             ja:{name:"クラシッククローム", group:"富士フイルム", desc:"落ち着いたドキュメンタリー調"} },
-  negative:{ en:{name:"Classic Negative", group:"Fujifilm", desc:"Warm reds, teal shadows"},
-             ja:{name:"クラシックネガ", group:"富士フイルム", desc:"温かいレッド、青緑の影"} },
-  cozy:    { en:{name:"Cozy", group:"Fujifilm", desc:"Warm, cozy indoor light"},
-             ja:{name:"コージー", group:"富士フイルム", desc:"温かく居心地のいい室内光"} },
-  nikon:   { en:{name:"Nikon Vivid", group:"Nikon", desc:"Punchy blues and greens, crisp detail"},
-             ja:{name:"ニコン ビビッド", group:"ニコン", desc:"鮮やかなブルーとグリーン、くっきりした描写"} },
-  olympus: { en:{name:"Olympus Blue", group:"Olympus", desc:"Bright skies, soft skin tones"},
-             ja:{name:"オリンパスブルー", group:"オリンパス", desc:"明るい空、やわらかい肌色"} },
-  leica:   { en:{name:"Leica M", group:"Leica", desc:"Deep blacks, restrained saturation"},
-             ja:{name:"ライカ M", group:"ライカ", desc:"深いブラック、抑えた彩度"} },
-  ricoh:   { en:{name:"Ricoh GR IV", group:"Ricoh", desc:"Positive Film — deep contrast, warm highlights, teal-green shadows"},
-             ja:{name:"リコー GR IV", group:"リコー", desc:"ポジフィルム、濃い明暗と温かいハイライト、青緑の影"} },
+  chrome:  { en:{name:"Fuji Style Chrome", group:"Fuji Style", desc:"Calm documentary tones"},
+             ja:{name:"フジスタイル・クローム", group:"フジスタイル", desc:"落ち着いたドキュメンタリー調"} },
+  negative:{ en:{name:"Fuji Style Negative", group:"Fuji Style", desc:"Warm reds, teal shadows"},
+             ja:{name:"フジスタイル・ネガ", group:"フジスタイル", desc:"温かいレッド、青緑の影"} },
+  cozy:    { en:{name:"Fuji Style Cozy", group:"Fuji Style", desc:"Warm, cozy indoor light"},
+             ja:{name:"フジスタイル・コージー", group:"フジスタイル", desc:"温かく居心地のいい室内光"} },
+  nikon:   { en:{name:"Nikon Style", group:"Nikon Style", desc:"Punchy blues and greens, crisp detail"},
+             ja:{name:"ニコンスタイル", group:"ニコンスタイル", desc:"鮮やかなブルーとグリーン、くっきりした描写"} },
+  olympus: { en:{name:"Olympus Style", group:"Olympus Style", desc:"Bright skies, soft skin tones"},
+             ja:{name:"オリンパススタイル", group:"オリンパススタイル", desc:"明るい空、やわらかい肌色"} },
+  leica:   { en:{name:"Leica Style", group:"Leica Style", desc:"Deep blacks, restrained saturation"},
+             ja:{name:"ライカスタイル", group:"ライカスタイル", desc:"深いブラック、抑えた彩度"} },
+  ricoh:   { en:{name:"Ricoh Style", group:"Ricoh Style", desc:"Positive Film — deep contrast, warm highlights, teal-green shadows"},
+             ja:{name:"リコースタイル", group:"リコースタイル", desc:"ポジフィルム、濃い明暗と温かいハイライト、青緑の影"} },
   mono:    { en:{name:"Monochrome", group:"Special", desc:"Black-and-white film with deep tonal range"},
              ja:{name:"モノクローム", group:"スペシャル", desc:"深い階調のモノクロフィルム"} },
   cine:    { en:{name:"Cinematic", group:"Special", desc:"Teal and orange, movie-like color"},
@@ -2651,8 +2728,8 @@ var PRESET_I18N = {
              ja:{name:"Y2Kケータイ", group:"レトロデジカメ", desc:"2000年代ケータイのローファイ、冷たい色"} },
   digi2014:{ en:{name:"2014 Digicam", group:"Retro Digicam", desc:"Warm, faded early digicam"},
              ja:{name:"2014デジカメ", group:"レトロデジカメ", desc:"温かく色あせた初期デジカメ"} },
-  instant: { en:{name:"Instant", group:"Retro Digicam", desc:"Polaroid look, faded highlights, white frame"},
-             ja:{name:"インスタント", group:"レトロデジカメ", desc:"ポラロイド風、白いフレーム"} },
+  instant: { en:{name:"Instant", group:"Retro Digicam", desc:"Instant-camera look, faded highlights, white frame"},
+             ja:{name:"インスタント", group:"レトロデジカメ", desc:"インスタントカメラ風、白いフレーム"} },
   dispo:   { en:{name:"Disposable", group:"Retro Digicam", desc:"Flash-fired disposable camera, punchy color"},
              ja:{name:"使い捨て", group:"レトロデジカメ", desc:"フラッシュの効いた使い捨てカメラ"} },
   vhs:     { en:{name:"VHS", group:"Retro Digicam", desc:"1980s camcorder, color bleed and scanlines"},
@@ -2709,10 +2786,10 @@ var PRESET_I18N = {
              ja:{name:"アンバーフィルム", group:"スペシャル", desc:"クリーム色のハイライトと茶色い影、色あせた琥珀"} },
   pasteldusk:{ en:{name:"Pastel Dusk", group:"Special", desc:"Pink-lavender skies, blue-grey shadows"},
              ja:{name:"パステル夕景", group:"スペシャル", desc:"ピンクとラベンダーの空、青灰色の影"} },
-  gameboy: { en:{name:"Game Boy", group:"Character", desc:"Four shades of green, chunky pixels — 1989 handheld"},
-             ja:{name:"ゲームボーイ", group:"個性派", desc:"緑4階調と粗いピクセル、1989年の携帯ゲーム機"} },
-  infrared:{ en:{name:"Infrared", group:"Character", desc:"Aerochrome — green leaves turn pink"},
-             ja:{name:"赤外線", group:"個性派", desc:"エアロクローム、緑の葉がピンクに染まる"} },
+  gameboy: { en:{name:"Game Boy Style", group:"Character", desc:"Four shades of green, chunky pixels — 1989 handheld"},
+             ja:{name:"ゲームボーイスタイル", group:"個性派", desc:"緑4階調と粗いピクセル、1989年の携帯ゲーム機"} },
+  infrared:{ en:{name:"Infrared", group:"Character", desc:"Infrared film — green leaves turn pink"},
+             ja:{name:"赤外線", group:"個性派", desc:"赤外線フィルム、緑の葉がピンクに染まる"} },
   halftone:{ en:{name:"Halftone", group:"Character", desc:"Newsprint dots, black & white in points"},
              ja:{name:"ハーフトーン", group:"個性派", desc:"新聞印刷の網点、点で描くモノクロ"} },
   filmstrip:{ en:{name:"Film Strip", group:"Character", desc:"Sprocket-hole film frame, just as shot"},
@@ -2923,6 +3000,19 @@ function applyLanguage(next, save){
   $("proEmail").setAttribute("aria-label", t("proEmailPh"));
   $("proRecoverBtn").textContent = t("proRecoverBtn");
   if (!$("proRecoverError").hidden) $("proRecoverError").textContent = t("proEmailWrong");
+  $("privacyNote").textContent = t("privacyNote");
+  $("saveExifNote").textContent = t("exifNote");
+  $("legalBtn").textContent = t("legalLabel");
+  $("proLegalBtn").textContent = t("legalLabel");
+  $("legalTitle").textContent = t("legalTitle");
+  $("legalBody").innerHTML = t("legalBody");
+  $("legalClose").setAttribute("aria-label", t("legalClose"));
+  $("legalOk").textContent = t("legalClose");
+  $("confirmTitle").textContent = t("backTitle");
+  $("confirmMsg").textContent = state.items.length ? t("backMsg", state.items.length) : "";
+  $("confirmOk").textContent = t("backConfirm");
+  $("confirmCancel").textContent = t("backCancel");
+  renderThumbs();
   renderProList();
   renderTabs();
   renderPresets();
@@ -3228,7 +3318,7 @@ function finish(canvas, p, opts){
     ctx.fillText(mon + " " + now.getDate() + " " + now.getFullYear(), W * .955, H * .955);
     ctx.restore();
   }
-  /* 게임보이: 초록 4계조 팔레트로 양자화 (픽셀화 뒤에 걸어 블록이 또렷하게) */
+  /* 게임보이 스타일: 초록 4계조 팔레트로 양자화 (픽셀화 뒤에 걸어 블록이 또렷하게) */
   if (p.gameboy && t > 0) try {
     var gd = ctx.getImageData(0, 0, W, H), ga = gd.data;
     var PAL = [[15,56,15],[48,98,48],[139,172,15],[155,188,15]];
@@ -3241,7 +3331,7 @@ function finish(canvas, p, opts){
     }
     ctx.putImageData(gd, 0, 0);
   } catch (e) {}
-  /* 적외선(아에로크롬): 초록이 지배적인 픽셀(잎·풀)만 분홍으로 돌리고 하늘은 청록으로 남긴다 */
+  /* 적외선: 초록이 지배적인 픽셀(잎·풀)만 분홍으로 돌리고 하늘은 청록으로 남긴다 */
   if (p.infrared && t > 0) try {
     var id2 = ctx.getImageData(0, 0, W, H), ia = id2.data;
     for (var ii = 0; ii < ia.length; ii += 4){
@@ -3293,7 +3383,7 @@ function finish(canvas, p, opts){
     ctx.fillRect(0, 0, W, bar);
     ctx.fillRect(0, H - bar, W, bar);
   }
-  /* 인스턴트·폴라로이드: 흰 테두리 (아래쪽이 넓다).
+  /* 인스턴트: 흰 테두리 (아래쪽이 넓다).
      테두리는 구조 요소라 강도와 무관하게 항상 불투명한 흰 여백이다 — 강도는
      색감만 조절한다. 강도 0이어도 테두리는 남고 사진 색만 원본이 된다.
      여백이 반투명해져 사진이 비쳐 보이거나, 0에서 갑자기 사라지면 안 된다. */
@@ -4087,6 +4177,97 @@ function goBackToMain(){
   window.scrollTo(0, 0);
   $("dropzone").focus();
 }
+/* 뒤로가기 확인: 사진이 있으면 실수로 전부 지우지 않게 한 번 묻는다 */
+var confirmCallback = null, confirmReturnFocus = null;
+function openConfirm(title, msg, confirmLabel, cb){
+  confirmCallback = cb;
+  confirmReturnFocus = document.activeElement;
+  $("confirmTitle").textContent = title;
+  $("confirmMsg").textContent = msg;
+  $("confirmOk").textContent = confirmLabel;
+  $("confirmCancel").textContent = t("backCancel");
+  $("confirmOverlay").hidden = false;
+  requestAnimationFrame(function(){
+    $("confirmOverlay").classList.add("show");
+    $("confirmCancel").focus({ preventScroll:true });
+  });
+}
+function closeConfirm(){
+  confirmCallback = null;
+  $("confirmOverlay").classList.remove("show");
+  setTimeout(function(){ $("confirmOverlay").hidden = true; }, 200);
+  if (confirmReturnFocus && confirmReturnFocus.focus) confirmReturnFocus.focus();
+}
+$("confirmCancel").addEventListener("click", closeConfirm);
+$("confirmOk").addEventListener("click", function(){
+  var cb = confirmCallback;
+  closeConfirm();
+  if (cb) cb();
+});
+$("confirmOverlay").addEventListener("click", function(e){
+  if (e.target === this) closeConfirm();
+});
+function confirmBackToMain(){
+  if (!state.items.length){ goBackToMain(); return; }
+  openConfirm(t("backTitle"), t("backMsg", state.items.length),
+    t("backConfirm"), goBackToMain);
+}
+/* 판매자 정보(特定商取引法) 오버레이 — 푸터와 프로 결제 화면에서 연다 */
+var legalReturnFocus = null;
+function openLegal(){
+  legalReturnFocus = document.activeElement;
+  $("legalOverlay").hidden = false;
+  requestAnimationFrame(function(){
+    $("legalOverlay").classList.add("show");
+    $("legalOverlay").querySelector(".onboard-card").scrollTop = 0;
+    $("legalOk").focus({ preventScroll:true });
+  });
+}
+function closeLegal(){
+  $("legalOverlay").classList.remove("show");
+  setTimeout(function(){ $("legalOverlay").hidden = true; }, 200);
+  if (legalReturnFocus && legalReturnFocus.focus) legalReturnFocus.focus();
+}
+$("legalBtn").addEventListener("click", openLegal);
+$("proLegalBtn").addEventListener("click", openLegal);
+$("legalClose").addEventListener("click", closeLegal);
+$("legalOk").addEventListener("click", closeLegal);
+$("legalOverlay").addEventListener("click", function(e){
+  if (e.target === this) closeLegal();
+});
+/* 팝업 포커스 트랩: 열린 오버레이 안에서만 Tab이 돌고, Esc는 맨 위 팝업만 닫는다 */
+document.addEventListener("keydown", function(e){
+  var ids = ["confirmOverlay", "legalOverlay", "proOverlay", "onboard"];
+  var open = null;
+  for (var i = 0; i < ids.length; i++)
+    if (!$(ids[i]).hidden){ open = $(ids[i]); break; }
+  if (!open) return;
+  if (e.key === "Escape"){
+    e.preventDefault();
+    if (open.id === "confirmOverlay") closeConfirm();
+    else if (open.id === "legalOverlay") closeLegal();
+    else if (open.id === "proOverlay") closePro();
+    else closeOnboard();
+    return;
+  }
+  if (e.key !== "Tab") return;
+  var nodes = open.querySelectorAll(
+    'a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])');
+  var focusables = [];
+  Array.prototype.forEach.call(nodes, function(el){
+    if (el.getClientRects().length) focusables.push(el);
+  });
+  if (!focusables.length){ e.preventDefault(); return; }
+  var first = focusables[0], last = focusables[focusables.length - 1];
+  if (!open.contains(document.activeElement)){
+    e.preventDefault();
+    (e.shiftKey ? last : first).focus();
+  } else if (e.shiftKey && document.activeElement === first){
+    e.preventDefault(); last.focus();
+  } else if (!e.shiftKey && document.activeElement === last){
+    e.preventDefault(); first.focus();
+  }
+});
 function renderThumbs(){
   updateBatchBtn();
   var box = $("thumbs"); box.innerHTML = "";
@@ -4094,23 +4275,41 @@ function renderThumbs(){
   document.body.classList.toggle("has-thumbs", state.items.length >= 2);
   if (state.items.length < 2) return;
   state.items.forEach(function(item, i){
+    /* 삭제(×)는 썸네일 버튼 안의 span이 아니라 별도 버튼 — 키보드 Tab으로 닿는다 */
+    var wrap = document.createElement("span");
+    wrap.className = "thumb-item";
     var b = document.createElement("button");
     b.type = "button";
     b.className = "thumb" + (i === state.current ? " active" : "");
     b.setAttribute("aria-label", item.name);
     var im = document.createElement("img"); im.src = item.url; im.alt = "";
-    var x = document.createElement("span"); x.className = "x"; x.textContent = "×";
+    b.appendChild(im);
+    b.addEventListener("click", function(){ selectItem(i); });
+    var x = document.createElement("button");
+    x.type = "button";
+    x.className = "thumb-x";
+    x.textContent = "×";
+    x.setAttribute("aria-label", t("thumbDelete", item.name));
     x.addEventListener("click", function(ev){
       ev.stopPropagation();
+      var wasCurrent = i === state.current;
       var removed = state.items.splice(i, 1)[0];
       if (removed && removed.url && removed.url.indexOf("blob:") === 0)
         URL.revokeObjectURL(removed.url);
-      if (!state.items.length) goBackToMain();
-      else selectItem(Math.min(state.current, state.items.length - 1));
+      if (!state.items.length){ goBackToMain(); return; }
+      if (wasCurrent){
+        selectItem(Math.min(i, state.items.length - 1));
+      } else {
+        /* 보던 사진은 그대로 — 앞쪽을 지웠으면 인덱스만 당긴다 */
+        if (i < state.current) state.current--;
+        renderThumbs();
+      }
+      var dels = $("thumbs").querySelectorAll(".thumb-x");
+      var next = dels[Math.min(i, dels.length - 1)];
+      if (next) next.focus({ preventScroll:true });
     });
-    b.appendChild(im); b.appendChild(x);
-    b.addEventListener("click", function(){ selectItem(i); });
-    box.appendChild(b);
+    wrap.appendChild(b); wrap.appendChild(x);
+    box.appendChild(wrap);
   });
 }
 
@@ -4396,7 +4595,10 @@ function renderPresets(){
     }
     wrap.appendChild(check);
     var nm = document.createElement("span");
-    nm.className = "nm"; nm.textContent = pName(p);
+    nm.className = "nm";
+    var nmText = document.createElement("span");
+    nmText.textContent = pName(p);
+    nm.appendChild(nmText);
     b.appendChild(wrap); b.appendChild(nm);
     b.addEventListener("click", function(){ selectPreset(p); });
     row.appendChild(b);
@@ -4489,87 +4691,30 @@ function selectPreset(p){
    코드는 고정값이 아니라 2주마다 자동으로 바뀐다: 2026-01-01(UTC)
    기준 14일 단위 구간마다 코드가 달라지고, 현재 구간 코드만 인정한다.
    유출된 코드도 구간이 끝나면 쓸 수 없게 된다.
-   코드 생성 비밀은 결제 완료 페이지(pro.html)에만 두고, 앱에는
-   구간별 코드의 SHA-256 해시(앞 32자)만 넣어 소스를 봐도 현재·미래
-   코드를 도출할 수 없게 했다. 구간 0부터 285까지(약 2036년 말) 수록.
-   캐시 삭제·기기 변경으로 해제가 날아가면, 결제 이메일로 복구 요청
-   메일을 보내 운영자가 결제 내역을 확인하고 현재 코드를 회신한다. */
+   코드는 공개 페이지 어디에도 표시하지 않는다. 결제 후 결제 이메일로
+   코드 요청을 보내면 운영자가 Stripe 결제 내역을 확인하고 현재 구간
+   코드를 이메일로 회신한다(캐시 삭제·기기 변경 복구도 같은 경로).
+   앱에는 구간별 코드의 SHA-256 해시(앞 32자)만 넣어 소스를 봐도
+   코드를 도출할 수 없게 했다. 구간 25(2026-12-17 UTC)부터 76까지
+   수록 — 그 전에 해시를 새로 발급해 교체해야 한다. */
 var PRO_KEY = "pilgam:pro:v1";
 var PRO_EPOCH = Date.UTC(2026, 0, 1);
 var PRO_PERIOD_MS = 14 * 24 * 60 * 60 * 1000;
+var PRO_CODE_FIRST_PERIOD = 25;
 var PRO_CODE_HASHES = [
-  "a6e4a8e6a3ea0a3323f817e587fff738","216b8e2f97760ce6bb4acfbd84a9da25","37b60e99dfccf98af92dff4ea6a03e62","13ecbcd2e555d831223dee002952447c",
-  "7cdcb9ece07706c01083b44ddd5d5cc6","8d6627aeb91fc33aa77f23716edc7bc8","c805632a95557b126f0d84cc08ba5881","6d6fdd920cada21cdecc1e781f9bf3de",
-  "ba5b2219ee2e485a66014e8e128eb0cb","1e1b6998f0577ba76ee2fe85b91905e1","75b35c2eda06d4bffd937ef06e03fa9c","791cd3ddd1d83ef9915068a31c6421c5",
-  "57cc207d078032a7788ab1c38e07f315","4512d2ecf1bce462df3b9eb20cda5b3b","46272f1f8a1e8f36b11986dd589f0592","6ccf45811d370fb9448ac76d87c9e62c",
-  "2b8280d9896d73c4781b7e369968e48f","a92cb923c850063ff2914d69ee57c782","473c6c48c9d2e61386cd42060f6f010d","cb0bb66f33305f8ba98c548cda8125af",
-  "e6b545afd031b42a4953beed33d53737","d9c3e71fbf802491c09312592c25cb4b","44fb350162677560ecc0874154b76183","333fe544aa2de06dac4219077bd4ffd5",
-  "321345b90fcc58481b5e777923e4d393","e5873e6892d4458134c5fd75000bb718","c84c02ca30ca3ca4958d598b229d5ee5","da16313e3afec3960cfbe09beece867f",
-  "cf98639c69220f651eeaa7e472041d8e","51313fe71e82f88a4a0c68d5f6467c7f","689b17ff16724e1ac41626bff26ebcca","a67f4583094cf0a7b27c8a33b98238d1",
-  "b1ef3eb577317508b64fa90c9a5dafa5","bfe97d370fdb75a9bbc87410efe5a978","609db3c53c52cf4c4a24851dbdc946db","ee07b3107af7ca6f7d0c5a0b21b54a7a",
-  "a998ff7ddb5e3969e2542ed974d146bf","e62f613dda8d8014f8bbe2d7b83ebfb2","6dd39d5dbeb60ff9029718857d3837e1","ce059bd8dba501f33675313afbfc72f5",
-  "d7d099eb79a3d28dcc66d4d87480930a","bab03ab1f3a99adcbb28b0943f81315a","08760c9a93beb55291338954772a7e5e","98efded7ddc03b1eb34277d9a1553577",
-  "06f6296969fbc6ee8363beb7d8d2090c","20eac2bea9c525d10a50a7b416a75356","503fa387e8c812fceaeb3ebe4044927b","11d6dea49d940f150b862c2982c4ab06",
-  "640f93e02e2f844eecec0bb4462992e2","4d8885117831f0a3a10177c589ea6813","b2bb945df0233d4d69678857d945da32","ff74fe75913eca5e39da5564367a1876",
-  "c86f28ae5fa719b6603ea2bdb13600bb","be3865fff37b6d50185072cefef84171","374c67077e47c78b9ea2206dd6980233","277dadab0e350676403825059fb3565b",
-  "2e40c0aba68b41f4ec700deadcf06ad3","04f02e5bc44dd00e62db252626e3afce","376410ce3bb59320dd345650b5999b92","74186f9b197facacaed854a10600e964",
-  "be166c29d65f768641cd8df88d5899a3","34b4e8f666ae4ba4de137fe764bf564f","2a139b67085bf35422ebcf2174942fcf","7c2728d16d7960f0220e77f4abd23892",
-  "7a007835b3a42fb4857727b5951c7b24","adda7af06f45737ee72e7fe0487b1ed1","45e8d5a3b2021a0e532c7c82b70741a8","e30c2a2ca03b7e9c7037f08b1a56435f",
-  "c03fa3f6d32f15d3a131a256c7987b75","edafa3b7e2c092bae0d4f36b72623b20","3b072854398e21e0f28478de282f4b33","b1974cba0ffba6ac95cdcf65d468294b",
-  "9afcc9336ad9addb151724232556f9fb","0a3be6f7dc30dfb3cffa1f6b26e920a4","2a1cf0d65905efaf12c6c3562e80e257","6d60c8ad164a41094e2ec21840e376da",
-  "91d37b6b922172ad41c8480693849f84","17549959eaff9e2cb69e27c70ffefba5","1eb06cd7a4a245f5ce5c109a162358f4","621f4e99129e7be4dd795cd4d1d1a5a0",
-  "8f51617efb37db044a8877fcab84044b","e194417fbc07caaf3227c3591daeb16d","e2354e21fd0c7b3dfc3b51e710d7211e","d3650a7755392429d90d87744132116e",
-  "4b633c3fd130c92efa24b1859779cc32","4fd3d6299db323bd56b8c934ea48da00","c650525b77beb5e27c8db905d28b034b","c817e9fe86e4eb6db5e194f88a1c92c1",
-  "209f1a7c73be958b42a442cbb44a9355","d9b9e619ace294c4ed88b2ff5b09e05a","f86cd5f8f98fbfe1ef5736a199232d7a","37de3f260ef27392b9897d2e895da930",
-  "083b3f323cf362bc0a1b178f2c425c9e","690aeb09918f69b67607d796eb198aa0","d8de3787d7cfed32938f5ef31c5925e0","20948946d7784079e5a4c418468dcf16",
-  "7988d129f2cf8e53f487190609e9b416","9e3cfb199bc11fabfd8f7874e9ef5f8b","8e57e54c580c55a44d3571d1bc752183","ac1edd0165781465d56ea2f0c8373d13",
-  "6a622e3d1240b8ad9c4c375e2527206f","a64363e1a51409caf6d2e6980ff07a06","a48006362e89ba09ba02cd51295a9848","802356ba3fe2b924a24d285e44ee4780",
-  "595ed3fc732f0929b685f988e04c5773","71c82fa3724d9b54f5be8a41f0a9457b","7ff3ddc61bdcd46946809511c1471ded","bfffe92ad0a0acaa2ca6fb34cb2c4371",
-  "e76e0dff13feb94a5ddea8db7acd1d3e","9be2abc9928d5fe81d2fd13db2b0bebc","ecf967da3cec76be69b402b62115690b","67dd4f356d5eaa0846deddf38570d6ad",
-  "17b5a5254c9c6cdd211cf622d1a6bd2c","df7ad15c161975d2b98f088246a157d4","ab649575f821e9cdbe7046cb10a135e5","7e3e3cfee49dbec745ee61954f9d4212",
-  "a5954146a0a21eae40ea9bf1371ef4a2","dc6790f136ebdb38e84bac1ede8312b3","54028add9b7dfeb9a34c5e5f6a203c29","a7590141bc66e7484d690f18bddc1006",
-  "79878bfdcfd2a8512dfdc5e384f72330","79fc29b1e927d3e9ea12102acaddfa4a","40e430ab2d2f75fa430a49737fac6072","f17daead86987e4de72800a3cc619a52",
-  "c4eede22ec6d719af945840a26849b59","a5063af5b7c821269e82a8d0359357bd","9c99c666cc6c6412f86a448df88c5d88","183c27bbfcce0210edd7fb87427cf1e4",
-  "86ac369c7f43fc3d6722781274d7ca91","9d0420289234e5ccbf526b5de547f563","06d5b21fe119d92042dc141e1eca74a3","6750a01f264ba75948762fb5c6972e2d",
-  "089f169c9ca448cba5c0a14a86ed02f5","ed5b30d55aed92621f436ac3bc397555","ffae5d6cb14f9fbc5950e7629ef7d870","69938d1dcc6c3d13ac546a891bc41bd2",
-  "a490c60feb0f3d6f85473de9f8dfce21","4f723d97193294cbc57dff18b1f71697","6ee1ea908dbc9e15b4153791015a19a2","d99f07107830bbb5690c364020a5dae9",
-  "2ff220adc401067423bbfb4acbc11103","3f26b074789b28249aa6266bdf4fc52f","cfe6e6f30d13240cb27a4593e486dc24","053a2bccfc2ed214a8ffae07c8aa9d0d",
-  "0659e37e7fa55d976969ea03b3e5c500","ddcfa14193f5791295c714d24d0eef62","9bc35acebc004013c420a2aca383af87","3abafe208fffb6672e85625d4daf61c2",
-  "50d10d3785f68f352350a49ef4b5ec8b","b3cb3ef73d8cb603f4c72f4f807974f2","1f09ce8280f4cc9b092ed0e4d5120b33","e8d72fa5d55be174d59fca189de2dd5d",
-  "bc15a4187c810454ac60eb4188009d80","b24996123e5d84d82c80164bbe10ece2","0da2947d8e789a6bad28401d537b9b2a","fb6a1abefc973c7ebc62c1c25dac6d8f",
-  "df805e4db374af302e4fed06a99764ad","d6916c59282a03c26f3936741e873b4c","e4b98318142e1b05b3950f731acc45ca","9aaf33d78af68be9becb2fdab2076cf0",
-  "5e3ffc228ab244497f92b7526ce8369a","90b5e7ee220a0e69001be929468ee5d4","39b6e1b41cf8046ec2321bfb29c2c32f","f9e14ab47f59d443afdee0ec1676702d",
-  "1ef2a71e1896a9722a48ffc0c2ea2633","234e1a080b81a57f209c038b5c577960","9564dceee8ab3218a1b671227064bd75","a0c0a34362f82b5a49266891170a9d5d",
-  "e338a7c9f2b6f1459ada8cb0208e5c2d","a7d873296a6ea190717b36b7986edd04","0c228d664345be7b479b2922d414d8c8","9cb9f862532ff2cdbad2c7924df0623a",
-  "d80e481dac697c2c99766bf8516f8dcf","696585b119a3583d971ea06c609042c6","6bf9d566e77a3c039ee6d6999a41346f","971718409e4e66a8be3dde3cc5eaa93b",
-  "b615151b340c61ea28b5d57ed6f89373","a01506390620545d8b1adf4bf8a13de1","28d7f817df8357a2b4d34645cb8b0c81","2bb7afe0a00a3f2fe0d4fbbea97944cb",
-  "cd79843d4be2ce8dcc6dcce6051bffd0","4db4d944d61f920faa2b80d7b8ecef7c","68fc2df71f70359b91dd7e76f063c86c","eabd3272611959326772be2480694020",
-  "1f1d3f562f1c482151c0ddbe3af31a4d","16976b948326ce05a8dfd02eb4c0b4fe","c212a8d2caf1e87d8b8ec3bf1b15d940","e27fde772344b301197b51c4212ded7b",
-  "f0559dec533bcfe8f6b3e14163ae1f25","c61a13fa146d44b0a7a6e6ca075bb03f","8d465dd8e075c3772f7f18c850b65a23","2d8131fd0698fdd53d33d4090b4793a8",
-  "7e9397ed8d72be6d877531b5aa708bcc","f00b3977b7f90cb61fe32588a0b16430","085c56115ece4110701fbd38bfebd346","71d4021c18fb61408d9b3a4cf8dda602",
-  "1e57aaa5814c323ca721478cb2380176","80f779057b855d7e786d193c30dc773f","e6125d2442279a2df91d233c978d6437","54c50326e63907f4cd3be0d6107c5c4c",
-  "b52c478da221e3589e11757f0bd4560c","7b3eb0d8f0fcf33cb837db387e30eebe","d3ccdeaea1fa2ca72bfd706bfdc11d61","0af7261d9d2681effde4a1bb358b95de",
-  "53d838b77f9c341f9281894ba10055ee","125d3be3ecdcebbf630f1820aa661ba6","e0c3bc5bbd76254136ca5275b060f623","6fc1bd0c10a34eb971687e746490a3cf",
-  "26e9b43c9b5d5e0dd980a51512ef2ec1","168a529a22c15bf60778026a6b94c8e4","ee097f8ae53c781134bb513dfd467ed3","497f6c57f0a3820278965ed7465bfea4",
-  "4239ec200cb8fa260753b2044fb16b91","136c75026951a258c10f58c53ddfdb9b","629cfe31b5b81a403ca6836b21c1aae8","e14b0be0cfcbdc79f254312817689737",
-  "a242f9346eeb9b0464fc803ba3dbf777","22beba751215642e6e56d923b654c4c8","28328a91a0dcc38386afe4a02331cea1","a4d42560308b3bd5a4504741bee35e4f",
-  "cfd67a3624ea33367f3ac8656405bf0b","f6c1a8565d153138c25db8729511bab2","d0afb9e8ebfee7e99735c974fd042bed","9a3f450ae400f4019eee0c5cf7f2d85f",
-  "6e8c7291a8e037eb1e68573c86097dce","02a7bcd805045cffd3054c6d23685c8f","fbfbb6a5601862336a47ebb8fac85378","812ab92990d9e848259fe4bef168c4c3",
-  "8a9786d137e8d7d724771b4b1e3b6f7d","07c4735e129f909524e88dfb2724b6f7","63ef7e85201bd7a51e60d3a745bb76f1","1c3bca555f02ba77ed6a2a3315f8fc82",
-  "53b21c3e935b22d885bf774318977b15","b968b58623f09147163e4b4e070521da","5567b5f359bcf917b2cd2b214b608605","d3a1ec30f678ade719bb3e24f6548937",
-  "67c36267eee1893305416c1d734324a5","3d75229e057649b07219af9889408957","e56ccf981e5948d3760e0ae8eb9afc52","3b17b54c4cb18b6553e866099528f402",
-  "e3f1a8cd7a782322c56cb398923c5ec5","42f929b0ca2b6dda5be3d1b3b261cbdc","710457de6f744cd9ddaa69ff6be298a0","5069670acf650320ef8025d51f87abf1",
-  "21765922b98095af24ce30b49f038cdb","fb850e2654588de5260268991cea79a2","63c034a5132d78d219801f822a496041","37713f1905b8afc90aa674f7c5536d30",
-  "e0d23369a31bb6f17af023affda4326e","fea8f19774dcc46a2c5d0b9ac1f96fc8","fcc878ed20dc446f7c5403c4e14b5206","9ea27e5e07dbbcc54ecbc503dcbcd278",
-  "288176c70aff0b501bafd90051aa6f60","234f985d9e2ba551f158587e3533bb18","1406c0f2181af8b731b8689bf45ce9b0","124d9cdc43a8b5a4bef4a50a270f2d60",
-  "b77df79bd430e6637aef409ca3600b0f","ce9c60edb9b40d58f51853327c9b0d11","858ceedb834df15646fc73781ed46e2d","a0838fb588872709a19a59e23268b713",
-  "cf6055c67234f1bcf516d3e292df6163","abaee61baf9bcea301b32a1904fe53a1","e994ba828aee055d4478446e4e9b6226","dea814a921a4472ddcb3ff15ebf732a2",
-  "a7e2a0bb662a0b9e5469878cf04da6dc","95a4fed3b29a7bd95643e25be923609d","36e66460a2df530ffeb0f27e7b6a596f","71b57c9c43b04665d5d336ca27b1a02c",
-  "d97eefea6ab30be9681be87e8ef73b17","bf0a7809d3c2963c011010faba24b910","0d0f66c09b5f2e83075ae7b4f57a6183","fb199ee2ea3e391367d6b62c5d319785",
-  "05b67ac2a64bf9dd3f619af13172ae38","e63de8bb98fc690b4a026421e6971025","6bf3313abdb7573b8688064eb7ecb1a2","ff0d164a5110c43207f4a9c345ac086f",
-  "1e93a47c8cddd017322226e4af10e3bf","985363ee3d689480ac9c97a9fbce4c61","8854c27dec776dc9f9652e447986252d","8ede70e895f6ff1b8b0f6b4c1e98e5d2",
-  "fc082cedd039676f3188e13ac8d6c16b","b2e1cbac836a656dd08acb79689736e3","dcf5402e706635e2aa5de855dc407e71","a64e31f5a90075760a3935ae7fb73c78",
-  "f891401dd6a504ac1bb8d63ac9d06cf6","e93d787e332fa9b75bf48fbe2cfa63b4"
+  "64916c62abb7f11d554a2763b70b34c8","ae796c8987aa1dff5d47b8b16103ca7f","b7b0cc828883e9d6de579761113f2974","26c42c19dc05629eec3140b5db4554a6",
+  "10e34558f1d4803566cb41bd256d1ebb","f37d6bee28583e6f111fcf6bb9b41083","44fb303e55b51429469d07f2bd5944df","77500c4fdf9557d262efc176212bde18",
+  "bed3a8367cc31431a3535942390c3ca6","0c4d56757b76e8b2517b5cce567fd9a2","22136ee692691c4a3163989b0efae53a","885f05131cddc341813335bb52a96396",
+  "d02f2978b080b07c9b933b23d4454e2b","28ed9cd1df76a9104aff4bd9c0efeaa9","64935bef6aa91e98fabd2f1791345491","4da22b2507e1af37b7b10821dccc2285",
+  "1da7090929c7ff354b51acc904c9c55b","1090a13cd52ca8e5a49f0c4799dc3b9b","6b8fb1698e896fb944898a3b76a640e8","a3588374ebba2abb88ba4d85915f28ba",
+  "45d6f97fd5868696f10f7cb2548ce2a6","f377eb8bb7059d4a457f1506555f21ac","000d7d7a00b35103857569114ddf90e3","2e39ca93a0e980dbc2b686feff78a073",
+  "f553c1b524c2ad9b634fbca376f41b0f","46ed9959f0d6241e15c67af87ef9e892","1793737f520bd520260ff0bf8d978d3b","586109b061af40d6720ebc45e7b4e064",
+  "2fb00287446a20ce1f85eac71d3730fe","5f7c7f55bcb0a1d7d8002d3bdaeb4de2","5b8eb94205cc3d50d56f2cdff73de5ed","faf76a52032bff6efc0ee1de008ac62e",
+  "ad066262fdc1d6138aa3cca4fa897c04","f22e0f419e4f20866915f4de80f0330b","44dc53fee9e3b584b075c8f2fa8cf680","9c69f94183cae280cd671b39e6044d9c",
+  "05de20a1ae56446151c906c3fee89559","9d4d1e6e317ae3e419c018fe2f840f57","3e4d92f91a43a08e5040fee23368fbd7","87b24dd9d775401e392a98b82aa0817c",
+  "d3cb0103106b2265763c08390c8e3b67","70787030f87595806f95674c1b653f4b","d4cbf635627b0afa005f1881b59870d0","3496432209432f155686c1bce575272b",
+  "68d9fcb8fa4b9522fcd8ad8b9548d4b2","a607b7aef4c7e0cb9bcfc68af2663de8","110277a5f9f6509b7d114991bfa690dd","481590b29e252240657dc3b11a915415",
+  "73b3073c1c8400bc9c3bf484b261777f","586da01cd6786410f80d46d69aaadc7d","94c33ecf293b40e4e7c0e13909154d55","0a380145837dbf98e7195fe129104f1c"
 ];
 var proUnlocked = false;
 try { proUnlocked = localStorage.getItem(PRO_KEY) === "1"; } catch (e) {}
@@ -4614,7 +4759,7 @@ $("proOverlay").addEventListener("click", function(e){
   if (e.target === this) closePro();
 });
 document.addEventListener("keydown", function(e){
-  if (e.key === "Escape" && !$("proOverlay").hidden) closePro();
+  if (e.key === "Escape" && !$("proOverlay").hidden && $("legalOverlay").hidden && $("confirmOverlay").hidden) closePro();
 });
 $("proCode").addEventListener("input", function(){ $("proError").hidden = true; });
 /* crypto.subtle이 없는 환경(file:// 등)에서도 코드 검증이 되도록
@@ -4683,7 +4828,7 @@ function hashCode(code){
 /* 현재 2주 구간 코드의 해시. 목록 밖 구간이면 null이라 항상 불일치. */
 function currentProCodeHash(){
   var period = Math.floor((Date.now() - PRO_EPOCH) / PRO_PERIOD_MS);
-  return PRO_CODE_HASHES[period] || null;
+  return PRO_CODE_HASHES[period - PRO_CODE_FIRST_PERIOD] || null;
 }
 $("proCodeForm").addEventListener("submit", function(e){
   e.preventDefault();
@@ -4761,7 +4906,7 @@ function downloadBlob(blob, filename){
 /* 반환값: "shared" | "downloaded" | "cancelled" */
 function saveBlob(blob, filename, mime, useShare){
   return Promise.resolve(blob).then(function(blob){
-    if (!blob) return "cancelled";
+    if (!blob) throw new Error("save-failed");
     var canShareFile = useShare && window.innerWidth < 1024 &&
       typeof navigator.share === "function" &&
       typeof navigator.canShare === "function" &&
@@ -4805,6 +4950,10 @@ function downloadOne(item, btn, useShare){
   }).then(function(result){
     if (btn){ btn.disabled = false; btn.textContent = t("save"); }
     return result;
+  }).catch(function(err){
+    /* 변환·저장이 실패해도 버튼이 "변환 중…"에 굳지 않게 되돌리고 다시 던진다 */
+    if (btn){ btn.disabled = false; btn.textContent = t("save"); }
+    throw err;
   });
 }
 
@@ -5340,7 +5489,7 @@ $("holdBtn").addEventListener("click", function(){
 
 /* 결과 화면 상단 최소 컨트롤 — 기존 버튼 동작을 그대로 쓴다.
    모바일의 뒤로가기는 메인 드롭존으로 돌아가 거기서 다시 선택·촬영하게 한다 */
-$("rtbBack").addEventListener("click", goBackToMain);
+$("rtbBack").addEventListener("click", confirmBackToMain);
 $("rtbAdd").addEventListener("click", function(){ $("addBtn").click(); });
 $("rtbCam").addEventListener("click", function(){ $("cameraBtn2").click(); });
 $("rtbCompare").addEventListener("click", function(){ $("compareBtn").click(); });
@@ -5430,6 +5579,10 @@ $("downloadBtn").addEventListener("click", function(){
     $("batchBtn").disabled = false;
     if (result === "cancelled") return;
     document.body.classList.add("has-saved"); toast(t("saved"));
+  }).catch(function(){
+    state.busy = false;
+    $("batchBtn").disabled = false;
+    toast(t("saveFail"));
   });
 });
 $("batchBtn").addEventListener("click", function(){ downloadAll(this); });
@@ -5515,7 +5668,7 @@ onboardEl.addEventListener("click", function(e){
   if (e.target === onboardEl) closeOnboard();
 });
 document.addEventListener("keydown", function(e){
-  if (e.key === "Escape" && !onboardEl.hidden) closeOnboard();
+  if (e.key === "Escape" && !onboardEl.hidden && $("legalOverlay").hidden && $("confirmOverlay").hidden) closeOnboard();
 });
 
 /* 넓은 화면에서는 입력 그룹(stage-bar)만 오른쪽 패널 맨 위로 옮기고,
