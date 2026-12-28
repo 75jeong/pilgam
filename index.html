@@ -1121,46 +1121,17 @@
   .site-credit a.donate-btn:hover{opacity:1;border-color:var(--accent);color:#fff;}
   .site-credit a.donate-btn:active{transform:scale(.97);}
   .site-credit a.donate-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-  /* ---------- 하단 설치 안내 ----------
+  /* ---------- 하단 설치 안내 (PC 설치 파일만) ----------
      메인 박스 밖, 카피라이트 위에 둔다. 일반 브라우저에서만 보이고
      설치된 앱(PWA standalone·Electron)에서는 html.installed-app로 숨긴다.
-     PC는 폰 안내 / 맥·윈도우 다운로드 두 열, 모바일은 가운데 정렬 한 열. */
+     폰·터치 기기에서는 섹션 자체를 숨긴다(아래 OS 규칙). */
   .install-section{
     margin-top:36px;padding-top:28px;
-    display:grid;grid-template-columns:1fr 1fr;gap:20px 44px;
   }
   html.installed-app .install-section{display:none;}
   /* 사진을 편집하는 동안(데스크톱 포함)에는 설치 안내를 숨겨 편집에 집중하게 한다 — 첫 화면에서만 보인다 */
   body.has-media .install-section{display:none;}
   .install-block h2{margin:0 0 14px;font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4;}
-/* 섹션 리드: 두 열 전체 폭으로 '설치 없이 바로 사용·스토어 앱 없음'을 먼저 못 박아
-   폰 바로가기와 PC 설치 파일 다운로드를 헷갈리지 않게 한다 */
-.install-lead{grid-column:1/-1;margin:0;font-size:15px;line-height:1.65;color:var(--sub);}
-.install-lead b{color:var(--ink);font-weight:800;}
-html[lang="ko"] .install-lead{word-break:keep-all;}
-.install-block-note{margin:-6px 0 14px;font-size:13.5px;line-height:1.65;color:var(--sub);}
-html[lang="ko"] .install-block-note{word-break:keep-all;}
-  .install-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;}
-  .install-steps li{display:flex;gap:12px;align-items:flex-start;}
-  .install-plat{
-    flex:none;min-width:64px;text-align:center;padding:4px 10px;border-radius:999px;
-    background:var(--chip);border:1px solid var(--chip-line);
-    font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.4;
-  }
-  .install-steps p{margin:2px 0 0;font-size:13.5px;line-height:1.65;color:var(--sub);}
-  html[lang="ko"] .install-steps p{word-break:keep-all;}
-  /* 브라우저가 설치 프롬프트를 줄 때만 나타나는 실제 설치 버튼 */
-  .install-app-btn{
-    appearance:none;border:0;cursor:pointer;margin-top:16px;
-    display:inline-flex;align-items:center;gap:8px;
-    background:var(--metal);color:var(--metal-ink);
-    padding:11px 22px;border-radius:999px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;
-    box-shadow:var(--metal-shadow);
-    transition:transform .08s,filter .15s;
-  }
-  .install-app-btn:hover{filter:brightness(1.04);}
-  .install-app-btn:active{transform:scale(.97);}
-  .install-app-btn svg{width:17px;height:17px;flex:none;}
   .install-downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;}
   .install-dl-wrap{display:flex;flex-direction:column;gap:6px;min-width:0;}
   .install-dl-note{margin:0;padding:0 4px;font-size:11.5px;line-height:1.55;color:var(--sub);opacity:.85;}
@@ -1182,16 +1153,7 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
     body.result-mode .install-section,body.camera-mode .install-section{display:none!important;}
   }
   @media (max-width:640px){
-    .install-section{grid-template-columns:1fr;gap:28px;margin-top:30px;padding-top:24px;text-align:center;}
-    .install-steps li{flex-direction:column;align-items:center;gap:7px;}
-    .install-plat{font-size:14px;padding:5px 12px;}
-    .install-steps p{font-size:14px;max-width:340px;}
-    .install-downloads{grid-template-columns:1fr;justify-items:center;}
-    .install-dl-wrap{width:min(320px,100%);}
-    .install-dl{width:100%;justify-content:center;padding:14px 12px;}
-    .install-dl-note{text-align:center;}
-    .install-dl .dl-sub{display:none;}
-    /* 설치 안내가 아래에 붙어도 첫 화면은 선택 박스가 채우고, 안내는 스크롤해서 본다 */
+    /* 첫 화면은 선택 박스가 채운다 */
     body:not(.has-media) main{min-height:calc(100dvh - 150px);}
   }
   /* 태블릿 결과 화면에서는 카피라이트 줄이 숨으므로, 저장한 뒤
@@ -1228,7 +1190,7 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
     .seg button,.lang-seg button,.btn-help,
     #toast,.cam-hint,.cam-msg p,.tag,#handle .grip,.thumb-x,
     .onboard .lead,.onboard-steps p,.onboard-steps .no,
-    .site-credit a,.site-credit .legal-link,.privacy-note,.dropzone .small,.install-block-note{font-size:14px;}
+    .site-credit a,.site-credit .legal-link,.privacy-note,.dropzone .small{font-size:14px;}
     .btn-toggle .toggle-state{font-size:14px;min-width:28px;}
     .intensity-row .lab,.more-toggle{font-size:15px;}
     .site-credit a{opacity:.72;padding:6px 0;}
@@ -1262,7 +1224,7 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
      켜고 끄는 분할형 캡슐(세그먼트)도 쓰지 않는다 — 언어는 지구본 메뉴, 파일 형식은 글자 선택. */
   .btn-ghost,.btn-toggle,.btn-input,#cameraBtn,.rec-chip,.filter-tabs,
   .tag-filter,.rtb-btn,.pro-list li,.pro-code-row input,
-  .site-credit a.donate-btn,.install-plat,#saveDonate,
+  .site-credit a.donate-btn,#saveDonate,
   .filter-dock.dock-strip .filter-tabs{border:0!important;}
   .btn-ghost:hover,.btn-toggle:hover,.rec-chip:hover{background:#262826;}
   #cameraBtn:hover{background:color-mix(in srgb,var(--accent) 26%,#151716);}
@@ -1406,12 +1368,10 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
   /* 설치 안내: 감지한 OS의 다운로드만 */
   html.os-mac #installWinWrap,html.os-win #installMacWrap{display:none;}
   html.os-mac .install-downloads,html.os-win .install-downloads{grid-template-columns:minmax(0,1fr);}
-  html.os-ios #installAndroidItem,html.os-android #installIosItem{display:none;}
-  /* 폰에서는 PC 설치 안내(맥·윈도우 다운로드)를 숨긴다 */
-  /* 모바일에서는 데스크톱 앱 안내를 숨긴다 — 기기 정보(UA)로 못 알아봐도 터치 기기·좁은 화면이면 숨긴다 */
-  html.os-ios #installDesktopBlock,html.os-android #installDesktopBlock,
-  html.touch #installDesktopBlock{display:none;}
-  @media (max-width:640px){ #installDesktopBlock{display:none;} }
+  /* 폰·터치 기기에서는 PC 설치 안내 섹션 자체를 숨긴다 — 기기 정보(UA)로 못 알아봐도 터치 기기·좁은 화면이면 숨긴다 */
+  html.os-ios .install-section,html.os-android .install-section,
+  html.touch .install-section{display:none;}
+  @media (max-width:640px){ .install-section{display:none;} }
 
   /* ---------- 모바일 결과 화면: 사진 중앙 + 카테고리 탭 + 저장·후원 버튼 줄 ----------
      사진은 스테이지 정중앙에 너비 꽉 채워 크게 보인다(layoutStage가 프레임 중앙 정렬).
@@ -1926,29 +1886,10 @@ html[lang="ko"] .install-block-note{word-break:keep-all;}
     </aside>
   </main>
 
-  <!-- 설치 안내: 일반 브라우저에서만 보인다. 설치된 앱(PWA·Electron)에서는 숨김 -->
-  <section class="install-section" id="installSection" aria-label="필갬 추가·다운로드 안내">
-    <p class="install-lead" id="installLead"><b>설치 없이 이 페이지에서 바로 써요.</b> 앱스토어·플레이스토어용 앱은 없어요.</p>
-    <div class="install-block">
-      <h2 id="installPhoneTitle">폰에서는 홈 화면에 추가해서 쓰기</h2>
-      <ul class="install-steps">
-        <li id="installIosItem">
-          <span class="install-plat" id="installIosLab">아이폰</span>
-          <p id="installIosText">다운로드할 파일은 없어요. 사파리에서 공유 버튼을 누르고 ‘홈 화면에 추가’를 선택하면 아이콘이 생겨요.</p>
-        </li>
-        <li id="installAndroidItem">
-          <span class="install-plat" id="installAndroidLab">안드로이드</span>
-          <p id="installAndroidText">다운로드할 파일은 없어요. 크롬 메뉴(⋮)에서 ‘홈 화면에 추가’를 선택하면 아이콘이 생겨요. ‘앱 설치’라고 떠도 스토어 앱이 아니라 이 페이지 바로가기가 생기는 거예요.</p>
-        </li>
-      </ul>
-      <button class="install-app-btn" id="installAppBtn" type="button" hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
-        <span id="installAppBtnLab">바로가기 추가하기</span>
-      </button>
-    </div>
+  <!-- PC 설치 파일 안내: 일반 브라우저에서만 보인다. 설치된 앱(PWA·Electron)·폰에서는 숨김 -->
+  <section class="install-section" id="installSection" aria-label="PC용 설치 파일 다운로드 안내">
     <div class="install-block" id="installDesktopBlock">
       <h2 id="installDesktopTitle">PC용 설치 파일 다운로드</h2>
-      <p class="install-block-note" id="installDesktopNote">PC 전용 파일이에요. 폰에서는 열리지 않아요.</p>
       <div class="install-downloads">
         <div class="install-dl-wrap" id="installMacWrap">
           <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.2.7/Pilgam-1.2.7-arm64.dmg" rel="noopener">
@@ -2366,7 +2307,7 @@ var IS_TOUCH = (function(){
   try { return window.matchMedia("(hover:none) and (pointer:coarse)").matches; } catch (e) { return false; }
 })();
 /* 데스크톱 설치 안내는 OS를 감지해 맞는 다운로드만 보여 준다(맥/윈도우).
-   폰·리눅스 등 그 밖의 기기는 둘 다 보여 준다. 맥 UA를 쓰는 아이패드는 터치 지점으로 걸러낸다. */
+   리눅스 등 그 밖의 PC는 둘 다 보여 준다. 맥 UA를 쓰는 아이패드는 터치 지점으로 걸러낸다. */
 var DESKTOP_OS = (function(){
   var ua = navigator.userAgent || "", plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
   if (/Win/i.test(plat) || /Windows/i.test(ua)) return "win";
@@ -2374,7 +2315,7 @@ var DESKTOP_OS = (function(){
   return "";
 })();
 if (DESKTOP_OS) document.documentElement.classList.add("os-" + DESKTOP_OS);
-/* 폰 설치 안내도 같은 방식: 아이폰·아이패드면 사파리 안내만, 안드로이드면 크롬 안내만. 그 밖에는 둘 다 */
+/* 폰·태블릿에서는 PC 설치 안내 섹션을 숨기기 위해 모바일 OS도 감지한다 */
 var MOBILE_OS = (function(){
   var ua = navigator.userAgent || "", plat = navigator.platform || "";
   if (/Android/i.test(ua)) return "android";
@@ -2469,14 +2410,8 @@ var STRINGS = {
     proRecoverSent:"메일 앱에서 전송을 눌러주세요",
     proRecoverSubject:"[필갬] 프로 프리셋 해제 코드 요청",
     proRecoverBody:function(email){ return "안녕하세요. 필갬 프로 프리셋을 결제했습니다. 해제 코드를 요청합니다.\n\n결제할 때 쓴 이메일: " + email + "\n\n결제 내역 확인 후 현재 해제 코드를 보내주세요."; },
-    installLabel:"필갬 추가·다운로드 안내",
-    installLead:"<b>설치 없이 이 페이지에서 바로 써요.</b> 앱스토어·플레이스토어용 앱은 없어요.",
-    installPhoneTitle:"폰에서는 홈 화면에 추가해서 쓰기",
-    installIosLab:"아이폰", installIos:"다운로드할 파일은 없어요. 사파리에서 공유 버튼을 누르고 ‘홈 화면에 추가’를 선택하면 아이콘이 생겨요.",
-    installAndroidLab:"안드로이드", installAndroid:"다운로드할 파일은 없어요. 크롬 메뉴(⋮)에서 ‘홈 화면에 추가’를 선택하면 아이콘이 생겨요. ‘앱 설치’라고 떠도 스토어 앱이 아니라 이 페이지 바로가기가 생기는 거예요.",
-    installApp:"바로가기 추가하기",
+    installLabel:"PC용 설치 파일 다운로드 안내",
     installDesktopTitle:"PC용 설치 파일 다운로드", installDesktopTitleMac:"맥용 설치 파일 다운로드", installDesktopTitleWin:"윈도우용 설치 파일 다운로드",
-    installDesktopNote:"PC 전용 파일이에요. 폰에서는 열리지 않아요.",
     installMac:"맥용 다운로드", installMacSub:"Apple Silicon DMG",
     installMacNote:"맥에서 처음 열 때 경고가 뜨면 시스템 설정 → 개인정보 보호 및 보안 → ‘그래도 열기’를 눌러주세요. ‘손상되었기 때문에 열 수 없습니다’가 뜨면 터미널에서 xattr -cr /Applications/Pilgam.app 을 실행한 뒤 다시 열어주세요.",
     installWin:"윈도우용 다운로드", installWinSub:"설치 EXE",
@@ -2579,14 +2514,8 @@ var STRINGS = {
     proRecoverSent:"Tap Send in your mail app",
     proRecoverSubject:"[Pilgam] Pro preset unlock code request",
     proRecoverBody:function(email){ return "Hi, I paid for the Pilgam Pro presets and would like my unlock code.\n\nEmail used at checkout: " + email + "\n\nPlease check the payment and send me the current unlock code."; },
-    installLabel:"Add Pilgam or download the PC installer",
-    installLead:"<b>No install needed — Pilgam runs right on this page.</b> There is no App Store or Google Play app.",
-    installPhoneTitle:"On your phone: add it to your home screen",
-    installIosLab:"iPhone", installIos:"There's nothing to download. In Safari, tap Share and choose ‘Add to Home Screen’ to get an icon.",
-    installAndroidLab:"Android", installAndroid:"There's nothing to download. In Chrome, open the ⋮ menu and choose ‘Add to Home screen’. Even if it says ‘Install app’, it only adds a shortcut to this page — not a store app.",
-    installApp:"Add a shortcut",
+    installLabel:"PC installer download",
     installDesktopTitle:"Download the PC installer", installDesktopTitleMac:"Download the Mac installer", installDesktopTitleWin:"Download the Windows installer",
-    installDesktopNote:"For Mac and Windows computers only — it won't open on a phone.",
     installMac:"Download for Mac", installMacSub:"Apple Silicon DMG",
     installMacNote:"If you see a warning when opening it on Mac for the first time, go to System Settings → Privacy & Security and click ‘Open Anyway’. If it says the app is damaged and can't be opened, run xattr -cr /Applications/Pilgam.app in Terminal, then open it again.",
     installWin:"Download for Windows", installWinSub:"Installer EXE",
@@ -2689,14 +2618,8 @@ var STRINGS = {
     proRecoverSent:"メールアプリで送信を押してください",
     proRecoverSubject:"[Pilgam] プロプリセット解除コード依頼",
     proRecoverBody:function(email){ return "Pilgamのプロプリセットを決済しました。解除コードを依頼します。\n\n決済時のメールアドレス: " + email + "\n\n決済履歴を確認のうえ、現在の解除コードをお送りください。"; },
-    installLabel:"Pilgamの追加・ダウンロード案内",
-    installLead:"<b>インストール不要で、このページですぐ使えます。</b>App Store・Google Play向けアプリはありません。",
-    installPhoneTitle:"スマホではホーム画面に追加して使う",
-    installIosLab:"iPhone", installIos:"ダウンロードするファイルはありません。Safariで共有ボタンをタップし、「ホーム画面に追加」を選ぶとアイコンができます。",
-    installAndroidLab:"Android", installAndroid:"ダウンロードするファイルはありません。Chromeのメニュー（⋮）から「ホーム画面に追加」を選ぶとアイコンができます。「アプリをインストール」と表示されても、ストアアプリではなくこのページのショートカットが作られるだけです。",
-    installApp:"ショートカットを追加",
+    installLabel:"PC用インストーラーのダウンロード案内",
     installDesktopTitle:"PC用インストーラーをダウンロード", installDesktopTitleMac:"Mac用インストーラーをダウンロード", installDesktopTitleWin:"Windows用インストーラーをダウンロード",
-    installDesktopNote:"Mac・Windows専用ファイルです。スマホでは開けません。",
     installMac:"Mac版をダウンロード", installMacSub:"Apple Silicon DMG",
     installMacNote:"Macで初めて開くときに警告が出たら、システム設定 → プライバシーとセキュリティ →「このまま開く」を押してください。「破損しているため開けません」と表示されたら、ターミナルで xattr -cr /Applications/Pilgam.app を実行してから開き直してください。",
     installWin:"Windows版をダウンロード", installWinSub:"インストーラーEXE",
@@ -2893,15 +2816,7 @@ function applyLanguage(next, save){
   $("saveDonate").textContent = t("donateShort");
   $("saveDonate").href = t("donateUrl");
   $("installSection").setAttribute("aria-label", t("installLabel"));
-  $("installLead").innerHTML = t("installLead");
-  $("installPhoneTitle").textContent = t("installPhoneTitle");
-  $("installIosLab").textContent = t("installIosLab");
-  $("installIosText").textContent = t("installIos");
-  $("installAndroidLab").textContent = t("installAndroidLab");
-  $("installAndroidText").textContent = t("installAndroid");
-  $("installAppBtnLab").textContent = t("installApp");
   $("installDesktopTitle").textContent = t(DESKTOP_OS === "mac" ? "installDesktopTitleMac" : DESKTOP_OS === "win" ? "installDesktopTitleWin" : "installDesktopTitle");
-  $("installDesktopNote").textContent = t("installDesktopNote");
   $("installMacLab").textContent = t("installMac");
   $("installMacSub").textContent = t("installMacSub");
   $("installMacNote").textContent = t("installMacNote");
@@ -5723,31 +5638,16 @@ if (window.ResizeObserver){
   ["dropzone", "stage", "cameraStage", "dockBar"].forEach(function(id){ filterBoxRO.observe($(id)); });
 }
 
-/* ================= PWA / 설치 안내 =================
-   하단 설치 안내는 일반 브라우저에서만 보인다. 설치된 앱(PWA standalone·
-   Electron)으로 실행 중이면 head의 감지 스크립트가 html.installed-app를
-   붙여 숨기고, 설치가 끝나면(appinstalled) 그 자리에서도 숨긴다.
-   브라우저가 설치 프롬프트를 주면 '바로가기 추가하기' 버튼을 띄운다(스토어 앱으로 오해하지 않게 '앱 설치'라고 부르지 않는다).
+/* ================= PWA =================
+   설치 안내는 PC 설치 파일만 보여 준다. 폰 홈 화면 추가는 안내하지 않되,
+   브라우저 설치 배너만 눌러 두고(beforeinstallprompt preventDefault)
+   알아서 추가한 경우 설치된 앱으로 실행되면 하단 안내를 숨긴다.
    GitHub Pages처럼 sw.js가 index.html과 같은 폴더(루트)에 있으면
    페이지 전체를 제어한다. 루트에 없으면 assets/sw.js로 폴백한다. */
-var deferredInstallPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){
   e.preventDefault();
-  if (document.documentElement.classList.contains("installed-app")) return;
-  deferredInstallPrompt = e;
-  $("installAppBtn").hidden = false;
-});
-$("installAppBtn").addEventListener("click", function(){
-  if (!deferredInstallPrompt) return;
-  var promptEvent = deferredInstallPrompt;
-  deferredInstallPrompt = null;
-  $("installAppBtn").hidden = true;
-  /* BeforeInstallPromptEvent의 설치 프롬프트 호출 (window.prompt 아님) */
-  promptEvent["prompt"]();
 });
 window.addEventListener("appinstalled", function(){
-  deferredInstallPrompt = null;
-  $("installAppBtn").hidden = true;
   document.documentElement.classList.add("installed-app");
   toast(t("installed"));
 });
