@@ -705,6 +705,20 @@
   .legal-list dd{margin:0;color:var(--sub);}
   .legal-list a{color:var(--ink);}
   .save-exif-note{margin:6px 0 0;font-size:12.5px;line-height:1.55;color:var(--sub);}
+  /* 맥 설치 안내 모달: 단계 본문이 명령 상자 폭을 넘지 않게 */
+  #macGuideOverlay .onboard-steps li>div{flex:1;min-width:0;}
+  .mac-guide-cmd{
+    /* 단계 번호 자리까지 넓혀 명령이 한 줄로 들어가게 한다 */
+    display:flex;align-items:center;gap:8px;margin:10px 0 0 -38px;
+    background:var(--chip);border:1px solid var(--line);border-radius:12px;
+    padding:8px 8px 8px 14px;
+  }
+  .mac-guide-cmd code{
+    flex:1;min-width:0;word-break:break-all;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12.5px;line-height:1.5;color:var(--ink);
+  }
+  .mac-guide-cmd .mac-guide-copy{flex:none;padding:8px 16px;font-size:13px;}
 
   @media (max-width:640px){
     .onboard{align-items:flex-end;padding:0;}
@@ -1165,6 +1179,17 @@
   .install-dl .dl-text{display:flex;flex-direction:column;gap:1px;text-align:left;}
   .install-dl .dl-lab{font-size:14.5px;font-weight:700;letter-spacing:-.01em;line-height:1.25;}
   .install-dl .dl-sub{font-size:11.5px;color:var(--sub);line-height:1.25;}
+  /* 맥 사용법 안내 링크: 맥용 다운로드 버튼 바로 아래에서 모달을 연다 */
+  .mac-guide-link{
+    appearance:none;border:0;background:none;cursor:pointer;align-self:flex-start;
+    padding:4px;font:inherit;font-size:13px;font-weight:600;color:var(--sub);
+    text-decoration:underline;text-underline-offset:3px;text-align:left;
+    transition:color .15s;
+  }
+  .mac-guide-link:hover{color:var(--ink);}
+  .mac-guide-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  /* 업데이트 카드 안 링크는 다운로드 버튼 아래 한 줄로 */
+  .mac-guide-link-update{display:block;margin-top:8px;padding:4px 2px;}
   /* 결과·카메라 화면(모바일·태블릿)에서는 카피라이트와 함께 숨긴다 */
   @media (max-width:1023px){
     body.result-mode .install-section,body.camera-mode .install-section{display:none!important;}
@@ -1913,7 +1938,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
             <span class="dl-text"><span class="dl-lab" id="installMacLab">맥용 다운로드</span><span class="dl-sub" id="installMacSub">Apple Silicon DMG</span></span>
           </a>
-          <p class="install-dl-note" id="installMacNote">맥에서 처음 열 때 경고가 뜨면 시스템 설정 → 개인정보 보호 및 보안 → ‘그래도 열기’를 눌러주세요. ‘손상되었기 때문에 열 수 없습니다’가 뜨면 터미널에서 xattr -cr /Applications/Pilgam.app 을 실행한 뒤 다시 열어주세요.</p>
+          <button class="mac-guide-link" id="macGuideLink" type="button">맥에서 사용하는 방법</button>
         </div>
         <div class="install-dl-wrap" id="installWinWrap">
           <a class="install-dl" href="https://github.com/75jeong/pilgam/releases/download/v1.2.8/Pilgam.Setup.1.2.8.exe" rel="noopener">
@@ -2031,6 +2056,44 @@
   </div>
 </div>
 
+<!-- 맥 설치 안내: 맥용 다운로드 버튼 아래 '맥에서 사용하는 방법' 링크에서 연다 -->
+<div class="onboard" id="macGuideOverlay" hidden>
+  <div class="onboard-card" role="dialog" aria-modal="true" aria-labelledby="macGuideTitle">
+    <button class="onboard-close" id="macGuideClose" type="button" aria-label="닫기">✕</button>
+    <h2 id="macGuideTitle">맥에서 사용하는 방법</h2>
+    <p class="lead" id="macGuideLead">설치 파일(DMG)을 다운로드한 뒤 아래 순서대로 진행해주세요.</p>
+    <ol class="onboard-steps">
+      <li>
+        <span class="no" aria-hidden="true">1</span>
+        <div>
+          <b id="macGuide1t">응용 프로그램 폴더로 옮기기</b>
+          <p id="macGuide1p">다운로드한 DMG 파일을 열고, Pilgam 아이콘을 응용 프로그램(Applications) 폴더로 드래그하세요.</p>
+        </div>
+      </li>
+      <li>
+        <span class="no" aria-hidden="true">2</span>
+        <div>
+          <b id="macGuide2t">‘손상되었기 때문에 열 수 없습니다’가 뜨면</b>
+          <p id="macGuide2p">앱 서명이 없어 맥이 실행을 막는 거예요. 터미널 앱을 열고(Spotlight에서 ‘터미널’ 검색) 아래 명령을 붙여넣어 실행하세요.</p>
+          <div class="mac-guide-cmd">
+            <code id="macGuideCmd">xattr -cr /Applications/Pilgam.app</code>
+            <button class="btn btn-ghost mac-guide-copy" id="macGuideCopy" type="button">복사</button>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="no" aria-hidden="true">3</span>
+        <div>
+          <b id="macGuide3t">실행하기</b>
+          <p id="macGuide3p">응용 프로그램 폴더에서 Pilgam을 실행하세요. 새 버전으로 업데이트할 때도 같은 순서로 하면 돼요.</p>
+        </div>
+      </li>
+    </ol>
+    <div class="onboard-actions">
+      <button class="btn btn-primary" id="macGuideOk" type="button">닫기</button>
+    </div>
+  </div>
+</div>
 
 <div class="update-bar" id="updateBar" role="status" hidden>
   <p class="update-title" id="updateText">새 버전이 나왔어요</p>
@@ -2040,6 +2103,7 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
     <span id="updateBtnText">설치 파일 다운로드</span>
   </a>
+  <button class="mac-guide-link mac-guide-link-update" id="macGuideLinkUpdate" type="button" hidden>맥에서 사용하는 방법</button>
   <button class="update-close" id="updateClose" type="button" aria-label="알림 닫기">✕</button>
 </div>
 
@@ -2433,7 +2497,15 @@ var STRINGS = {
     installLabel:"PC용 설치 파일 다운로드 안내",
     installDesktopTitle:"PC용 설치 파일 다운로드", installDesktopTitleMac:"맥용 설치 파일 다운로드", installDesktopTitleWin:"윈도우용 설치 파일 다운로드",
     installMac:"맥용 다운로드", installMacSub:"Apple Silicon DMG",
-    installMacNote:"맥에서 처음 열 때 경고가 뜨면 시스템 설정 → 개인정보 보호 및 보안 → ‘그래도 열기’를 눌러주세요. ‘손상되었기 때문에 열 수 없습니다’가 뜨면 터미널에서 xattr -cr /Applications/Pilgam.app 을 실행한 뒤 다시 열어주세요.",
+    macGuideLink:"맥에서 사용하는 방법", macGuideTitle:"맥에서 사용하는 방법",
+    macGuideLead:"설치 파일(DMG)을 다운로드한 뒤 아래 순서대로 진행해주세요.",
+    macGuide1t:"응용 프로그램 폴더로 옮기기",
+    macGuide1p:"다운로드한 DMG 파일을 열고, Pilgam 아이콘을 응용 프로그램(Applications) 폴더로 드래그하세요.",
+    macGuide2t:"‘손상되었기 때문에 열 수 없습니다’가 뜨면",
+    macGuide2p:"앱 서명이 없어 맥이 실행을 막는 거예요. 터미널 앱을 열고(Spotlight에서 ‘터미널’ 검색) 아래 명령을 붙여넣어 실행하세요.",
+    macGuide3t:"실행하기",
+    macGuide3p:"응용 프로그램 폴더에서 Pilgam을 실행하세요. 새 버전으로 업데이트할 때도 같은 순서로 하면 돼요.",
+    macGuideCopy:"복사", macGuideCopied:"복사됨",
     installWin:"윈도우용 다운로드", installWinSub:"설치 EXE",
     installWinNote:"윈도우에서 경고가 뜨면 ‘추가 정보 → 실행’을 눌러주세요.",
     installed:"홈 화면에 추가됐어요",
@@ -2537,7 +2609,15 @@ var STRINGS = {
     installLabel:"PC installer download",
     installDesktopTitle:"Download the PC installer", installDesktopTitleMac:"Download the Mac installer", installDesktopTitleWin:"Download the Windows installer",
     installMac:"Download for Mac", installMacSub:"Apple Silicon DMG",
-    installMacNote:"If you see a warning when opening it on Mac for the first time, go to System Settings → Privacy & Security and click ‘Open Anyway’. If it says the app is damaged and can't be opened, run xattr -cr /Applications/Pilgam.app in Terminal, then open it again.",
+    macGuideLink:"How to use on Mac", macGuideTitle:"How to use on Mac",
+    macGuideLead:"After downloading the installer (DMG), follow these steps.",
+    macGuide1t:"Move it to Applications",
+    macGuide1p:"Open the downloaded DMG file and drag the Pilgam icon into the Applications folder.",
+    macGuide2t:"If it says the app is damaged and can't be opened",
+    macGuide2p:"Mac blocks the app because it isn't signed. Open Terminal (search for ‘Terminal’ in Spotlight), paste the command below, and press Return.",
+    macGuide3t:"Open Pilgam",
+    macGuide3p:"Launch Pilgam from the Applications folder. Updating to a new version works the same way.",
+    macGuideCopy:"Copy", macGuideCopied:"Copied",
     installWin:"Download for Windows", installWinSub:"Installer EXE",
     installWinNote:"If Windows shows a warning, click ‘More info → Run anyway’.",
     installed:"Added to your home screen",
@@ -2641,7 +2721,15 @@ var STRINGS = {
     installLabel:"PC用インストーラーのダウンロード案内",
     installDesktopTitle:"PC用インストーラーをダウンロード", installDesktopTitleMac:"Mac用インストーラーをダウンロード", installDesktopTitleWin:"Windows用インストーラーをダウンロード",
     installMac:"Mac版をダウンロード", installMacSub:"Apple Silicon DMG",
-    installMacNote:"Macで初めて開くときに警告が出たら、システム設定 → プライバシーとセキュリティ →「このまま開く」を押してください。「破損しているため開けません」と表示されたら、ターミナルで xattr -cr /Applications/Pilgam.app を実行してから開き直してください。",
+    macGuideLink:"Macでの使い方", macGuideTitle:"Macでの使い方",
+    macGuideLead:"インストーラー（DMG）をダウンロードしたら、以下の手順で進めてください。",
+    macGuide1t:"アプリケーションフォルダへ移動",
+    macGuide1p:"ダウンロードしたDMGファイルを開き、Pilgamアイコンをアプリケーションフォルダへドラッグしてください。",
+    macGuide2t:"「破損しているため開けません」と表示されたら",
+    macGuide2p:"アプリに署名がないため、Macが起動をブロックしています。ターミナルアプリを開き（Spotlightで「ターミナル」を検索）、以下のコマンドを貼り付けて実行してください。",
+    macGuide3t:"起動する",
+    macGuide3p:"アプリケーションフォルダからPilgamを起動してください。新しいバージョンへの更新も同じ手順です。",
+    macGuideCopy:"コピー", macGuideCopied:"コピーしました",
     installWin:"Windows版をダウンロード", installWinSub:"インストーラーEXE",
     installWinNote:"Windowsで警告が出たら「詳細情報 → 実行」を押してください。",
     installed:"ホーム画面に追加しました",
@@ -2839,7 +2927,19 @@ function applyLanguage(next, save){
   $("installDesktopTitle").textContent = t(DESKTOP_OS === "mac" ? "installDesktopTitleMac" : DESKTOP_OS === "win" ? "installDesktopTitleWin" : "installDesktopTitle");
   $("installMacLab").textContent = t("installMac");
   $("installMacSub").textContent = t("installMacSub");
-  $("installMacNote").textContent = t("installMacNote");
+  $("macGuideLink").textContent = t("macGuideLink");
+  $("macGuideLinkUpdate").textContent = t("macGuideLink");
+  $("macGuideTitle").textContent = t("macGuideTitle");
+  $("macGuideLead").textContent = t("macGuideLead");
+  $("macGuide1t").textContent = t("macGuide1t");
+  $("macGuide1p").textContent = t("macGuide1p");
+  $("macGuide2t").textContent = t("macGuide2t");
+  $("macGuide2p").textContent = t("macGuide2p");
+  $("macGuide3t").textContent = t("macGuide3t");
+  $("macGuide3p").textContent = t("macGuide3p");
+  $("macGuideCopy").textContent = t("macGuideCopy");
+  $("macGuideOk").textContent = t("legalClose");
+  $("macGuideClose").setAttribute("aria-label", t("legalClose"));
   $("installWinLab").textContent = t("installWin");
   $("installWinSub").textContent = t("installWinSub");
   $("installWinNote").textContent = t("installWinNote");
@@ -4181,9 +4281,64 @@ $("legalOk").addEventListener("click", closeLegal);
 $("legalOverlay").addEventListener("click", function(e){
   if (e.target === this) closeLegal();
 });
+/* 맥 설치 안내 모달 — 맥용 다운로드 버튼 아래 링크와, 맥 앱 업데이트 카드의
+   다운로드 버튼 아래 링크에서 연다. 다운로드 자체는 링크가 아니라 기존 버튼이 한다 */
+var macGuideReturnFocus = null, macGuideCopyTimer = null;
+function openMacGuide(){
+  macGuideReturnFocus = document.activeElement;
+  $("macGuideCopy").textContent = t("macGuideCopy");
+  $("macGuideOverlay").hidden = false;
+  requestAnimationFrame(function(){
+    $("macGuideOverlay").classList.add("show");
+    $("macGuideOverlay").querySelector(".onboard-card").scrollTop = 0;
+    $("macGuideOk").focus({ preventScroll:true });
+  });
+}
+function closeMacGuide(){
+  $("macGuideOverlay").classList.remove("show");
+  setTimeout(function(){ $("macGuideOverlay").hidden = true; }, 200);
+  if (macGuideReturnFocus && macGuideReturnFocus.focus) macGuideReturnFocus.focus();
+}
+$("macGuideLink").addEventListener("click", openMacGuide);
+$("macGuideLinkUpdate").addEventListener("click", openMacGuide);
+$("macGuideClose").addEventListener("click", closeMacGuide);
+$("macGuideOk").addEventListener("click", closeMacGuide);
+$("macGuideOverlay").addEventListener("click", function(e){
+  if (e.target === this) closeMacGuide();
+});
+/* 터미널 명령 복사: 클립보드 API가 막힌 환경에서는 임시 textarea로 복사하고,
+   그것도 안 되면 명령 텍스트를 선택해 직접 복사할 수 있게 한다 */
+$("macGuideCopy").addEventListener("click", function(){
+  var cmd = $("macGuideCmd").textContent.trim(), btn = this;
+  function done(){
+    btn.textContent = t("macGuideCopied");
+    clearTimeout(macGuideCopyTimer);
+    macGuideCopyTimer = setTimeout(function(){ btn.textContent = t("macGuideCopy"); }, 2000);
+  }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = cmd; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    if (ok) done();
+    else {
+      var range = document.createRange();
+      range.selectNodeContents($("macGuideCmd"));
+      var sel = window.getSelection();
+      sel.removeAllRanges(); sel.addRange(range);
+    }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(cmd).then(done, fallback);
+  else fallback();
+});
 /* 팝업 포커스 트랩: 열린 오버레이 안에서만 Tab이 돌고, Esc는 맨 위 팝업만 닫는다 */
 document.addEventListener("keydown", function(e){
-  var ids = ["confirmOverlay", "legalOverlay", "proOverlay", "onboard"];
+  var ids = ["confirmOverlay", "legalOverlay", "proOverlay", "macGuideOverlay", "onboard"];
   var open = null;
   for (var i = 0; i < ids.length; i++)
     if (!$(ids[i]).hidden){ open = $(ids[i]); break; }
@@ -4193,6 +4348,7 @@ document.addEventListener("keydown", function(e){
     if (open.id === "confirmOverlay") closeConfirm();
     else if (open.id === "legalOverlay") closeLegal();
     else if (open.id === "proOverlay") closePro();
+    else if (open.id === "macGuideOverlay") closeMacGuide();
     else closeOnboard();
     return;
   }
@@ -5759,6 +5915,7 @@ function updateNotesText(notes){
    있어(초기 언어 감지) pendingUpdate가 아직 없으면 버튼·라벨만 맞춘다 */
 function renderUpdateBar(){
   $("updateBtnText").textContent = t("updateDownload");
+  $("macGuideLinkUpdate").hidden = updateOs() !== "mac";
   $("updateFileLabel").textContent = t("updateFile");
   var info = (typeof pendingUpdate !== "undefined" && pendingUpdate) ? pendingUpdate : null;
   if (!info) return;
