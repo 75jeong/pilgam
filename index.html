@@ -556,32 +556,49 @@
     box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:90vw;text-align:center;
   }
   #toast.show{opacity:1;transform:translate(-50%,0);}
-  /* 버전 업데이트 알림: 레이아웃을 밀지 않게 상단에 떠 있는 작은 알약 바.
-     Electron 데스크톱 앱에서만 뜨고, 본문은 다운로드 페이지 링크, 오른쪽 ✕로 닫는다.
+  /* 버전 업데이트 알림: 레이아웃을 밀지 않게 상단에 떠 있는 카드.
+     Electron 데스크톱 앱에서만 뜨고, 새 버전 번호·업데이트 내용·받을 파일명을
+     함께 보여 준 뒤 설치 파일을 바로 다운로드한다. 오른쪽 위 ✕로 닫는다.
      PWA·일반 브라우저는 자동으로 최신본이 적용되므로 알림 자체를 띄우지 않는다. */
   .update-bar{
     position:fixed;left:50%;z-index:55;
     top:calc(12px + env(safe-area-inset-top,0px));
     transform:translate(-50%,-16px);opacity:0;pointer-events:none;
     transition:opacity .25s ease,transform .25s ease;
-    display:flex;align-items:center;gap:2px;
-    max-width:calc(100vw - 24px);padding:5px 5px 5px 16px;
-    background:rgba(18,20,19,.92);
+    width:min(540px,calc(100vw - 24px));padding:16px 46px 16px 18px;
+    background:rgba(18,20,19,.94);
     -webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);
     border:1px solid color-mix(in srgb,var(--accent) 38%,var(--chip-line));
-    border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);
+    border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);
   }
   .update-bar.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
-  .update-main{
-    appearance:none;border:0;background:transparent;cursor:pointer;
-    display:inline-flex;align-items:center;gap:8px;min-width:0;
-    color:var(--ink);font-size:13.5px;font-weight:700;letter-spacing:-.01em;
-    padding:8px 4px;text-align:left;text-decoration:none;
+  .update-title{margin:0;font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--ink);}
+  .update-notes{
+    margin:8px 0 0;font-size:13px;line-height:1.6;color:var(--sub);
+    white-space:pre-line;word-break:keep-all;
   }
-  .update-main svg{width:15px;height:15px;flex:none;color:var(--accent-on-dark);}
-  .update-main:hover{color:#fff;}
+  .update-file{
+    margin:10px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;
+    font-size:12.5px;color:var(--sub);
+  }
+  .update-file code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;
+    color:var(--ink);background:rgba(255,255,255,.07);
+    border:1px solid var(--chip-line);border-radius:8px;padding:3px 8px;
+    word-break:break-all;
+  }
+  .update-main{
+    appearance:none;border:0;cursor:pointer;margin-top:14px;
+    display:inline-flex;align-items:center;gap:8px;min-width:0;
+    background:var(--metal);color:var(--metal-ink);box-shadow:var(--metal-shadow);
+    border-radius:999px;padding:10px 18px;
+    font-size:13.5px;font-weight:800;letter-spacing:-.01em;text-decoration:none;
+  }
+  .update-main svg{width:15px;height:15px;flex:none;}
+  .update-main:hover{filter:brightness(1.04);}
   .update-close{
-    appearance:none;border:0;background:transparent;color:var(--sub);cursor:pointer;flex:none;
+    position:absolute;top:8px;right:8px;
+    appearance:none;border:0;background:transparent;color:var(--sub);cursor:pointer;
     width:32px;height:32px;border-radius:50%;font-size:14px;line-height:1;padding:0;
     display:flex;align-items:center;justify-content:center;
   }
@@ -2016,9 +2033,12 @@
 
 
 <div class="update-bar" id="updateBar" role="status" hidden>
+  <p class="update-title" id="updateText">새 버전이 나왔어요</p>
+  <p class="update-notes" id="updateNotes" hidden></p>
+  <p class="update-file" id="updateFileRow" hidden><span id="updateFileLabel">받을 파일</span><code id="updateFileName"></code></p>
   <a class="update-main" id="updateBtn" href="https://github.com/75jeong/pilgam/releases/latest" target="_blank" rel="noopener noreferrer">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
-    <span id="updateText">새 버전이 나왔어요 — 다운로드</span>
+    <span id="updateBtnText">설치 파일 다운로드</span>
   </a>
   <button class="update-close" id="updateClose" type="button" aria-label="알림 닫기">✕</button>
 </div>
@@ -2417,7 +2437,7 @@ var STRINGS = {
     installWin:"윈도우용 다운로드", installWinSub:"설치 EXE",
     installWinNote:"윈도우에서 경고가 뜨면 ‘추가 정보 → 실행’을 눌러주세요.",
     installed:"홈 화면에 추가됐어요",
-    updateDownload:"새 버전이 나왔어요 — 다운로드", updateClose:"알림 닫기",
+    updateTitle:function(v){ return "새 버전 " + v + "이 나왔어요"; }, updateDownload:"설치 파일 다운로드", updateFile:"받을 파일", updateClose:"알림 닫기",
     saveFail:"저장에 실패했어요. 다시 시도해주세요.",
     backTitle:"메인으로 돌아갈까요?",
     backMsg:function(n){ return n + "장의 사진이 사라져요. 저장하지 않은 사진은 되돌릴 수 없어요."; },
@@ -2521,7 +2541,7 @@ var STRINGS = {
     installWin:"Download for Windows", installWinSub:"Installer EXE",
     installWinNote:"If Windows shows a warning, click ‘More info → Run anyway’.",
     installed:"Added to your home screen",
-    updateDownload:"A new version is available — Download", updateClose:"Dismiss",
+    updateTitle:function(v){ return "Version " + v + " is available"; }, updateDownload:"Download installer", updateFile:"File to download", updateClose:"Dismiss",
     saveFail:"Saving failed. Please try again.",
     backTitle:"Go back to the start?",
     backMsg:function(n){ return (n === 1 ? "1 photo" : n + " photos") + " will be removed. Unsaved photos can't be recovered."; },
@@ -2625,7 +2645,7 @@ var STRINGS = {
     installWin:"Windows版をダウンロード", installWinSub:"インストーラーEXE",
     installWinNote:"Windowsで警告が出たら「詳細情報 → 実行」を押してください。",
     installed:"ホーム画面に追加しました",
-    updateDownload:"新しいバージョンがあります — ダウンロード", updateClose:"通知を閉じる",
+    updateTitle:function(v){ return "新しいバージョン " + v + " があります"; }, updateDownload:"インストーラーをダウンロード", updateFile:"ダウンロードするファイル", updateClose:"通知を閉じる",
     saveFail:"保存に失敗しました。もう一度お試しください。",
     backTitle:"最初に戻りますか？",
     backMsg:function(n){ return n + "枚の写真が消えます。保存していない写真は戻せません。"; },
@@ -2804,7 +2824,7 @@ function applyLanguage(next, save){
     b.classList.toggle("on", on);
     b.setAttribute("aria-pressed", on ? "true" : "false");
   });
-  $("updateText").textContent = t("updateDownload");
+  renderUpdateBar();
   $("updateClose").setAttribute("aria-label", t("updateClose"));
   $("helpBtn").textContent = t("about");
   $("helpBtn").setAttribute("aria-label", t("aboutLabel"));
@@ -5680,10 +5700,12 @@ if ("serviceWorker" in navigator
 /* ================= 버전 업데이트 알림 =================
    Electron 데스크톱 앱에서만 표시한다. PWA 설치본·일반 브라우저는
    자동으로 최신본이 적용되므로 알림 바를 아예 띄우지 않는다.
-   배포본(version.json)의 버전이 현재보다 높을 때만 상단 알림 바를 띄우고
-   (같거나 낮으면 숨긴 채로 둔다), 본문 링크는 GitHub 페이지가 아니라
-   OS에 맞는 최신 설치 파일을 바로 다운로드한다.
-   version.json 형식: { "version": "1.2.0" } — fetch 실패·형식 오류는 조용히 무시한다. */
+   배포본(version.json)의 버전이 현재보다 높을 때만 상단 알림 카드를 띄우고
+   (같거나 낮으면 숨긴 채로 둔다). 카드에는 새 버전 번호, 업데이트 내용,
+   받을 파일명을 함께 보여 주고, 다운로드 버튼은 GitHub 페이지가 아니라
+   OS에 맞는 설치 파일을 바로 받는다.
+   version.json 형식: { "version": "1.2.0", "notes": { "ko": "…", "en": "…", "ja": "…" } }
+   notes는 문자열 하나만 줘도 된다 — fetch 실패·형식 오류는 조용히 무시한다. */
 var APP_VERSION = "1.2.7";
 function normalizeVersion(v){
   return String(v == null ? "" : v).trim().replace(/^v/i, "");
@@ -5701,11 +5723,53 @@ function isNewerVersion(latest, current){
   }
   return false;
 }
+var pendingUpdate = null; /* { version, notes } — 언어 전환 시 카드 다시 그리기에 쓴다 */
+/* DESKTOP_OS 판정이 실패해도(터치 포인트 등) Electron 앱이면 플랫폼을 다시
+   판정한다 — 그래야 다운로드가 GitHub 페이지가 아니라 설치 파일 직접 링크가 된다 */
+function updateOs(){
+  if (DESKTOP_OS) return DESKTOP_OS;
+  if (!isElectronApp()) return "";
+  try {
+    if (window.process && window.process.platform === "darwin") return "mac";
+    if (window.process && window.process.platform === "win32") return "win";
+  } catch (e) {}
+  var ua = navigator.userAgent || "",
+      plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+  if (/Win/i.test(plat) || /Windows/i.test(ua)) return "win";
+  if (/Mac/i.test(plat) || /Macintosh|Mac OS X/i.test(ua)) return "mac";
+  return "";
+}
+function installerFileName(version){
+  var os = updateOs();
+  if (os === "win") return "Pilgam.Setup." + version + ".exe";
+  if (os === "mac") return "Pilgam-" + version + "-arm64.dmg";
+  return "";
+}
 function installerUrl(version){
-  var base = "https://github.com/75jeong/pilgam/releases/download/v" + version + "/";
-  if (DESKTOP_OS === "win") return base + "Pilgam.Setup." + version + ".exe";
-  if (DESKTOP_OS === "mac") return base + "Pilgam-" + version + "-arm64.dmg";
+  var file = installerFileName(version);
+  if (file) return "https://github.com/75jeong/pilgam/releases/download/v" + version + "/" + file;
   return "https://github.com/75jeong/pilgam/releases/latest";
+}
+function updateNotesText(notes){
+  if (!notes) return "";
+  if (typeof notes === "string") return notes;
+  return notes[lang] || notes.ko || notes.en || notes.ja || "";
+}
+/* 카드 내용을 현재 언어로 그린다. applyLanguage가 이 섹션보다 먼저 실행될 수
+   있어(초기 언어 감지) pendingUpdate가 아직 없으면 버튼·라벨만 맞춘다 */
+function renderUpdateBar(){
+  $("updateBtnText").textContent = t("updateDownload");
+  $("updateFileLabel").textContent = t("updateFile");
+  var info = (typeof pendingUpdate !== "undefined" && pendingUpdate) ? pendingUpdate : null;
+  if (!info) return;
+  $("updateText").textContent = t("updateTitle", info.version);
+  var notes = updateNotesText(info.notes), notesEl = $("updateNotes");
+  notesEl.textContent = notes;
+  notesEl.hidden = !notes;
+  var file = installerFileName(info.version);
+  $("updateFileName").textContent = file;
+  $("updateFileRow").hidden = !file;
+  $("updateBtn").href = installerUrl(info.version);
 }
 function hideUpdateBar(){
   var bar = $("updateBar");
@@ -5724,7 +5788,8 @@ function checkForUpdate(){
         hideUpdateBar();
         return;
       }
-      $("updateBtn").href = installerUrl(latest);
+      pendingUpdate = { version: latest, notes: data && data.notes };
+      renderUpdateBar();
       var bar = $("updateBar");
       bar.hidden = false;
       requestAnimationFrame(function(){ bar.classList.add("show"); });

@@ -9,6 +9,12 @@ try {
 }
 
 function setupAutoUpdate() {
+  /* macOS 빌드는 코드 서명이 없어 electron-updater의 quitAndInstall이
+     조용히 실패한다 — "지금 재시작" 모달만 뜨고 눌러도 아무 반응이 없으므로
+     맥에서는 자동 업데이트를 아예 켜지 않는다. 맥 업데이트는 앱 안 업데이트
+     카드(새 버전·내용·받을 파일명 표시 + 설치 파일 직접 다운로드)로 안내한다.
+     Windows는 서명 없이도 설치가 되므로 자동 업데이트를 유지한다. */
+  if (process.platform === 'darwin') return;
   if (!app.isPackaged || !autoUpdater) return;
   autoUpdater.autoDownload = true;
   autoUpdater.autoInstallOnAppQuit = true;
