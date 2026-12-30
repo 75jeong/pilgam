@@ -421,6 +421,32 @@
   /* 추천 배지와 겹치지 않게, 왕관이 있으면 추천 배지를 그 오른쪽에 둔다 */
   .preset .pro-tag + .rec-tag{left:37px;}
 
+  /* 왕관 범례: 필터 박스 바깥 아래에 작게 — 박스 안 프리셋 목록을 줄이지 않는다.
+     데스크톱은 패널 아래(panel-col), 모바일·태블릿은 하단 스트립 카드 아래로
+     placeFilterDock이 옮긴다. 사진이 없을 땐 패널과 함께 숨긴다. */
+  .panel-col{display:contents;}
+  @media (min-width:1024px){
+    body.has-media .panel-col{display:flex;flex-direction:column;min-width:0;}
+  }
+  body:not(.has-media) .pro-legend{display:none!important;}
+  .pro-legend{
+    display:flex;align-items:center;gap:7px;margin:10px 0 0;
+    font-size:12px;font-weight:600;color:var(--sub);line-height:1;
+  }
+  .pro-legend-tag{
+    flex:none;display:flex;align-items:center;justify-content:center;
+    width:28px;height:20px;border-radius:999px;
+    background:rgba(10,11,10,.55);color:#f2c14e;
+    box-shadow:0 1px 5px rgba(0,0,0,.35),inset 0 0 0 1px rgba(242,193,78,.38);
+  }
+  .pro-legend-tag svg{width:16px;height:12px;display:block;fill:currentColor;}
+  body.pro-unlocked .pro-legend-tag{
+    color:var(--accent-on-dark);
+    box-shadow:0 1px 5px rgba(0,0,0,.35),inset 0 0 0 1px rgba(224,96,95,.45);
+  }
+  /* 하단 스트립 아래에서는 카드 왼쪽 정렬선에 맞추고 간격만 좁힌다 */
+  #dockBar .pro-legend{margin-top:8px;}
+
   /* ---------- 무드 추천 ---------- */
   .rec-bar{
     display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:18px;
@@ -1827,6 +1853,7 @@
       <div id="thumbs"></div>
     </section>
 
+    <div class="panel-col" id="panelCol">
     <aside class="control-panel" id="controlPanel">
     <button id="adjustClose" type="button" aria-label="닫기">✕</button>
     <!-- 탭+프리셋은 한 덩어리(filter-dock)로 묶어, 모바일·태블릿에서는
@@ -1926,6 +1953,13 @@
       </div>
     </div>
     </aside>
+    <!-- 왕관 범례: 필터 박스 바깥 아래. 모바일·태블릿에서는 placeFilterDock이
+         하단 스트립 카드 아래로 옮긴다 -->
+    <p class="pro-legend" id="proLegend">
+      <span class="pro-legend-tag" aria-hidden="true"><svg viewBox="0 0 24 18" aria-hidden="true" focusable="false"><path d="M2.5 14.5 4 4.5l5.2 4.6L12 2.8l2.8 6.3L20 4.5l1.5 10z"/><rect x="2.5" y="15.6" width="19" height="1.9" rx=".95"/></svg></span>
+      <span id="proLegendLab">= PRO 프리셋</span>
+    </p>
+    </div>
   </main>
 
   <!-- PC 설치 파일 안내: 일반 브라우저에서만 보인다. 설치된 앱(PWA·Electron)·폰에서는 숨김 -->
@@ -2480,7 +2514,7 @@ var STRINGS = {
     camError:"카메라를 켜지 못했어요. 다른 앱이 카메라를 쓰고 있는지 확인하고 다시 시도해주세요.",
     camCaptured:"촬영했어요. 선택한 필터가 적용됐어요",
     presetPreview:function(name){ return name + " 프리셋 미리보기"; },
-    proTitle:"프로 프리셋 15종",
+    proTitle:"프로 프리셋 15종", proLegend:"= PRO 프리셋",
     proDesc:"페이디드 필름부터 거친 흑백까지, 프로 프리셋 15종은 미리보기로 자유롭게 써볼 수 있어요. 저장하려면 한 번만 결제하면 돼요.",
     proPay:"¥500 결제하고 잠금 해제",
     proCodeHint:"결제가 끝나면 아래에서 결제할 때 쓴 이메일로 해제 코드를 요청해주세요. 결제 내역을 확인한 뒤 이메일로 코드를 보내드려요. 코드는 2주마다 바뀌니 받은 뒤 바로 입력해 주세요. 한 번 해제하면 이 기기에서는 계속 쓸 수 있어요.",
@@ -2592,7 +2626,7 @@ var STRINGS = {
     camError:"Couldn't start the camera. Check whether another app is using it, then try again.",
     camCaptured:"Captured. Your selected filter is applied",
     presetPreview:function(name){ return name + " preset preview"; },
-    proTitle:"15 Pro presets",
+    proTitle:"15 Pro presets", proLegend:"= PRO preset",
     proDesc:"From Faded Film to Gritty B&W — preview all 15 Pro presets freely. One ¥500 payment unlocks saving with them, for good.",
     proPay:"Unlock for ¥500",
     proCodeHint:"After checkout, request your unlock code below with the email you paid with. We check the payment and email you the code. Codes rotate every two weeks, so enter it soon after it arrives. Once unlocked, Pro stays unlocked on this device.",
@@ -2704,7 +2738,7 @@ var STRINGS = {
     camError:"カメラを起動できませんでした。他のアプリがカメラを使っていないか確認して、もう一度お試しください。",
     camCaptured:"撮影しました。選択中のフィルターが適用されています",
     presetPreview:function(name){ return name + " プリセットプレビュー"; },
-    proTitle:"プロプリセット15種類",
+    proTitle:"プロプリセット15種類", proLegend:"= PRO プリセット",
     proDesc:"フェイデッドフィルムからグリッティモノクロまで、プロプリセット15種類は自由にプレビューできます。保存するには¥500の一回払いで永久に解除できます。",
     proPay:"¥500で解除する",
     proCodeHint:"決済が終わったら、下から決済時のメールアドレスで解除コードを依頼してください。決済履歴を確認のうえ、メールでコードをお送りします。コードは2週間ごとに変わるので、届いたらすぐ入力してください。一度解除すればこの端末ではずっと使えます。",
@@ -3034,6 +3068,7 @@ function applyLanguage(next, save){
   $("onboardStart").textContent = t("onboardStart");
   $("proClose").setAttribute("aria-label", t("proClose"));
   $("proTitle").textContent = t("proTitle");
+  $("proLegendLab").textContent = t("proLegend");
   $("proDesc").textContent = t("proDesc");
   $("proPay").textContent = t("proPay");
   $("proCodeHint").textContent = t("proCodeHint");
@@ -3846,6 +3881,13 @@ function placeFilterDock(){
     $("controlPanel").insertBefore(dock, $("intensityRow"));
   }
   dock.classList.toggle("dock-strip", !!target);
+  /* 왕관 범례는 필터 박스 바깥 아래에 — 스트립이면 카드 아래(dockBar),
+     아니면 패널 아래(panelCol)로 옮긴다 */
+  var legend = $("proLegend");
+  if (legend){
+    var legendHome = target ? target : $("panelCol");
+    if (legend.parentElement !== legendHome) legendHome.appendChild(legend);
+  }
   var save = $("downloadBtn"), saveFloat = $("saveFloat"), topBar = $("resultTopBar");
   var batch = $("batchBtn");
   if (full && window.innerWidth <= 640){
