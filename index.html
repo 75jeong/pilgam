@@ -430,9 +430,17 @@
   }
   body:not(.has-media) .pro-legend{display:none!important;}
   .pro-legend{
-    display:flex;align-items:center;gap:7px;margin:10px 0 0;
-    font-size:12px;font-weight:600;color:var(--sub);line-height:1;
+    display:flex;align-items:center;gap:7px;margin:10px 0 0;padding:4px 2px;
+    background:none;border:0;font:inherit;font-size:12px;font-weight:600;
+    color:var(--sub);line-height:1.35;text-align:left;cursor:pointer;
+    border-radius:8px;-webkit-tap-highlight-color:transparent;
   }
+  .pro-legend:hover{color:var(--ink);}
+  .pro-legend:hover #proLegendLab{text-decoration:underline;text-underline-offset:3px;}
+  .pro-legend:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  body.pro-unlocked .pro-legend{cursor:default;}
+  body.pro-unlocked .pro-legend:hover{color:var(--sub);}
+  body.pro-unlocked .pro-legend:hover #proLegendLab{text-decoration:none;}
   .pro-legend-tag{
     flex:none;display:flex;align-items:center;justify-content:center;
     width:28px;height:20px;border-radius:999px;
@@ -1955,10 +1963,10 @@
     </aside>
     <!-- 왕관 범례: 필터 박스 바깥 아래. 모바일·태블릿에서는 placeFilterDock이
          하단 스트립 카드 아래로 옮긴다 -->
-    <p class="pro-legend" id="proLegend">
+    <button class="pro-legend" id="proLegend" type="button">
       <span class="pro-legend-tag" aria-hidden="true"><svg viewBox="0 0 24 18" aria-hidden="true" focusable="false"><path d="M2.5 14.5 4 4.5l5.2 4.6L12 2.8l2.8 6.3L20 4.5l1.5 10z"/><rect x="2.5" y="15.6" width="19" height="1.9" rx=".95"/></svg></span>
-      <span id="proLegendLab">= PRO 프리셋</span>
-    </p>
+      <span id="proLegendLab">왕관 = PRO 프리셋 15종, 커피 한 잔 값으로 전부 열기 →</span>
+    </button>
     </div>
   </main>
 
@@ -2514,7 +2522,7 @@ var STRINGS = {
     camError:"카메라를 켜지 못했어요. 다른 앱이 카메라를 쓰고 있는지 확인하고 다시 시도해주세요.",
     camCaptured:"촬영했어요. 선택한 필터가 적용됐어요",
     presetPreview:function(name){ return name + " 프리셋 미리보기"; },
-    proTitle:"프로 프리셋 15종", proLegend:"= PRO 프리셋",
+    proTitle:"프로 프리셋 15종", proLegend:"왕관 = PRO 프리셋 15종, 커피 한 잔 값으로 전부 열기 →", proLegendThanks:"왕관 = PRO 프리셋 15종, 전부 열려 있어요. 고마워요!",
     proDesc:"페이디드 필름부터 거친 흑백까지, 프로 프리셋 15종은 미리보기로 자유롭게 써볼 수 있어요. 저장하려면 한 번만 결제하면 돼요.",
     proPay:"¥500 결제하고 잠금 해제",
     proCodeHint:"결제가 끝나면 아래에서 결제할 때 쓴 이메일로 해제 코드를 요청해주세요. 결제 내역을 확인한 뒤 이메일로 코드를 보내드려요. 코드는 2주마다 바뀌니 받은 뒤 바로 입력해 주세요. 한 번 해제하면 이 기기에서는 계속 쓸 수 있어요.",
@@ -2626,7 +2634,7 @@ var STRINGS = {
     camError:"Couldn't start the camera. Check whether another app is using it, then try again.",
     camCaptured:"Captured. Your selected filter is applied",
     presetPreview:function(name){ return name + " preset preview"; },
-    proTitle:"15 Pro presets", proLegend:"= PRO preset",
+    proTitle:"15 Pro presets", proLegend:"Crown = 15 PRO presets — unlock them all for the price of a coffee →", proLegendThanks:"Crown = 15 PRO presets, all unlocked. Thank you!",
     proDesc:"From Faded Film to Gritty B&W — preview all 15 Pro presets freely. One ¥500 payment unlocks saving with them, for good.",
     proPay:"Unlock for ¥500",
     proCodeHint:"After checkout, request your unlock code below with the email you paid with. We check the payment and email you the code. Codes rotate every two weeks, so enter it soon after it arrives. Once unlocked, Pro stays unlocked on this device.",
@@ -2738,7 +2746,7 @@ var STRINGS = {
     camError:"カメラを起動できませんでした。他のアプリがカメラを使っていないか確認して、もう一度お試しください。",
     camCaptured:"撮影しました。選択中のフィルターが適用されています",
     presetPreview:function(name){ return name + " プリセットプレビュー"; },
-    proTitle:"プロプリセット15種類", proLegend:"= PRO プリセット",
+    proTitle:"プロプリセット15種類", proLegend:"王冠 = PROプリセット15種類、コーヒー一杯の値段で全部解除 →", proLegendThanks:"王冠 = PROプリセット15種類、全部解除済みです。ありがとうございます！",
     proDesc:"フェイデッドフィルムからグリッティモノクロまで、プロプリセット15種類は自由にプレビューできます。保存するには¥500の一回払いで永久に解除できます。",
     proPay:"¥500で解除する",
     proCodeHint:"決済が終わったら、下から決済時のメールアドレスで解除コードを依頼してください。決済履歴を確認のうえ、メールでコードをお送りします。コードは2週間ごとに変わるので、届いたらすぐ入力してください。一度解除すればこの端末ではずっと使えます。",
@@ -3068,7 +3076,7 @@ function applyLanguage(next, save){
   $("onboardStart").textContent = t("onboardStart");
   $("proClose").setAttribute("aria-label", t("proClose"));
   $("proTitle").textContent = t("proTitle");
-  $("proLegendLab").textContent = t("proLegend");
+  $("proLegendLab").textContent = t(document.body.classList.contains("pro-unlocked") ? "proLegendThanks" : "proLegend");
   $("proDesc").textContent = t("proDesc");
   $("proPay").textContent = t("proPay");
   $("proCodeHint").textContent = t("proCodeHint");
@@ -4902,6 +4910,12 @@ function closePro(){
   if (proReturnFocus && proReturnFocus.focus) proReturnFocus.focus();
 }
 $("proClose").addEventListener("click", closePro);
+/* 왕관 범례 클릭 → 구매 모달. 이미 해제했으면 감사 문구만 보여주고 열지 않는다 */
+$("proLegend").addEventListener("click", function(){
+  if (proUnlocked) return;
+  pendingProSave = null;
+  openPro();
+});
 $("proOverlay").addEventListener("click", function(e){
   if (e.target === this) closePro();
 });
@@ -4995,6 +5009,7 @@ $("proCodeForm").addEventListener("submit", function(e){
     proUnlocked = true;
     try { localStorage.setItem(PRO_KEY, "1"); } catch (err) {}
     document.body.classList.add("pro-unlocked");
+    $("proLegendLab").textContent = t("proLegendThanks");
     $("proCode").value = "";
     var resume = pendingProSave;
     closePro();
