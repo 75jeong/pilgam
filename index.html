@@ -725,7 +725,7 @@
   .pro-recover-hint b{color:var(--ink);font-weight:700;}
   .pro-code-row input[type="email"]{text-transform:none;letter-spacing:0;font-weight:500;}
   .pro-legal-link{margin-top:18px;}
-  /* 통계 고지 한 줄 + 판매자 정보(特定商取引法) 링크 */
+  /* 통계 고지 한 줄 */
   .privacy-note{margin:12px 0 0;font-size:12.5px;line-height:1.6;color:var(--sub);text-align:left;}
   .legal-link{
     appearance:none;border:0;background:none;cursor:pointer;padding:2px 0;
@@ -2003,8 +2003,7 @@
           <button type="button" data-lang="ja" lang="ja">日本語</button>
         </span>
       </span></p>
-  <p class="privacy-note"><span id="privacyNote">사진은 서버로 전송되지 않아요. 방문 수와 필터 선택만 GoatCounter로 익명 집계합니다.</span>
-    <button class="legal-link" id="legalBtn" type="button">판매자 정보 (特定商取引法)</button></p>
+  <p class="privacy-note"><span id="privacyNote">사진은 서버로 전송되지 않아요. 방문 수와 필터 선택만 GoatCounter로 익명 집계합니다.</span></p>
 </div>
 
 <div class="onboard" id="onboard" hidden>
@@ -3091,7 +3090,6 @@ function applyLanguage(next, save){
   if (!$("proRecoverError").hidden) $("proRecoverError").textContent = t("proEmailWrong");
   $("privacyNote").textContent = t("privacyNote");
   $("saveExifNote").textContent = t("exifNote");
-  $("legalBtn").textContent = t("legalLabel");
   $("proLegalBtn").textContent = t("legalLabel");
   $("legalTitle").textContent = t("legalTitle");
   $("legalBody").innerHTML = t("legalBody");
@@ -4308,7 +4306,7 @@ function confirmBackToMain(){
   openConfirm(t("backTitle"), t("backMsg", state.items.length),
     t("backConfirm"), goBackToMain);
 }
-/* 판매자 정보(特定商取引法) 오버레이 — 푸터와 프로 결제 화면에서 연다 */
+/* 판매자 정보(特定商取引法) 오버레이 — 프로 결제 화면에서 연다 */
 var legalReturnFocus = null;
 function openLegal(){
   legalReturnFocus = document.activeElement;
@@ -4324,7 +4322,6 @@ function closeLegal(){
   setTimeout(function(){ $("legalOverlay").hidden = true; }, 200);
   if (legalReturnFocus && legalReturnFocus.focus) legalReturnFocus.focus();
 }
-$("legalBtn").addEventListener("click", openLegal);
 $("proLegalBtn").addEventListener("click", openLegal);
 $("legalClose").addEventListener("click", closeLegal);
 $("legalOk").addEventListener("click", closeLegal);
