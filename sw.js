@@ -3,7 +3,7 @@
    assets/ 안에 있을 때도 동작하도록 캐시 경로는 위치 기준으로 계산한다. */
 "use strict";
 
-var CACHE = "pilgam-v4";
+var CACHE = "pilgam-v5";
 /* 루트에 있을 때와 assets/ 안에 있을 때 모두 앱 루트를 가리키도록 */
 var BASE = self.location.pathname.indexOf("/assets/") > -1 ? "../" : "./";
 var SHELL = [

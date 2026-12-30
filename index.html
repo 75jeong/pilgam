@@ -1693,27 +1693,42 @@
     body.result-mode .thumb-item{flex:none;}
   }
 
-  /* ---------- 홈 화면 추가(standalone) 상하 여백 ----------
-     사파리 주소창이 사라지고 black-translucent 상태바 아래까지 화면이 차면
-     첫 화면이 위아래로 답답해진다. 설치된 앱(html.installed-app, Electron 제외)
-     에서만 상하 패딩을 안전 영역 + 24px로 넓히고, 메인 박스(드롭존) 높이를
-     줄여 그만큼을 박스 위아래 여백으로 돌린다 — 박스가 남은 높이를 전부
-     차지하면 푸터가 화면 맨 아래에 붙고 하단 여백이 화면 밖으로 밀려난다.
-     일반 브라우저 레이아웃과 좌우 거터(그리드 정렬)는 건드리지 않는다. */
+  /* ---------- 모바일 첫 화면: 로고 → 박스 → 카피라이트를 바로 붙인다 ----------
+     로고 위치는 그대로 둔다(standalone: 안전 영역 + 24px, 헤더 상단 패딩 6px).
+     메인 박스는 헤더 바로 아래 12px 간격으로 붙고, 카피라이트·개인정보 문구는
+     박스 바로 아래 12px 간격으로, 박스와 같은 좌우 그리드 가장자리에 맞춘다.
+     박스 높이를 픽셀로 줄여 위아래에 빈 공간을 나누지 않는다 — .app를 100dvh로
+     고정하고 박스가 헤더와 푸터 사이 남은 높이를 flex로 전부 차지해
+     스크롤 없이 한 화면에 들어온다. standalone·일반 브라우저 공통. */
   @media (max-width:640px){
-    /* 첫 화면: 위는 상태바 아래 24px, 아래는 홈 인디케이터 위 24px */
+    body:not(.has-media) .app{
+      height:100dvh;min-height:0;justify-content:flex-start;
+      padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px);
+    }
+    /* 로고 위치 유지: standalone에서만 상태바 아래 24px */
     html.installed-app:not(.electron-app) body:not(.has-media) .app{
       padding-top:calc(env(safe-area-inset-top,0px) + 24px);
-      padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 24px);
     }
-    /* 메인 박스 높이를 줄인다 — 예약분 288px(상하 패딩 48 + 헤더·푸터·
-       개인정보 문구 약 240)을 뺀 높이가 박스 몫이고, 남은 공간은
-       박스 위아래로 나뉘어 앉는다. 짧은 가로 화면에서는 320px 바닥을
-       지켜 내용이 잘리지 않고 스크롤로 넘긴다 */
-    html.installed-app:not(.electron-app) body:not(.has-media) #photoSection{justify-content:center;}
-    html.installed-app:not(.electron-app) body:not(.has-media) .dropzone{
-      flex:0 1 auto;min-height:0;
-      height:max(320px,min(64dvh,calc(100dvh - env(safe-area-inset-top,0px) - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) - 288px)));
+    /* 헤더 바로 아래 박스: 간격은 헤더 하단 패딩 12px이 전부다 */
+    body:not(.has-media) header{flex:none;padding-bottom:12px;}
+    /* main 최소 높이 규칙(100dvh-150px)이 푸터를 화면 밖으로 밀어내므로 해제 */
+    body:not(.has-media) main{
+      flex:1 1 auto;min-height:0;width:100%;
+      display:flex;flex-direction:column;
+    }
+    body:not(.has-media) #photoSection{
+      flex:1 1 auto;min-height:0;width:100%;
+      display:flex;flex-direction:column;justify-content:flex-start;
+    }
+    body:not(.has-media) .dropzone{
+      flex:1 1 auto;min-height:0;height:auto;width:100%;margin:0;
+    }
+    /* 카피라이트는 박스 바로 아래, 좌우 가장자리는 박스 그리드와 일치 */
+    body:not(.has-media) .site-credit{
+      flex:none;width:100%;margin:12px 0 0;padding-top:12px;
+    }
+    body:not(.has-media) .privacy-note{
+      flex:none;width:100%;margin-top:8px;
     }
     /* 결과 화면 상단 바(흐름 한 줄): 상태바 아래 24px */
     html.installed-app:not(.electron-app) body.result-mode #resultTopBar{
@@ -1724,6 +1739,11 @@
     html.installed-app:not(.electron-app) .onboard-card{
       max-height:calc(100dvh - env(safe-area-inset-top,0px) - 24px);
     }
+  }
+  /* 짧은 가로 화면에서는 박스 내용을 잘라내지 않고 스크롤로 넘긴다 */
+  @media (max-width:640px) and (max-height:500px){
+    body:not(.has-media) .app{height:auto;min-height:100dvh;}
+    body:not(.has-media) .dropzone{min-height:320px;}
   }
   @media (min-width:641px) and (max-width:1023px){
     /* 태블릿 첫 화면도 상태바 아래·홈 인디케이터 위 24px을 확보한다 */
